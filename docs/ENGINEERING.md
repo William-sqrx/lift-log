@@ -4,11 +4,11 @@ Three designs were built on the same footage: 8 cameras, 5 sites, 20.3 hours, 41
 work, how right they are, how fast they run and how they would scale. Measured figures and their sources are in
 [results/engineering.json](../results/engineering.json).
 
-![Three designs: trained pipeline, sequence model, Claude reader](img/designs.svg)
+![Three designs: trained pipeline, sequence model, VLM reader](img/designs.svg)
 
 ## Side by side
 
-| | A. Trained pipeline | B. Sequence model | C. Claude reader |
+| | A. Trained pipeline | B. Sequence model | C. VLM reader |
 |---|---|---|---|
 | **Right step on site B, one minute allowed¹** | 45% | 68% | 89% on its first run, 99% now² |
 | **Right step on site B, every second counts** | 32% | 49% | 66% on its first run, 86% now² |
@@ -59,11 +59,11 @@ convolution network reads several minutes at once, then the same Viterbi step.
 **What I learned.** A bigger picture model did not help: V-JEPA 2 gave 59%, DINOv2 58%, and movement alone 62%. The limit is the amount of labelled
 footage, not the size of the model.
 
-## C. Claude reader
+## C. VLM reader
 
 **Idea.** Look the way a person would: skim the day, find the lifts, then look closely at the moments that matter.
 
-**Design.** Claude skims sheets of pictures and marks where each lift starts and ends. It then goes through the steps in full-quality crops from the
+**Design.** The reader is a vision-language model (VLM): Claude Opus 5.5, as it is, with no training. It skims sheets of pictures and marks where each lift starts and ends. It then goes through the steps in full-quality crops from the
 3840 x 2160 originals, choosing for itself where to zoom. Code checks that no second is missing or counted twice. Answers are locked before
 they are scored.
 
@@ -78,7 +78,7 @@ they are scored.
 | Attempt | What happened | What changed next |
 |---|---|---|
 | GPT-6.3, label every stretch, then refine | 83% of seconds right on one video, but 0 of 2 lifts | Find the lifts first, then the steps |
-| Claude, lifts first, with the detector's crane box as a hint | 66% on the test site, 1 of 5 lifts | Ask two separate questions about the start: is the frame on the module, and are workers at it? |
+| VLM reader, lifts first, with the detector's crane box as a hint | 66% on the test site, 1 of 5 lifts | Ask two separate questions about the start: is the frame on the module, and are workers at it? |
 | Same, with the new start rule and no detector | 26 of 28 lifts, 76% of seconds. Not a test | Read the moments inside each lift more closely |
 | Closer look inside each lift | 83% of seconds. Not a test | Stop shrinking the pictures |
 | Full-quality crops, clearer definitions | 89% of seconds. Not a test | Test on new footage |
@@ -90,8 +90,8 @@ they are scored.
 | | Measured | What it means for one camera-hour |
 |---|---|---|
 | RF-DETR Nano, whole job on an Apple laptop | About 9 pictures a second | 6.7 min of computing |
-| Claude reader, test site, from start to finish | 28 min for 5.0 hours | 5.6 min, with one reader working at a time |
-| Claude, sharp reading only (second pass) | 5 readers, 1.5 million tokens, 20.3 hours. The slowest took 17 min | About 73 thousand tokens |
+| VLM reader, test site, from start to finish | 28 min for 5.0 hours | 5.6 min, with one reader working at a time |
+| VLM reader, sharp reading only (second pass) | 5 readers, 1.5 million tokens, 20.3 hours. The slowest took 17 min | About 73 thousand tokens |
 | GPT-6.3, first attempt | 1.35 million tokens per hour of video | 1.35 million tokens |
 
 The sharp-reading figure is the size of what each reader had in view. Repeated reads of it are not counted, so a bill would be higher. It is not
@@ -101,10 +101,10 @@ directly comparable with the GPT-6.3 figure, which counts everything sent.
 
 | Pressure | What breaks first | What I would do |
 |---|---|---|
-| **More cameras** | Claude's cost grows with every hour. At 1 picture a second, the detector's speed would cover about 9 cameras on one laptop: arithmetic, not a load test | Run the detector all day, and Claude only around lifts |
+| **More cameras** | The VLM's cost grows with every hour. At 1 picture a second, the detector's speed would cover about 9 cameras on one laptop: arithmetic, not a load test | Run the detector all day, and the VLM only around lifts |
 | **Site network** | The original pictures are about 0.7 GB per camera-hour | Keep them on the device, send only the crops that are needed |
-| **More sites** | The trained detector meets modules it has never seen | Start with Claude on day one; use its checked answers to train the small model |
-| **Live use** | Claude answers after the fact | Detector live within 30 s; Claude's record a few minutes after each lift |
+| **More sites** | The trained detector meets modules it has never seen | Start with the VLM on day one; use its checked answers to train the small model |
+| **Live use** | The VLM answers after the fact | Detector live within 30 s; the VLM's record a few minutes after each lift |
 | **Trust over time** | Cameras move, seasons and crews change | A person checks one hour a week; agreement is tracked |
 
 One thing I cannot tell from this data is how much the detector would save. The dataset's long waits were already cut out, so a real day has more
@@ -112,10 +112,10 @@ quiet time than these videos do.
 
 ## The design I would build next
 
-![Proposed design: small model on the edge, Claude for key moments, a person to check](img/target_design.svg)
+![Proposed design: small model on the edge, a VLM for key moments, a person to check](img/target_design.svg)
 
-No design wins everywhere. The detector is cheap and fast but does not understand the scene. Claude understands it but is too costly to watch an
-empty site. So the small model should watch, Claude should judge, and a person should check.
+No design wins everywhere. The detector is cheap and fast but does not understand the scene. The VLM understands it but is too costly to watch an
+empty site. So the small model should watch, the VLM should judge, and a person should check.
 
-**What would change my mind:** if a detector trained on a few hundred checked lifts gets close to Claude on a new site, I would drop Claude from the
+**What would change my mind:** if a detector trained on a few hundred checked lifts gets close to the VLM on a new site, I would drop the VLM from the
 daily path and keep it for new sites and odd cases.

@@ -70,10 +70,10 @@ def steps():
 
 
 def how():
-    s = Svg(1200, 238, "How it works: camera pictures, Claude finds each lift, Claude zooms in, code writes the lift log")
+    s = Svg(1200, 238, "How it works: camera pictures, the VLM finds each lift, the VLM zooms in, code writes the lift log")
     cards = [("1", "Site camera", ["One fixed camera,", "one picture a second"]),
-             ("2", "Find each lift", ["Claude skims the day and", "marks start and end"]),
-             ("3", "Zoom in", ["Claude picks where to look", "in full-quality crops"]),
+             ("2", "Find each lift", ["The VLM skims the day,", "marks start and end"]),
+             ("3", "Zoom in", ["The VLM looks closer", "in full-quality crops"]),
              ("4", "Write the log", ["Code checks for gaps and", "saves one record per lift"])]
     w, g = 252, 44
     for k, (n, head, lines) in enumerate(cards):
@@ -100,13 +100,13 @@ def flow(s, y, cards, x0, w, g, h=84):
 
 
 def designs():
-    s = Svg(1200, 560, "Three designs: a trained pipeline, a sequence model and a Claude reader")
+    s = Svg(1200, 560, "Three designs: a trained pipeline, a sequence model and a VLM reader")
     rows = [("A  Trained pipeline", "Find objects, then reason with rules", COL[1],
              [("RF-DETR Nano", "crane, module boxes"), ("Tracker", "which module moves"), ("Decision tree", "boxes to a step"), ("Viterbi", "steps in legal order"), ("Lift log", "one record per lift")]),
             ("B  Sequence model", "Learn the steps from labelled time", COL[4],
              [("DINOv2 + motion", "features per second"), ("PCA", "fewer numbers"), ("Temporal CNN", "minutes of context"), ("Viterbi", "steps in legal order"), ("Lift log", "one record per lift")]),
-            ("C  Claude reader", "Look, decide where to look closer, check", COL[2],
-             [("Contact sheets", "skim the recording"), ("Find lifts", "start and end"), ("Sharp crops", "Claude picks the zoom"), ("Code checks", "no gaps or overlaps"), ("Lift log", "one record per lift")])]
+            ("C  VLM reader", "Look, decide where to look closer, check", COL[2],
+             [("Contact sheets", "skim the recording"), ("Find lifts", "start and end"), ("Sharp crops", "VLM picks the zoom"), ("Code checks", "no gaps or overlaps"), ("Lift log", "one record per lift")])]
     for i, (name, idea, col, cards) in enumerate(rows):
         y = 22 + i * 178
         s.box(22, y, 1156, 160, CARD, 12, LINE), s.box(22, y, 6, 160, col, 3)
@@ -116,12 +116,12 @@ def designs():
 
 
 def target():
-    s = Svg(1200, 300, "Proposed design for a live site: a small model on an edge device, Claude for the key moments, a person to check")
+    s = Svg(1200, 300, "Proposed design for a live site: a small model on an edge device, a VLM for the key moments, a person to check")
     s.text(30, 44, "The design I would build next", 22, INK, True), s.text(350, 44, "Proposed. None of this has run on a site.", 17, "#f2cc60")
     s.box(22, 66, 566, 150, CARD, 12, LINE), s.box(612, 66, 566, 150, CARD, 12, LINE)
     s.text(44, 94, "On the site", 16, DIM, True), s.text(634, 94, "In the cloud", 16, DIM, True)
     flow(s, 110, [("Camera", "1 picture a second"), ("RF-DETR on edge", "is a lift happening?"), ("Local store", "survives lost network")], 44, 152, 33)
-    flow(s, 110, [("Claude reader", "key moments only"), ("Checks", "gaps, odd lengths"), ("Dashboard", "lifts and minutes")], 634, 152, 33)
+    flow(s, 110, [("VLM reader", "key moments only"), ("Checks", "gaps, odd lengths"), ("Dashboard", "lifts and minutes")], 634, 152, 33)
     s.arrow(570, 632, 152)
     s.text(44, 250, "Back to the model:", 17, INK, True), s.text(204, 250, "a person checks one hour a week. Mistakes become new labels for the edge model.", 17, DIM)
     s.text(44, 278, "If the network fails:", 17, INK, True), s.text(212, 278, "pictures wait on the device, and the log catches up later.", 17, DIM)

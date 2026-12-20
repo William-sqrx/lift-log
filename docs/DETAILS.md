@@ -235,6 +235,7 @@ wide frame and one sped-up clip (`docs/img/`).
 Privacy: the footage shows construction workers from far away; faces were not blurred in
 the dataset. Images here are full wide frames only, with no close-ups or crops of people.
 One short clip is committed (`docs/img/demo.mp4`): one lift, whole wide frames, made smaller and sped up.
+The live dashboard (branch `gh-pages`) shows small copies of seven recordings; site E is left out because a worker is close to that camera.
 
 Built with an AI coding assistant (Claude Code). Most documents are working logs of AI
 agents (a coordinator and several builders), and the picture reader is itself Claude

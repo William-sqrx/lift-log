@@ -156,9 +156,11 @@
   function play(on) { if (on) { video.playbackRate = 2; var p = video.play(); if (p) p.catch(function () {}); } else video.pause(); }
   function tick() { if (!video.paused && V) { var k = Math.min(V.seconds - 1, Math.floor(video.currentTime * V.video.fps)); if (k !== pos) { pos = k; show(); } } requestAnimationFrame(tick); }
 
+  var want;
   function open(id) {
-    play(false);
+    play(false); want = id;
     var go = function () {
+      if (want !== id) return;                                        // another recording was picked while this one was loading
       V = window.LIFTLOG_VIDEOS[id]; M = V.methods[METHOD]; var full = read();
       finding(full); list(); checkLine(); cranes(); timeline(); $("msg").hidden = true;
       var packed = window.LIFTLOG_PACKED;                             // the single file carries its videos inside (scripts/make_single_file.py)

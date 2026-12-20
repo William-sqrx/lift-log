@@ -284,7 +284,7 @@ def r2_frozen():
 
 
 def adapter_lift_first(vid, fid, cfg):
-    """WIRED. Round 2 reader ("Claude, lift first")."""
+    """WIRED. Round 2 reader ("VLM reader, lift first")."""
     import re
     fz = r2_frozen()
     if fz is None:
@@ -319,7 +319,7 @@ def adapter_lift_first(vid, fid, cfg):
     return out
 
 
-# Round 3, "Detector + Claude reader": frozen in results/r3/FROZEN_r3.json; the site B answers
+# Round 3, "Detector + VLM reader": frozen in results/r3/FROZEN_r3.json; the site B answers
 # were sealed (SHA-256) in results/r3/B_SEALED.json before scoring. Test videos come from
 # results/r3_claude/r3_final/, practice videos from the freeze's final_practice_run.
 R3_FROZEN = RESULTS / "r3" / "FROZEN_r3.json"
@@ -367,7 +367,7 @@ def _answer_result(run, vid, fid):
 
 
 def adapter_r3(vid, fid, cfg):
-    """WIRED. Round 3 ("Detector + Claude reader"). Refuses (SystemExit) a run whose settings
+    """WIRED. Round 3 ("Detector + VLM reader"). Refuses (SystemExit) a run whose settings
     differ from the freeze, and a sealed answer whose SHA-256 differs from the seal."""
     if not R3_FROZEN.exists():
         return None
@@ -552,12 +552,12 @@ STAGED_HOW = ("Several smaller questions about the pictures: first a rough step 
 def methods(cfg):
     m = [
         # the exam run, the current version, the trained pipeline's exam; then earlier versions
-        {"key": "detector_claude_reader", "name": "Detector + Claude reader",
+        {"key": "detector_claude_reader", "name": "Detector + VLM reader",
          "how": "Finds the lifts first, then pins each lift's start and end, with a hint from the trained "
                 "detector for where each lift starts: the last second the crane box was still moving "
                 "before lift-off. Claude agents in a working session read the pictures.",
          "caveat": "", "adapter": adapter_r3},
-        {"key": "claude_reader_current", "name": "Claude",
+        {"key": "claude_reader_current", "name": "VLM reader",
          "how": "Finds the lifts first. A lift starts when the lifting frame has settled over the module "
                 "and workers are at it, whichever comes later, and never before the previous lift has "
                 "ended. Long stretches without a lift are looked at again in close-up. Claude agents in "
@@ -568,16 +568,16 @@ def methods(cfg):
         {"key": "final_exam", "name": "Trained detector + rules, final exam",
          "how": DETECTOR_HOW + " The frozen final version, run once on site B.",
          "caveat": "", "adapter": adapter_exam},
-        {"key": "detector_claude_reader_after_exam", "name": "Detector + Claude reader, fixed after the exam",
-         "how": "The same saved answers as Detector + Claude reader, replayed with two start rules "
+        {"key": "detector_claude_reader_after_exam", "name": "Detector + VLM reader, fixed after the exam",
+         "how": "The same saved answers as Detector + VLM reader, replayed with two start rules "
                 "added after the site B scores were seen. No new picture reads.",
          "caveat": "", "adapter": adapter_r4},
-        {"key": "claude_reader_round7", "name": "Claude, lift starts when a worker climbs on",
-         "how": "Like the \"Claude\" row, but the start is when a worker gets on the module, wherever "
+        {"key": "claude_reader_round7", "name": "VLM reader, lift starts when a worker climbs on",
+         "how": "Like the \"VLM reader\" row, but the start is when a worker gets on the module, wherever "
                 "the lifting frame is, and there is no second look at stretches without a lift. A general "
                 "person detector, not trained on these sites, only suggested which seconds to look at first.",
          "caveat": "", "adapter": adapter_r7},
-        {"key": "claude_lift_first", "name": "Claude, lift first",
+        {"key": "claude_lift_first", "name": "VLM reader, lift first",
          "how": "Finds the lifts first, then pins each lift's start and end; a lift ends only when "
                 "the hook comes free. The pictures were read by Claude agents in a working session.",
          "caveat": "", "adapter": adapter_lift_first},
@@ -587,7 +587,7 @@ def methods(cfg):
          "caveat": "One run per video.", "adapter": adapter_gpt_single},
         {"key": "gpt_staged", "name": "GPT-6.3, staged", "how": STAGED_HOW, "caveat": "",
          "adapter": make_adapter_frozen(GPT_ONLY, "reader", True, "gpt_staged")},
-        {"key": "claude_staged", "name": "Claude, read in-session",
+        {"key": "claude_staged", "name": "VLM, read in-session",
          "how": STAGED_HOW + " Same method and questions as GPT-6.3, staged; Claude agents of a "
                 "working session read the pictures instead of GPT-6.3.", "caveat": "",
          "adapter": make_adapter_frozen(CLAUDE_RES, "reader", False, "claude_staged", need_scores=True)},
@@ -610,8 +610,8 @@ def methods(cfg):
               "adapter": make_adapter_frozen(GPT_ONLY, "detector", True, "detector_gpt")})
     if CLAUDE_RES.is_dir() and any(frozen_run(CLAUDE_RES, v, frozen_cfg("detector"), False)
                                    for v in {p.name.split("_")[0] for p in CLAUDE_RES.glob("*/*_answer.json")}):
-        m.append({"key": "detector_claude", "name": "Trained detector + Claude",
-                  "how": "Claude, read in-session, also shown the detector's boxes.", "caveat": "",
+        m.append({"key": "detector_claude", "name": "Trained detector + VLM",
+                  "how": "VLM, read in-session, also shown the detector's boxes.", "caveat": "",
                   "adapter": make_adapter_frozen(CLAUDE_RES, "detector", False, "detector_claude")})
     return m
 
@@ -1082,10 +1082,10 @@ def unseen_site_note(vid, videos):
     if len(sc) == len(test) and all(sc):
         exam = (f" ({sum(x['timed_right'] for x in sc)} of {sum(x['true_fully_seen'] for x in sc)} lifts timed "
                 f"right over {' and '.join(test)})")
-    return (f"Site {site} was held back until the end. The picture reader's exam there is the \"Detector + Claude "
+    return (f"Site {site} was held back until the end. The picture reader's exam there is the \"Detector + VLM "
             f"reader\" row{exam}; the trained pipeline's is the \"final exam\" row. Each was frozen and run once. "
             f"For the trained pipeline site {site} is not untouched: earlier versions of its rules were scored on "
-            f"it. The \"Claude\", \"Claude, lift starts when a worker climbs on\" and \"fixed after the exam\" rows came later and are not tests.")
+            f"it. The \"VLM reader\", \"VLM reader, lift starts when a worker climbs on\" and \"fixed after the exam\" rows came later and are not tests.")
 
 
 def export(cfg, frames=True, out_dir=DASH):
@@ -1136,7 +1136,7 @@ def export(cfg, frames=True, out_dir=DASH):
             "(window.LIFTLOG_VIDEOS = window.LIFTLOG_VIDEOS || {})[" + json.dumps(v) + "]", videos[v]))
     # remove data files of videos no longer exported
     for p in (out_dir / "data").glob("*.js"):
-        if p.stem != "index" and p.stem not in videos:
+        if p.stem not in ("index", "accuracy") and p.stem not in videos:
             p.unlink()
     return index, videos, checks
 

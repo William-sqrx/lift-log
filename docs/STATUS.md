@@ -6,6 +6,13 @@ made at 00:02-00:04); they are corrected in place, from the result folders' file
 From 00:14 on, every stamp comes from `date`.
 
 
+## 00:43 Mon 21 Dec - the reader is now called "VLM reader" in the README, diagrams and dashboard
+- Same method and same numbers. The model is named once, in README and ENGINEERING: Claude Opus 5.5.
+- Run `scripts/allowance_scores.py` after every `scripts/export_dashboard.py`: it writes `dashboard/data/accuracy.js` from the exported data.
+
+## 00:41 Mon 21 Dec - dashboard published as a web page
+- Branch `gh-pages`: the dashboard with 854 x 480 copies of seven recordings, site E left out.
+
 ## 00:37 Mon 21 Dec - crane comparison, lift count and bottleneck; all designs scored by one rule on site B
 - With 60 s allowed and lifting + positioning as one, on site B: trained pipeline 45.3%, sequence model 67.9%, Claude's first blind run 88.7%, Claude now 98.7%
   (after the fact), plain guess 58.0%. The strict test score of 66% is unchanged and stays in DETAILS and ENGINEERING.

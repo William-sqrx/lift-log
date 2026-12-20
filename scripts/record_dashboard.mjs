@@ -9,6 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), ".."), tmp = mkdtempSync(join(tmpdir(), "liftlog-")), img = join(root, "docs/img");
 const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", ["--headless=new", "--remote-debugging-pipe", "--mute-audio", "--no-first-run",
   "--hide-scrollbars", `--user-data-dir=${tmp}/profile`, "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
+const PAGE = /^https?:/.test(process.env.PAGE || "") ? process.env.PAGE : pathToFileURL(process.env.PAGE || join(root, "dashboard/index.html")).href;
 let id = 0, buf = ""; const wait = new Map();
 chrome.stdio[4].on("data", d => { buf += d; let i; while ((i = buf.indexOf("\0")) >= 0) { const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1); if (wait.has(m.id)) { const [ok, no] = wait.get(m.id); wait.delete(m.id); m.error ? no(new Error(m.error.message)) : ok(m.result); } } });
 const send = (method, params = {}, sessionId) => new Promise((ok, no) => { wait.set(++id, [ok, no]); chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0"); });
@@ -17,21 +18,22 @@ try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" }), { sessionId: s } = await send("Target.attachToTarget", { targetId, flatten: true });
   const js = async e => { const r = await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails)); return r.result.value; };
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false }, s);
-  await send("Page.navigate", { url: pathToFileURL(process.env.PAGE || join(root, "dashboard/index.html")).href }, s);
+  await send("Page.navigate", { url: PAGE }, s);
   for (let i = 0; !(await js("!!window.liftlog && liftlog.ready()").catch(() => false)); i++) { if (i > 150) throw new Error("the dashboard did not load"); await new Promise(r => setTimeout(r, 100)); }
   if (process.argv[2] === "--check") {
     const errors = []; chrome.stdio[4].on("data", d => { for (const m of String(d).split("\0")) if (m.includes('"Runtime.exceptionThrown"')) errors.push(m.slice(0, 400)); });
     await send("Runtime.enable", {}, s);
     for (const v of await js("LIFTLOG_INDEX.videos.map(v => v.id).sort()")) {
-      await js(`(() => { const p = document.getElementById("pick"); p.value = "${v}"; p.onchange(); })()`); await js("new Promise(ok => { const t = Date.now(), f = () => liftlog.ready() || !document.getElementById('msg').hidden || Date.now() - t > 8000 ? ok() : setTimeout(f, 50); setTimeout(f, 150); })");
+      await js(`(() => { const p = document.getElementById("pick"); p.value = "${v}"; p.onchange(); })()`); await js("new Promise(ok => { const t = Date.now(), f = () => (liftlog.numbers().video === '" + v + "' && (liftlog.ready() || !document.getElementById('msg').hidden)) || Date.now() - t > 30000 ? ok() : setTimeout(f, 50); setTimeout(f, 150); })");
+      const shown = await js("liftlog.numbers().video"); if (shown !== v) errors.push(v + " was picked but " + shown + " is shown");
       console.log(v, "|", await js(`[find.textContent, why.textContent, go.textContent, document.querySelectorAll(".lift").length + " lifts", liftlog.ready() ? "video ok" : "NO VIDEO", msg.hidden ? "" : "MESSAGE SHOWN", document.documentElement.scrollWidth > innerWidth ? "TOO WIDE" : ""].join(" | ")`));
     }
     const pic = async f => writeFileSync(f, Buffer.from((await send("Page.captureScreenshot", { format: "png" }, s)).data, "base64"));
     await js(`(() => { rate.value = 100; rate.oninput(); return cost.textContent; })()`);
-    await send("Emulation.setDeviceMetricsOverride", { width: 393, height: 1250, deviceScaleFactor: 1, mobile: true }, s); await js(`(() => { const p = document.getElementById("pick"); p.value = "A2"; p.onchange(); })()`); await new Promise(r => setTimeout(r, 900));
+    await send("Emulation.setDeviceMetricsOverride", { width: 393, height: 1250, deviceScaleFactor: 1, mobile: true }, s); await js(`(() => { const p = document.getElementById("pick"); for (const v of ["B1", "A2"]) { p.value = v; p.onchange(); } })()`); await js("new Promise(ok => { const t = Date.now(), f = () => (liftlog.numbers().video === 'A2' && liftlog.ready()) || Date.now() - t > 30000 ? ok() : setTimeout(f, 50); f(); })");
     console.log("phone:", await js("document.documentElement.scrollWidth > innerWidth ? 'TOO WIDE' : 'fits'")); await pic(join(tmpdir(), "liftlog_phone.png"));
     await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, s);
-    await send("Page.navigate", { url: pathToFileURL(join(root, "dashboard/details.html")).href + "#v=A2&m=claude_reader_current&play=0&tab=accuracy" }, s); await new Promise(r => setTimeout(r, 1800));
+    await send("Page.navigate", { url: (PAGE.startsWith("http") ? new URL("details.html", PAGE) : pathToFileURL(join(root, "dashboard/details.html"))).href + "#v=A2&m=claude_reader_current&play=0&tab=accuracy" }, s); await new Promise(r => setTimeout(r, 1800));
     console.log("details:", await js("document.title + ' | ' + document.getElementById('step-tiles').innerText.replace(/\\n+/g, ' / ').slice(0, 160)")); await pic(join(tmpdir(), "liftlog_details.png"));
     console.log(errors.length, "page errors", errors.join("\n")); process.exitCode = errors.length ? 1 : 0; throw "done";
   }

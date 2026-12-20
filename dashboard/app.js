@@ -300,7 +300,7 @@
     }
     box.appendChild(tile("Steps, strict", pct(d.share_right), ["every second counts, five steps"]));
     box.appendChild(tile("A second person", pct(d.second_person), ["agreed with the author, on the parts both labelled (" + d.hours.toFixed(1) + " of " + d.of_hours.toFixed(1) + " hours)"]));
-    box.appendChild(tile("Claude, on those same parts", pct(d.reader_same_parts), ["agreed with the author"]));
+    box.appendChild(tile("VLM reader, on those same parts", pct(d.reader_same_parts), ["agreed with the author"]));
     box.appendChild(tile("Always guess Positioning", pct(d.always_positioning), ["reference, no model"]));
     d.by_step.forEach(function (x, k) {
       var c = cell("Step", [chip(k), " " + STEPS[k]]); c.className = "head";
@@ -431,7 +431,7 @@
   function renderFooter() {
     var o = V.original_size;
     $("foot-frames").textContent = "The replay video is reduced to " + V.video.w + "x" + V.video.h + " for display, one frame per recorded second. " +
-      "The GPT-6.3 and Claude methods read the original " + o[0] + "x" + o[1] + " frames; the trained detector read reduced copies. Shapes on the replay are the trained detector's own boxes.";
+      "The vision-language models read the original " + o[0] + "x" + o[1] + " frames; the trained detector read reduced copies. Shapes on the replay are the trained detector's own boxes.";
     $("foot-gen").textContent = "Data written by scripts/export_dashboard.py on " + IDX.generated + ".";
   }
 

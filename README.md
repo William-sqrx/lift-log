@@ -2,7 +2,9 @@
 
 **A building-site camera already films every crane lift. Lift log turns that video into the answer a site manager needs: where did the crane's time go, and which lifts should we look at?**
 
-[![The Lift log dashboard replaying a site recording: steps, lifts, and the minutes lost on slow lifts](docs/img/demo.gif)](docs/img/demo.mp4)
+### [▶ Open the live dashboard](https://william-sqrx.github.io/lift-log/)
+
+[![The Lift log dashboard replaying a site recording: steps, lifts, and the minutes lost on slow lifts](docs/img/demo.gif)](https://william-sqrx.github.io/lift-log/)
 
 <sub>The real dashboard on a real site recording, sped up: one lift, then the slowest one. [Sharper video](docs/img/demo.mp4) · [Still picture](docs/img/dashboard.png)</sub>
 
@@ -43,16 +45,16 @@ The step-by-step scores, counted strictly and with an allowance, are in [the ful
 
 ## How it works
 
-![Camera pictures, Claude finds each lift, Claude zooms in, code writes the log](docs/img/how_it_works.svg)
+![Camera pictures, the VLM finds each lift, the VLM zooms in, code writes the log](docs/img/how_it_works.svg)
 
-The boxes on the dashboard video come from [RF-DETR](https://github.com/roboflow/rf-detr), Roboflow's open-source model, fine-tuned here on cranes
+The reader is a vision-language model (VLM), here Claude Opus 5.5, used as it is, with no training. The boxes on the dashboard video come from [RF-DETR](https://github.com/roboflow/rf-detr), Roboflow's open-source model, fine-tuned here on cranes
 and modules. The steps do not depend on them.
 
 ## Three designs, and why this one
 
-![Three designs: trained pipeline, sequence model, Claude reader](docs/img/designs.svg)
+![Three designs: trained pipeline, sequence model, VLM reader](docs/img/designs.svg)
 
-| | A. Trained pipeline | B. Sequence model | C. Claude reader |
+| | A. Trained pipeline | B. Sequence model | C. VLM reader |
 |---|---|---|---|
 | Right step, on the test site¹ | 45% | 68% | **99%**² |
 | Training needed | 1,765 pictures with boxes | A step label for every second | **None** |
@@ -64,10 +66,10 @@ and modules. The steps do not depend on them.
 <sub>¹ The same rule for all three: site B, one minute allowed at each change, lifting and positioning counted as one. Always guessing "positioning" gets 58%.<br>
 ² After improving it with this site's mistakes in view. On its first run there, without having seen the site, it got 89%. [Strict scores](docs/ENGINEERING.md#side-by-side).</sub>
 
-**My conclusion: use both.** A small detector on the site watches all day for little cost. Claude looks only at the moments that matter. A person
+**My conclusion: use both.** A small detector on the site watches all day for little cost. The VLM looks only at the moments that matter. A person
 checks one hour a week, and the mistakes become training data.
 
-![Proposed design: small model on the edge, Claude for key moments, a person to check](docs/img/target_design.svg)
+![Proposed design: small model on the edge, a VLM for key moments, a person to check](docs/img/target_design.svg)
 
 Every attempt, with its trade-offs, speed, token use and scaling limits, is in [Engineering](docs/ENGINEERING.md).
 
@@ -75,9 +77,9 @@ Every attempt, with its trade-offs, speed, token use and scaling limits, is in [
 
 | In the field | What I changed |
 |---|---|
-| Claude said "waiting" while a worker was hooking up. It had been given a shrunken picture, so the worker was a blur | It gets full-quality pieces of the original picture, and chooses where to zoom in |
+| The VLM said "waiting" while a worker was hooking up. It had been given a shrunken picture, so the worker was a blur | It gets full-quality pieces of the original picture, and chooses where to zoom in |
 | "Hooking up" was logged with nobody there. Code had filled a gap without looking | The whole stretch is checked in pictures, not assumed |
-| The detector found the crane well but lost modules standing against the building | Claude reads the pictures directly, and does not depend on the detector |
+| The detector found the crane well but lost modules standing against the building | The VLM reads the pictures directly, and does not depend on the detector |
 | A good score could hide badly timed lifts | Two scores are always shown: right step, and right start and end |
 
 The first two changes, with clearer definitions, took the strict step score from 83% to 89%. They were made together, so I cannot say how much each one gave.
@@ -102,8 +104,8 @@ The [runbook](docs/RUNBOOK.md) already covers the camera check, the questions to
 
 ## Try it
 
-**Dashboard:** open `dashboard/index.html` in a browser; nothing to install. The lift log works straight away. The site videos are too big
-for this repository; [dashboard/README.md](dashboard/README.md) has the command that rebuilds them.
+**Dashboard:** [open it in your browser](https://william-sqrx.github.io/lift-log/), with small videos of seven of the eight recordings. From a copy of this
+repository, open `dashboard/index.html`; the full-size videos are too big to include, and [dashboard/README.md](dashboard/README.md) has the command that rebuilds them.
 
 **Checks:** Python 3.11 with `requirements.txt`.
 
@@ -114,7 +116,7 @@ python -I scripts/step_scores.py      # the step score, from the locked answers
 python -I scripts/rerun_exam_b.py     # re-run the trained pipeline on the test site and compare
 ```
 
-No videos or graphics card are needed for these. The Claude reading itself cannot be re-run with one command: it was done by Claude
+No videos or graphics card are needed for these. The VLM reading itself cannot be re-run with one command: it was done by Claude
 agents in a working session. Their guide, picture tool, answers and scores are in [results/sharp](results/sharp/).
 
 ## Read more
