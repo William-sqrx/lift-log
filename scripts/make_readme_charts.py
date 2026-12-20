@@ -149,12 +149,13 @@ def engineering(d):
 
 
 def results():
-    lt = json.loads((ROOT / "results/allowance_scores.json").read_text())["lift_times"]
+    a = json.loads((ROOT / "results/allowance_scores.json").read_text())
+    lt, hours = a["lift_times"], sum(r["hours"] for r in a["recordings"])
     s = Svg(1200, 220, "Lift times are right to 99 percent on a typical lift")
     for k, (big, head, line) in enumerate((
-            (f"{lt['typical_share_right']:.0%}", "of the lift time right", f"typical lift: {lt['typical_error_s']} s off a person’s timing"),
-            (f"{lt['within_60_s']} of {lt['lifts']}", "lifts timed within a minute", "of those filmed from start to end"),
-            (f"{lt['lifts_found']} of {lt['lifts_in_labels']}", "lifts found", f"and {lt['lifts_invented']} counted that was not there"))):
+            (f"{lt['typical_share_right']:.0%}", "of the lift time right", "on a typical lift"),
+            (f"{lt['typical_error_s']} s", "from a person’s timing", "on a typical lift of about 24 minutes"),
+            (f"{hours:.1f} hours", "of real site video", "5 building sites, 8 cameras"))):
         x = 22 + k * 392
         s.box(x, 22, 372, 176, CARD, 12, LINE)
         s.text(x + 24, 98, big, 62, INK, True), s.text(x + 24, 142, head, 20, INK, True), s.text(x + 24, 170, line, 17, DIM)

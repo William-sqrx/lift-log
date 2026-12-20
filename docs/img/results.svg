@@ -3,12 +3,12 @@
 <rect x="22.0" y="22.0" width="372.0" height="176.0" rx="12" fill="#161b22" stroke="#30363d"/>
 <text x="46.0" y="98.0" font-size="62" fill="#f0f3f6" text-anchor="start" font-weight="700">99%</text>
 <text x="46.0" y="142.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">of the lift time right</text>
-<text x="46.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">typical lift: 18.5 s off a person’s timing</text>
+<text x="46.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">on a typical lift</text>
 <rect x="414.0" y="22.0" width="372.0" height="176.0" rx="12" fill="#161b22" stroke="#30363d"/>
-<text x="438.0" y="98.0" font-size="62" fill="#f0f3f6" text-anchor="start" font-weight="700">26 of 28</text>
-<text x="438.0" y="142.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">lifts timed within a minute</text>
-<text x="438.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">of those filmed from start to end</text>
+<text x="438.0" y="98.0" font-size="62" fill="#f0f3f6" text-anchor="start" font-weight="700">18.5 s</text>
+<text x="438.0" y="142.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">from a person’s timing</text>
+<text x="438.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">on a typical lift of about 24 minutes</text>
 <rect x="806.0" y="22.0" width="372.0" height="176.0" rx="12" fill="#161b22" stroke="#30363d"/>
-<text x="830.0" y="98.0" font-size="62" fill="#f0f3f6" text-anchor="start" font-weight="700">39 of 41</text>
-<text x="830.0" y="142.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">lifts found</text>
-<text x="830.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">and 1 counted that was not there</text></svg>
+<text x="830.0" y="98.0" font-size="62" fill="#f0f3f6" text-anchor="start" font-weight="700">20.3 hours</text>
+<text x="830.0" y="142.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">of real site video</text>
+<text x="830.0" y="170.0" font-size="17" fill="#9aa4af" text-anchor="start">5 building sites, 8 cameras</text></svg>

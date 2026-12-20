@@ -36,7 +36,7 @@ difficult fit. The log shows where to look; it does not promise a saving. The da
 
 ## Does it work?
 
-![99% of the lift time right on a typical lift, 26 of 28 lifts within a minute, 39 of 41 lifts found](docs/img/results.svg)
+![99% of the lift time right on a typical lift, 18.5 seconds from a person's timing, measured on 20.3 hours of site video](docs/img/results.svg)
 
 These are measured against a person's labels on all eight recordings. The method was improved on these same recordings, so a new site is the next real test.
 The step-by-step scores, counted strictly and with an allowance, are in [the full results](docs/DETAILS.md#with-a-time-allowance).
