@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lift log: accuracy and details</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #14181e;
+    --panel2: #1b2028;
+    --line: #262c35;
+    --ink: #eef1f4;
+    --soft: #98a1ad;
+    --faint: #5d6672;
+    --differ: #ef6461;
+    --focus: #8ab8ff;
+    --accent: #8b949e;
+    /* step colours, tuned for a dark stage (same in data/app.js) */
+    --s-0: #8b949e; --s-1: #d28e05; --s-2: #338ced; --s-3: #e24d8b; --s-4: #00a888;
+    --t-big: 28px; --t-mid: 18px; --t-body: 14px; --t-small: 12px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--t-body); line-height: 1.45; -webkit-text-size-adjust: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  body.replay-on { overflow: hidden; height: 100vh; height: 100dvh; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  a { color: var(--focus); }
+  p { margin: 0; }
+  h1, h2, h3 { font-size: var(--t-mid); font-weight: 600; margin: 0; line-height: 1.3; }
+  h3 { font-size: var(--t-body); }
+  .small { font-size: var(--t-small); color: var(--soft); }
+  .big { font-size: var(--t-big); font-weight: 600; line-height: 1.15; }
+  .chip { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+
+  /* ---------------------------------------------------------------- the stage */
+  .stage { position: fixed; inset: 0; overflow: hidden; background: var(--bg); user-select: none; -webkit-user-select: none; }
+  .picture { position: absolute; inset: 0; }
+  .picture video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
+    filter: grayscale(.85) brightness(.48) contrast(.95) blur(1.2px); }
+  .picture canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .corner { position: absolute; top: 22px; font-size: 13px; letter-spacing: .02em; color: var(--soft); z-index: 2; }
+  .corner.tl { left: 26px; color: var(--ink); font-weight: 500; }
+  .corner.tr { right: 26px; }
+  .vignette { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; pointer-events: none;
+    background: radial-gradient(60% 75% at 50% 100%, rgba(11,13,16,.78), rgba(11,13,16,0) 70%); }
+
+  .hud { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; z-index: 2; }
+  .note { font-size: 14px; color: var(--soft); height: 22px; opacity: 0; transition: opacity .6s var(--ease); }
+  .note.show { opacity: 1; }
+  .word { font-size: 64px; font-weight: 300; letter-spacing: .01em; line-height: 1.05; color: var(--accent); transition: color .45s var(--ease); }
+  .sub { font-size: 17px; color: var(--ink); opacity: .82; margin-top: 8px; letter-spacing: .01em; }
+  .dots { display: flex; gap: 6px; margin-top: 18px; }
+  .dots i { position: relative; width: 30px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; transition: background .45s var(--ease); }
+  .dots i:first-child { margin-right: 8px; }
+  .dots i.on { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .dots i b { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); opacity: 0; will-change: transform; }
+  .dots i.on b { opacity: 1; }
+
+  .caption { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; font-size: var(--t-small); color: var(--soft); pointer-events: none; z-index: 2;
+    opacity: 1; transition: opacity 1.2s var(--ease); padding: 0 16px; }
+  .caption.gone { opacity: 0; }
+
+  /* hairline timeline: the method's steps, a playhead; thicker under the pointer */
+  .bar { position: absolute; left: 26px; right: 26px; bottom: 12px; height: 22px; cursor: pointer; z-index: 3; touch-action: none; }
+  .bar .rail { position: absolute; left: 0; right: 0; bottom: 8px; height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255,255,255,.08);
+    transform-origin: 50% 100%; transition: transform .2s var(--ease); }
+  .bar:hover .rail, .bar.active .rail { transform: scaleY(3); }
+  .rail .seg { position: absolute; top: 0; bottom: 0; opacity: .75; }
+  .rail .gap { position: absolute; top: 0; bottom: 0; background: var(--bg); }
+  .rail .later { position: absolute; inset: 0; background: rgba(11,13,16,.72); transform-origin: 100% 50%; will-change: transform; }
+  .bar .head { position: absolute; left: 0; bottom: 4px; width: 2px; height: 11px; margin-left: -1px; border-radius: 1px; background: var(--ink); will-change: transform; }
+
+  /* controls: appear on pointer, tap or key; fade away */
+  .controls { position: absolute; left: 26px; right: 26px; bottom: 40px; display: flex; align-items: center; gap: 10px; z-index: 4;
+    opacity: 0; transform: translateY(4px); transition: opacity .3s var(--ease), transform .3s var(--ease); pointer-events: none; }
+  .controls.show { opacity: 1; transform: none; pointer-events: auto; }
+  .ctl { border: 1px solid rgba(255,255,255,.16); background: rgba(20,24,30,.72); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  .ctl:hover { border-color: rgba(255,255,255,.36); }
+  .speeds { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(20,24,30,.72); border: 1px solid rgba(255,255,255,.12); }
+  .speed { border: 0; background: transparent; color: var(--soft); padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 13px; }
+  .speed[aria-checked="true"] { background: rgba(255,255,255,.12); color: var(--ink); }
+  .ctime { font-size: 13px; color: var(--soft); margin-left: 4px; }
+  .controls .spacer { flex: 1; }
+
+  .bigplay { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 5; border: 1px solid rgba(255,255,255,.4);
+    background: rgba(20,24,30,.8); color: #fff; border-radius: 999px; padding: 12px 28px; font-size: var(--t-mid); cursor: pointer; }
+  .stagemsg { position: absolute; left: 0; right: 0; top: 40%; text-align: center; color: var(--soft); padding: 0 24px; z-index: 2; }
+
+  /* ---------------------------------------------------------------- details drawer */
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100%; z-index: 10; background: #101318;
+    border-left: 1px solid var(--line); overflow-y: auto; padding: 18px 20px 28px; transform: translateX(100%); visibility: hidden;
+    transition: transform .35s var(--ease), visibility 0s linear .35s; overscroll-behavior: contain; }
+  .drawer.open { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+  .drawer .dhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .drawer section { padding: 14px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .drawer section:first-of-type { border-top: 0; padding-top: 4px; }
+  .x { border: 0; background: transparent; color: var(--soft); cursor: pointer; font-size: 13px; padding: 6px 8px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 4px; }
+  .choice { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 10px; cursor: pointer; text-align: left; font-size: 13px; }
+  .choice[aria-checked="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+  .choice:disabled { cursor: default; color: var(--faint); background: transparent; }
+  .choice .small { display: block; color: inherit; opacity: .8; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .switch .knob { width: 34px; height: 20px; border-radius: 999px; background: var(--line); position: relative; flex: none; transition: background .15s; }
+  .switch .knob::after { content: ""; position: absolute; left: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); transition: transform .15s; }
+  .switch input:checked + .knob { background: var(--focus); }
+  .switch input:checked + .knob::after { transform: translateX(14px); }
+  .switch input:focus-visible + .knob { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .linkbtn { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 7px 12px; cursor: pointer; justify-self: start; }
+
+  /* compare timeline inside the drawer */
+  .tl { display: flex; gap: 8px; }
+  .labs { flex: none; width: 56px; padding-top: 4px; }
+  .lab { font-size: var(--t-small); color: var(--soft); display: flex; align-items: center; justify-content: flex-end; white-space: nowrap; line-height: 1; }
+  .h-lifts { height: 20px; } .h-steps { height: 14px; } .h-diff { height: 10px; } .h-axis { height: 18px; }
+  .truthrow { display: none; }
+  .truth-on .truthrow { display: block; }
+  .truth-on .lab.truthrow { display: flex; }
+  .tracks { position: relative; flex: 1; min-width: 0; overflow: hidden; padding-top: 4px; touch-action: pan-y; cursor: pointer; }
+  .track { position: relative; }
+  .track.steps { background: var(--panel); }
+  .diffbar { position: absolute; left: 0; right: 0; top: 2px; height: 6px; }
+  .seg { position: absolute; top: 0; bottom: 0; }
+  .tracks .gap { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, var(--bg) 0 3px, #3a424e 3px 5px); }
+  .bracket { position: absolute; height: 8px; border: 2px solid var(--ink); }
+  .track.lifts.top .bracket { bottom: 2px; border-bottom: none; }
+  .track.lifts.bottom .bracket { top: 2px; border-top: none; }
+  .bracket.partly { border-style: dashed; }
+  .bracket b { position: absolute; left: 2px; font-weight: 500; font-size: var(--t-small); line-height: 1; }
+  .track.lifts.top .bracket b { bottom: 8px; }
+  .track.lifts.bottom .bracket b { top: 8px; }
+  .bracket.bad { border-color: var(--differ); }
+  .bracket.bad b { color: var(--differ); white-space: nowrap; }
+  .tick { position: absolute; top: 4px; font-size: var(--t-small); color: var(--soft); transform: translateX(-50%); white-space: nowrap; }
+  .tick.first { transform: none; } .tick.last { transform: translateX(-100%); }
+  .future { position: absolute; left: 0; top: 0; width: 100%; bottom: 18px; background: rgba(16,19,24,1); transform-origin: 100% 50%; pointer-events: none; will-change: transform; }
+  .headwrap { position: absolute; left: 0; top: 0; width: 100%; bottom: 18px; pointer-events: none; will-change: transform; }
+  .phead { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+  .readout .bad { color: var(--differ); }
+
+  .liftcards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .card { background: var(--panel); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+  .card.live { outline: 1px solid var(--line); }
+  .card.bad { outline: 1px solid var(--differ); }
+  .card .big { font-size: var(--t-mid); margin: 2px 0 6px; }
+  .verdict { font-size: var(--t-small); color: var(--soft); }
+  .verdict.bad, .tag.bad { color: var(--differ); }
+  .tag.bad { border-color: var(--differ); }
+  .split { display: flex; height: 8px; width: 100%; border-radius: 3px; overflow: hidden; background: var(--panel2); }
+  .split div { height: 100%; }
+  .tag { display: inline-block; font-size: var(--t-small); padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--soft); margin-left: 6px; white-space: nowrap; }
+  .feed { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+  .feed li { display: flex; gap: 10px; align-items: baseline; padding: 5px 2px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+  .feed li:hover { background: var(--panel); }
+  .feed li .when { color: var(--soft); min-width: 52px; font-size: var(--t-small); }
+  .feed li .chip { align-self: center; }
+
+  /* ---------------------------------------------------------------- scores page (Accuracy) */
+  .acc { max-width: 1400px; margin: 0 auto; padding: 18px 24px 40px; }
+  .acc .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+  .acc .pickers { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; align-items: center; }
+  .acc .picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .acc .honest { margin-top: 10px; }
+  .acc section { margin-top: 30px; }
+  .acc section > h2 { margin-bottom: 2px; }
+  .acc .lead { margin-bottom: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .tile { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  .tile .big { margin: 4px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; font-size: var(--t-small); color: var(--soft); padding: 0 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+  td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td .sub { display: block; font-size: var(--t-small); color: var(--soft); }
+  .liftlog tbody tr { cursor: pointer; }
+  .liftlog tbody tr:hover td { background: var(--panel); }
+  .liftlog .split { max-width: 220px; min-width: 110px; height: 12px; }
+  .liftlog .split + .split { height: 6px; margin-top: 4px; }
+  .compare tr.ref td { color: var(--soft); }
+  .compare tr.ref td.head { color: var(--ink); }
+  .compare tr.picked td.head { font-weight: 600; }
+  .notes { margin-top: 14px; display: grid; gap: 6px; max-width: 900px; }
+  footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+
+  /* ---------------------------------------------------------------- portrait phones */
+  @media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    .stage { display: flex; flex-direction: column; justify-content: center; padding: 46px 0 104px; }
+    .corner { top: 14px; }
+    .corner.tl { left: 16px; } .corner.tr { right: 16px; }
+    .picture { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; flex: none; }
+    .vignette { display: none; }
+    .hud { position: relative; bottom: auto; flex: none; margin-top: 30px; }
+    .word { font-size: 44px; }
+    .sub { font-size: 16px; }
+    .caption { bottom: 96px; }
+    .bar { left: 16px; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .controls { left: 16px; right: 16px; bottom: calc(44px + env(safe-area-inset-bottom)); flex-wrap: wrap; }
+    .ctime { display: none; }
+    .drawer { top: auto; left: 0; right: 0; width: 100%; height: 78vh; height: 78dvh; border-left: 0; border-top: 1px solid var(--line);
+      border-radius: 14px 14px 0 0; transform: translateY(100%); }
+    .drawer.open { transform: none; }
+    .acc { padding: 12px 12px 32px; }
+    .acc .pickers { margin-left: 0; }
+    .tiles { grid-template-columns: 1fr; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards thead { display: none; }
+    table.cards tr { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    table.cards td { border: none; padding: 4px 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; }
+    table.cards td::before { content: attr(data-label); font-size: var(--t-small); color: var(--soft); }
+    table.cards td.head { display: block; font-weight: 600; padding-bottom: 6px; }
+    table.cards td.head::before { content: none; }
+    .liftlog .split { max-width: none; }
+  }
+  @media (max-width: 1000px) and (min-width: 701px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    .word, .dots i, .note, .caption, .controls, .drawer, .bar .rail { transition: none; }
+  }
+</style>
+</head>
+<body class="replay-on">
+
+<!-- Replay: one stage -->
+<main class="stage" id="stage" aria-label="Replay">
+  <div class="picture" id="picture">
+    <video id="video" muted playsinline preload="auto" disableremoteplayback aria-hidden="true"></video>
+    <canvas id="scene" aria-hidden="true"></canvas>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="corner tl"><a href="index.html">Back to the overview</a></div>
+  <div class="corner tr" id="count" aria-live="polite"></div>
+
+  <div class="hud" id="hud">
+    <div class="note" id="note" aria-live="polite"></div>
+    <div class="word" id="word"></div>
+    <div class="sub" id="sub"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+
+  <p class="caption" id="caption"></p>
+  <div class="stagemsg" id="stagemsg" hidden></div>
+  <button class="bigplay" id="bigplay" hidden>Play the replay</button>
+
+  <div class="controls" id="controls">
+    <button class="ctl" id="play" aria-label="Play">Play</button>
+    <div class="speeds" id="speeds" role="radiogroup" aria-label="Replay speed"></div>
+    <span class="ctime" id="ctime"></span>
+    <span class="spacer"></span>
+    <button class="ctl" id="open-details" aria-controls="drawer" aria-expanded="false">Details</button>
+  </div>
+
+  <div class="bar" id="bar" role="slider" tabindex="0" aria-label="Moment in the recording">
+    <div class="rail" id="rail"><div class="later" id="later"></div></div>
+    <div class="head" id="head"></div>
+  </div>
+</main>
+
+<!-- Details: everything else -->
+<aside class="drawer" id="drawer" aria-label="Details">
+  <div class="dhead"><h2>Details</h2><button class="x" id="close-details">Close</button></div>
+  <section>
+    <p class="small" id="honest"></p>
+    <p class="small" id="shapes-note"></p>
+  </section>
+  <section>
+    <span class="small" id="vlab">Video</span>
+    <div class="choices" data-pick="videos" role="radiogroup" aria-labelledby="vlab"></div>
+    <span class="small" id="mlab">Method</span>
+    <div class="choices" data-pick="methods" role="radiogroup" aria-labelledby="mlab"></div>
+  </section>
+  <section>
+    <label class="switch"><input type="checkbox" id="truth"><span class="knob" aria-hidden="true"></span><span>Check against the author's labels</span></label>
+    <div class="tl" id="tl">
+      <div class="labs" aria-hidden="true">
+        <div class="lab h-lifts">Lifts</div>
+        <div class="lab h-steps">System</div>
+        <div class="lab h-diff truthrow">Differs</div>
+        <div class="lab h-steps truthrow">True</div>
+        <div class="lab h-lifts truthrow">True lifts</div>
+        <div class="lab h-axis"></div>
+      </div>
+      <div class="tracks" id="tracks" tabindex="0" role="slider" aria-label="Moment in the recording">
+        <div class="track lifts top h-lifts" id="t-syslifts"></div>
+        <div class="track steps h-steps" id="t-sys"></div>
+        <div class="track h-diff truthrow"><div class="diffbar" id="t-diff"></div></div>
+        <div class="track steps h-steps truthrow" id="t-true"></div>
+        <div class="track lifts bottom h-lifts truthrow" id="t-truelifts"></div>
+        <div class="track h-axis" id="t-axis"></div>
+        <div class="future" id="future"></div>
+        <div class="headwrap" id="headwrap"><div class="phead"></div></div>
+      </div>
+    </div>
+    <p class="readout small" id="readout" hidden></p>
+  </section>
+  <section>
+    <h3>Lifts so far</h3>
+    <p class="small">A lift is added when its Returning step ends. Tap one to jump to its start.</p>
+    <div class="liftcards" id="cards"></div>
+  </section>
+  <section>
+    <h3>Events</h3>
+    <ol class="feed" id="feed"></ol>
+  </section>
+  <section>
+    <button class="linkbtn" id="open-scores">Scores and the full lift log</button>
+    <p class="small">Data: MoCIV dataset by Byungjoo Choi, Ajou University, <a href="https://zenodo.org/records/24707712">zenodo.org/records/24707712</a>, licence CC BY 4.0.</p>
+  </section>
+</aside>
+
+<!-- Scores (Accuracy) -->
+<div id="accuracy" class="acc" hidden>
+  <div class="top">
+    <h1>Lift log</h1>
+    <button class="linkbtn" id="back-replay">Back to the replay</button>
+    <div class="pickers">
+      <div class="picker"><span class="small" id="vlab2">Video</span><div class="choices" data-pick="videos" role="radiogroup" aria-labelledby="vlab2"></div></div>
+      <div class="picker"><span class="small" id="mlab2">Method</span><div class="choices" data-pick="methods" role="radiogroup" aria-labelledby="mlab2"></div></div>
+    </div>
+  </div>
+  <p class="honest small" id="acc-honest"></p>
+  <section>
+    <h2>How right is it?</h2>
+    <p class="small lead">All eight videos, against the dataset author's labels. After the fact, not a test: the method was improved on these videos. First the lift times, then the steps, first strict and then with a minute allowed at each change.</p>
+    <div class="tiles" id="step-tiles"></div>
+    <table class="compare cards" id="step-table" style="margin-top:24px">
+      <thead><tr><th>Step</th><th>Same step</th><th>When it differs, mostly</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Every method on this video</h2>
+    <p class="small lead" id="cmp-lead"></p>
+    <table class="compare cards" id="compare">
+      <thead><tr><th>Method</th><th>Seconds with the right step</th><th>Lifts timed right</th><th>Lifts found</th><th>Lifts invented</th><th>Typical start error</th><th>Typical end error</th><th>What it rests on</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="notes small" id="cmp-notes"></div>
+  </section>
+  <section>
+    <h2>This recording</h2>
+    <p class="small lead" id="sum-lead"></p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+  <section>
+    <h2>Lift log against the author's labels</h2>
+    <p class="small lead" id="log-lead"></p>
+    <table class="liftlog cards" id="liftlog">
+      <thead><tr><th>Lift</th><th>Start</th><th>Lift-off</th><th>End</th><th>Length</th><th>Where the time went</th><th>Longest step</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <footer class="small">
+    <p>Data: MoCIV dataset by Byungjoo Choi, Ajou University, <a href="https://zenodo.org/records/24707712">zenodo.org/records/24707712</a>, licence CC BY 4.0. "True" steps and lifts are the author's labels.</p>
+    <p id="foot-frames"></p>
+    <p id="foot-gen"></p>
+  </footer>
+</div>
+
+<script src="data/index.js"></script>
+<script src="data/accuracy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
