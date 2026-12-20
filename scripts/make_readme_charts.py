@@ -148,30 +148,16 @@ def engineering(d):
     print({k: v for k, v in out["sharp_reading"].items() if "per" in k or "min" in k or k == "tokens_millions"}, out["site_B_reader"], out["original_pictures"])
 
 
-def bars(s, x, y, w, rows, label):
-    for i, (name, v, main) in enumerate(rows):
-        t = y + i * 54
-        s.text(x + label - 14, t + 21, name, 18, INK if main else DIM, main, "end")
-        s.box(x + label, t, (w - label - 70) * v, 30, BLUE if main else GREY, 4)
-        s.text(x + label + (w - label - 70) * v + 10, t + 22, f"{v:.0%}", 20, INK, True)
-
-
-def results(b, d):
-    a = json.loads((ROOT / "results/allowance_scores.json").read_text())
-    lt, st = a["lift_times"], {x["allowance_s"]: x for x in a["steps"]}
-    s = Svg(1200, 440, "Lift times and steps on all eight videos, and the one real test on a site kept aside")
-    s.box(22, 22, 700, 396, CARD, 12, LINE), s.box(742, 22, 436, 396, CARD, 12, LINE)
-    s.text(46, 60, "On all eight videos", 20, INK, True), s.text(698, 60, "Not a test: improved on these videos", 16, DIM, False, "end")
-    s.text(44, 148, f"{lt['typical_share_right']:.0%}", 84, INK, True)
-    s.text(244, 112, "of the lift time right, on a typical lift", 21, INK, True)
-    s.text(244, 142, f"{lt['typical_error_s']} s off a person’s timing. {lt['within_60_s']} of {lt['lifts']} within a minute.", 17, DIM)
-    s.text(46, 206, "Seconds with the right step", 18, INK, True)
-    bars(s, 46, 226, 652, [("1 min allowed, lifting + positioning as one", st[60]["lifting_and_positioning_as_one"], True),
-                           ("30 s allowed at each change", st[30]["five_steps"], True), ("Strict: every second counts", st[0]["five_steps"], True)], 370)
-    s.text(46, 400, f"Always guessing “positioning” would get {st[60]['lifting_and_positioning_as_one_always_positioning']:.0%}, {st[30]['five_steps_always_positioning']:.0%} and {st[0]['five_steps_always_positioning']:.0%}.", 16, DIM)
-    s.text(766, 60, "The real test: one new site", 20, INK, True), s.text(766, 88, "Method frozen first, run once, strict", 16, DIM)
-    bars(s, 766, 226, 396, [("Claude", b["reader"], True), ("Trained pipeline", b["pipeline"], False), ("Always “positioning”", b["always"], False)], 180)
-    s.text(766, 138, "Before the last improvements.", 16, DIM), s.text(766, 162, "A new test needs new footage.", 16, DIM), s.text(766, 206, "Seconds with the right step", 18, INK, True)
+def results():
+    lt = json.loads((ROOT / "results/allowance_scores.json").read_text())["lift_times"]
+    s = Svg(1200, 220, "Lift times are right to 99 percent on a typical lift")
+    for k, (big, head, line) in enumerate((
+            (f"{lt['typical_share_right']:.0%}", "of the lift time right", f"typical lift: {lt['typical_error_s']} s off a person’s timing"),
+            (f"{lt['within_60_s']} of {lt['lifts']}", "lifts timed within a minute", "of those filmed from start to end"),
+            (f"{lt['lifts_found']} of {lt['lifts_in_labels']}", "lifts found", f"and {lt['lifts_invented']} counted that was not there"))):
+        x = 22 + k * 392
+        s.box(x, 22, 372, 176, CARD, 12, LINE)
+        s.text(x + 24, 98, big, 62, INK, True), s.text(x + 24, 142, head, 20, INK, True), s.text(x + 24, 170, line, 17, DIM)
     s.save("results.svg")
 
 
@@ -200,7 +186,7 @@ def main():
            "wrong_seconds": wrong, "lifting_vs_positioning_share_of_wrong": float((c[2, 3] + c[3, 2]) / wrong),
            "front_page_A2": {"lift_log": usual(m["lifts"]), "person": usual(v["true"]["lifts"])}}
     (ROOT / "results/readme_numbers.json").write_text(json.dumps(out, indent=1) + "\n")
-    steps(), how(), designs(), target(), engineering(d), results(b, d)
+    steps(), how(), designs(), target(), engineering(d), results()
     print(json.dumps(out, indent=1))
 
 

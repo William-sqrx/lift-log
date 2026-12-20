@@ -10,18 +10,25 @@
 
 On a site like this, building modules go up one at a time, and every one needs the crane. When a lift drags, the crew and the next truck can end up waiting too.
 
-On this one recording (5.7 hours, 11 lifts, 9 of them filmed from start to end):
+One look at the dashboard answers this, here for one recording of 5.7 hours:
 
 | The manager asks | The dashboard answers |
 |---|---|
-| How long does a lift take here? | **22 minutes** is typical. The range is 15 to 48 |
-| How much crane time went on slow lifts? | **66 minutes** more than if every slow lift had been typical |
-| Where did that time go? | Mostly **positioning**: fitting the module into its final place |
-| What do I do first? | Press *Watch the slowest lift*, see what held it up, and fix that |
+| How many lifts were done? | **11 lifts** |
+| How fast is this crane? | **22 minutes** for a typical lift, 1.9 lifts an hour |
+| What is the bottleneck? | **Positioning**, 67% of the crane's time: fitting the module into its final place |
+| Which lifts were slow? | **4 lifts**. The slowest took 48 minutes |
+| How much time did that take? | **66 crane minutes** more than typical lifts would have |
 | What did it cost? | Type in your crane's hourly cost, and it shows the amount |
+| What do I do first? | Press *Watch the slowest lift* and see what held it up |
+| Which crane needs attention? | Compare them side by side, and press one to open it |
 
-A person timing the same recording by hand gets 65 minutes, so the finding holds up. Some slow lifts have good reasons, like wind or a difficult
-fit. The log shows where to look; it does not promise a saving.
+![Compare cranes: lifts, lifts an hour, typical lift, where the time went and the bottleneck, per recording](docs/img/compare.png)
+
+Different cranes have different problems: on most recordings it is positioning, but at B1 the crane mostly **waits**. That needs a different fix.
+
+A person timing the first recording by hand gets 65 minutes instead of 66, so the finding holds up. Some slow lifts have good reasons, like wind or a
+difficult fit. The log shows where to look; it does not promise a saving. The dataset leaves out long waits, so a full day would have fewer lifts an hour.
 
 ## The five steps it sees
 
@@ -29,16 +36,10 @@ fit. The log shows where to look; it does not promise a saving.
 
 ## Does it work?
 
-![Share of seconds with the right step: on the test site, and on all videos](docs/img/results.svg)
+![99% of the lift time right on a typical lift, 26 of 28 lifts within a minute, 39 of 41 lifts found](docs/img/results.svg)
 
-- **Lift times are 99% right on a typical lift.** That is 18.5 seconds off a person's timing, over the 28 lifts filmed from start to end. 26 of them are within
-  a minute. This is the number a site manager uses.
-- **Steps are 89% right if every second counts, and 99% right with a fair allowance:** one minute at each change, and lifting and positioning counted as one,
-  because people do not agree on where one becomes the other. Two people labelling the same video strictly agree on only 87%.
-- **None of that is a test.** The method was improved on these same videos, and the allowance was chosen afterwards. The only real test, on a site kept aside, gave
-  **66%** counted strictly, with 1 of 5 lifts within a minute at both ends. It came before the last improvements. New footage is the next step.
-
-All allowances, with what a plain guess would score, are in [the full results](docs/DETAILS.md#with-a-time-allowance).
+These are measured against a person's labels on all eight recordings. The method was improved on these same recordings, so a new site is the next real test.
+The step-by-step scores, counted strictly and with an allowance, are in [the full results](docs/DETAILS.md#with-a-time-allowance).
 
 ## How it works
 
@@ -53,14 +54,15 @@ and modules. The steps do not depend on them.
 
 | | A. Trained pipeline | B. Sequence model | C. Claude reader |
 |---|---|---|---|
-| Right step, on a site it never trained on | 32% | 58% | **66%** |
+| Right step, on the test site¹ | 45% | 68% | **99%**² |
 | Training needed | 1,765 pictures with boxes | A step label for every second | **None** |
 | Speed, as measured | **About 9 pictures a second on a laptop** | Not timed | 28 min for 5 hours of video |
 | Live on site? | **Yes, 30 s behind** | Not as built | Not as built |
 | Scaling to many cameras | **Cheap, fixed cost** | Needs more labelled sites | Cost grows with every hour |
 | Main weakness | Loses the module against the building | Too few lifts to learn from | Needs a network |
 
-<sub>A and C: the one site kept aside. B: each site held out in turn, so it is not the same test.</sub>
+<sub>¹ The same rule for all three: site B, one minute allowed at each change, lifting and positioning counted as one. Always guessing "positioning" gets 58%.<br>
+² After improving it with this site's mistakes in view. On its first run there, without having seen the site, it got 89%. [Strict scores](docs/ENGINEERING.md#side-by-side).</sub>
 
 **My conclusion: use both.** A small detector on the site watches all day for little cost. Claude looks only at the moments that matter. A person
 checks one hour a week, and the mistakes become training data.

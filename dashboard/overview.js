@@ -47,6 +47,14 @@
       target = full[0] || lifts[0]; go.textContent = "Watch lift " + target.n;
     }
     go.onclick = function () { seek(target.a); play(true); };
+    var most = tot.indexOf(Math.max.apply(null, tot)), k5 = $("kpis"); k5.replaceChildren();
+    [["Lifts", lifts.length, full.length + " filmed from start to end"],
+     ["Typical lift", typical ? min(typical) + " min" : "–", typical ? "half are faster, half slower" : "too few complete lifts"],
+     ["Crane speed", (lifts.length / (V.seconds / 3600)).toFixed(1) + " lifts an hour", "per recorded hour"],
+     ["Bottleneck", NAME[most], Math.round(100 * tot[most] / V.seconds) + "% of the crane’s time", most],
+     ["Waiting", min(tot[0]) + " min", "nothing on the hook"]].forEach(function (x) {
+      var d = el("div"), b = el("b", "", x[1]); if (x[3] != null) b.prepend(el("i", "", null, "background:" + COL[x[3]])); d.append(el("small", "", x[0]), b, el("em", "", x[2])); k5.append(d);
+    });
     $("all").textContent = (V.seconds / 3600).toFixed(1) + " hours recorded";
     $("total").replaceChildren(); $("mins").replaceChildren();
     tot.map(function (s, k) { return [s, k]; }).filter(function (x) { return x[0]; }).sort(function (a, b) { return b[0] - a[0]; }).forEach(function (x) {
@@ -75,6 +83,18 @@
   function checkLine() {                                             // this recording against a person's timing, full lifts only
     var e = M.lifts.map(function (L) { var t = L.check && V.true.lifts.find(function (x) { return x.n === L.check.true; }); return t && t.start_seen && t.end_seen ? Math.abs(L.length - t.length) : null; }).filter(function (x) { return x != null; });
     $("check").textContent = e.length >= 3 ? "Checked against a person’s timing: a typical lift here is " + Math.round(median(e)) + " seconds off." : "";
+  }
+
+  function cranes() {
+    var box = $("cranes"), all = (window.LIFTLOG_ACCURACY || {}).recordings; box.replaceChildren(); $("compare").hidden = !all; if (!all) return;
+    var top = el("div", "crane top"); ["Recording", "Lifts", "Lifts an hour", "Typical lift", "Where the time went", "Bottleneck"].forEach(function (t) { top.append(el("span", "", t)); }); box.append(top);
+    all.forEach(function (r) {
+      var b = el("button", "crane" + (r.id === V.id ? " on" : "")), bar = el("span", "total"), last = el("span");
+      r.seconds_per_step.map(function (s, k) { return [s, k]; }).filter(function (x) { return x[0]; }).sort(function (a, c) { return c[0] - a[0]; }).forEach(function (x) { bar.append(el("i", "", null, "flex:" + x[0] + ";background:" + COL[x[1]])); });
+      last.append(el("i", "", null, "background:" + COL[r.bottleneck]), NAME[r.bottleneck] + " ", el("small", "", Math.round(r.bottleneck_percent) + "%"));
+      b.append(el("span", "", "Site " + r.id[0] + ", " + r.id), el("span", "", r.lifts), el("span", "", r.lifts_per_hour.toFixed(1)), el("span", "", r.typical_min ? min(r.typical_min * 60) + " min" : "–"), bar, last);
+      b.onclick = function () { open(r.id); window.scrollTo({ top: 0, behavior: "smooth" }); }; box.append(b);
+    });
   }
 
   function timeline() {
@@ -140,7 +160,10 @@
     play(false);
     var go = function () {
       V = window.LIFTLOG_VIDEOS[id]; M = V.methods[METHOD]; var full = read();
-      finding(full); list(); checkLine(); timeline(); $("msg").hidden = true; video.src = V.video.src; $("pick").value = id;
+      finding(full); list(); checkLine(); cranes(); timeline(); $("msg").hidden = true;
+      var packed = window.LIFTLOG_PACKED;                             // the single file carries its videos inside (scripts/make_single_file.py)
+      if (packed && !packed[id]) { video.removeAttribute("src"); video.load(); $("msg").textContent = "The video of this recording is not in this file. The lift log works without it."; $("msg").hidden = false; }
+      else video.src = packed ? URL.createObjectURL(new Blob([Uint8Array.from(atob(packed[id]), function (c) { return c.charCodeAt(0); })], { type: "video/mp4" })) : V.video.src; $("pick").value = id;
       $("boxnote").textContent = V.shapes ? "Boxes are drawn by RF-DETR for orientation only." : "";
       $("key").replaceChildren(); NAME.forEach(function (n, k) { if (k < 5) { var s = el("span"); s.append(el("i", "", null, "background:" + COL[k]), n); $("key").append(s); } });
       seek(lifts[0] ? (lifts.find(function (L) { return L.full; }) || lifts[0]).a : 0);

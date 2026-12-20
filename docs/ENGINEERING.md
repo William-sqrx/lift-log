@@ -10,8 +10,10 @@ work, how right they are, how fast they run and how they would scale. Measured f
 
 | | A. Trained pipeline | B. Sequence model | C. Claude reader |
 |---|---|---|---|
-| **Right step, site never trained on** | 32% (site B) | 58% (each site held out in turn) | 66% (site B) |
-| **Lifts timed right there** | 0 of 5 | 11 of 28 | 1 of 5 |
+| **Right step on site B, one minute allowed¹** | 45% | 68% | 89% on its first run, 99% now² |
+| **Right step on site B, every second counts** | 32% | 49% | 66% on its first run, 86% now² |
+| **Right step, every site held out in turn, strict** | – | 58% | – |
+| **Lifts timed right on sites not trained on** | 0 of 5 | 11 of 28 | 1 of 5 |
 | **After more work on the same videos** | – | – | 89% strict, 99% with a minute allowed and lifting + positioning as one. 26 of 28 lifts. Not a test |
 | **Training needed** | 1,765 pictures with boxes, 55 min | Step labels for every second | None |
 | **Speed, as measured** | About 9 pictures a second on a laptop | Not timed from end to end | 28 min for 5 hours of video |
@@ -19,8 +21,10 @@ work, how right they are, how fast they run and how they would scale. Measured f
 | **Can it run on an edge device?** | The best fit. Not tried | Perhaps: its picture model is larger | No, it needs a network |
 | **When it is wrong, can you see why?** | Yes: boxes and readable rules | Hard | Yes: the pictures it looked at, and its notes |
 
-The columns are not a clean race. A and C were tested on site B; B was scored on all sites, each by a model that never trained on it, with design
-choices that had seen every site. With 5 lifts, 1 of 5 against 0 of 5 proves nothing. A and C also have a caveat each on how clean the test was:
+¹ Lifting and positioning counted as one. Always guessing "positioning" gets 58%, so A does worse than a plain guess here. This rule was chosen after the strict scores were known.
+² "Now" means after the method was improved with the mistakes on these videos in view, site B included. Only the first run was a test.
+
+The columns are not a clean race. B's design choices had seen every site, and its lift count covers all sites; A and C count site B only. With 5 lifts, 1 of 5 against 0 of 5 proves nothing. A and C also have a caveat each on how clean the test was:
 see [DETAILS.md](DETAILS.md#result-on-site-b).
 
 ## A. Trained pipeline

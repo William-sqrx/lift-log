@@ -17,13 +17,13 @@ try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" }), { sessionId: s } = await send("Target.attachToTarget", { targetId, flatten: true });
   const js = async e => { const r = await send("Runtime.evaluate", { expression: e, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails)); return r.result.value; };
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false }, s);
-  await send("Page.navigate", { url: pathToFileURL(join(root, "dashboard/index.html")).href }, s);
+  await send("Page.navigate", { url: pathToFileURL(process.env.PAGE || join(root, "dashboard/index.html")).href }, s);
   for (let i = 0; !(await js("!!window.liftlog && liftlog.ready()").catch(() => false)); i++) { if (i > 150) throw new Error("the dashboard did not load"); await new Promise(r => setTimeout(r, 100)); }
   if (process.argv[2] === "--check") {
     const errors = []; chrome.stdio[4].on("data", d => { for (const m of String(d).split("\0")) if (m.includes('"Runtime.exceptionThrown"')) errors.push(m.slice(0, 400)); });
     await send("Runtime.enable", {}, s);
     for (const v of await js("LIFTLOG_INDEX.videos.map(v => v.id).sort()")) {
-      await js(`(() => { const p = document.getElementById("pick"); p.value = "${v}"; p.onchange(); })()`); await new Promise(r => setTimeout(r, 700));
+      await js(`(() => { const p = document.getElementById("pick"); p.value = "${v}"; p.onchange(); })()`); await js("new Promise(ok => { const t = Date.now(), f = () => liftlog.ready() || !document.getElementById('msg').hidden || Date.now() - t > 8000 ? ok() : setTimeout(f, 50); setTimeout(f, 150); })");
       console.log(v, "|", await js(`[find.textContent, why.textContent, go.textContent, document.querySelectorAll(".lift").length + " lifts", liftlog.ready() ? "video ok" : "NO VIDEO", msg.hidden ? "" : "MESSAGE SHOWN", document.documentElement.scrollWidth > innerWidth ? "TOO WIDE" : ""].join(" | ")`));
     }
     const pic = async f => writeFileSync(f, Buffer.from((await send("Page.captureScreenshot", { format: "png" }, s)).data, "base64"));
@@ -37,6 +37,8 @@ try {
   }
   await js(`document.head.append(Object.assign(document.createElement("style"), { textContent: "*{transition:none!important}" }))`);     // moments are far apart: no half-finished fades
   let n = 0; const shot = async (file, format = "jpeg") => writeFileSync(file, Buffer.from((await send("Page.captureScreenshot", { format, ...(format === "jpeg" ? { quality: 93 } : {}) }, s)).data, "base64"));
+  const size = async () => send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 2 * Math.floor((await js("document.getElementById('compare').getBoundingClientRect().top + scrollY")) / 2) + 8, deviceScaleFactor: 1, mobile: false }, s);
+  await size();                                                            // the demo shows the page down to the comparison
   const frame = async () => shot(`${tmp}/${String(n++).padStart(4, "0")}.jpg`);
   const L = await js("liftlog.lifts().map(x => [x.n, x.a, x.b, x.s, x.full])"), full = L.filter(x => x[4]), worst = full.reduce((a, b) => b[3] > a[3] ? b : a);
   const run = async ([, a, b], count) => { for (let i = 0; i < count; i++) { await js(`liftlog.seek(${a + (b - a) * i / (count - 1)})`); await frame(); } };
@@ -48,6 +50,8 @@ try {
     await js("cur.remove()"); await run(worst, 130);                      // then the slowest one
   }
   await js(`liftlog.seek(${worst[1] + (worst[2] - worst[1]) * .42})`); await shot(join(img, "dashboard.png"), "png");
+  const c = await js("(() => { const r = document.getElementById('compare').getBoundingClientRect(); return { x: r.x - 12, y: r.y + scrollY + 8, width: r.width + 24, height: r.height - 10, scale: 1 }; })()");
+  writeFileSync(join(img, "compare.png"), Buffer.from((await send("Page.captureScreenshot", { format: "png", clip: c, captureBeyondViewport: true }, s)).data, "base64"));
   console.log(JSON.stringify(await js("liftlog.numbers()")), n, "frames");
   if (n) {
     const ff = a => execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-threads", "4", ...a]);

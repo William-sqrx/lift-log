@@ -6,6 +6,10 @@ made at 00:02-00:04); they are corrected in place, from the result folders' file
 From 00:14 on, every stamp comes from `date`.
 
 
+## 00:37 Mon 21 Dec - crane comparison, lift count and bottleneck; all designs scored by one rule on site B
+- With 60 s allowed and lifting + positioning as one, on site B: trained pipeline 45.3%, sequence model 67.9%, Claude's first blind run 88.7%, Claude now 98.7%
+  (after the fact), plain guess 58.0%. The strict test score of 66% is unchanged and stays in DETAILS and ENGINEERING.
+
 ## 20:45 Sun 20 Dec - lift times and steps with a time allowance; dark front page
 - New measures, chosen after the strict score was known: lift time 98.6% right on a typical lift; steps 99.2% with 60 s allowed and lifting + positioning as one
   (a plain guess gets 76.5%). Strict 89.2% and the site B test (66%) are still shown. `scripts/allowance_scores.py`, run after `export_dashboard.py`.

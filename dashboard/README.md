@@ -7,7 +7,9 @@ from the methods' saved answer files. Nothing runs live. Two pages:
 the finding (minutes spent on slower-than-usual lifts), the site video with the step Claude read and a labelled bar of the whole
 recording, every lift next to the typical one, where the crane's time went, and a box to turn the extra minutes into money with your
 own hourly rate. "Typical" is the median length of the lifts filmed from start to end on that recording; "extra" adds up what the longer
-ones took beyond it. With fewer than three such lifts it says so and shows no extra time. The boxes are RF-DETR's, for orientation only.
+ones took beyond it. With fewer than three such lifts it says so and shows no extra time. A strip
+shows the lift count, crane speed and bottleneck (the step that takes most of the recorded time), and "Compare cranes" puts all recordings side by side.
+`scripts/make_single_file.py` packs the front page with small videos into one HTML file. The boxes are RF-DETR's, for orientation only.
 
 **`details.html`, accuracy and details**, is for checking the work against a person's labels. It has two views:
 

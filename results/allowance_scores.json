@@ -6,7 +6,10 @@
   "typical_share_right": 0.9860764073975361,
   "mean_share_right": 0.9657724469819516,
   "within_60_s": 26,
-  "largest_error_s": 408
+  "largest_error_s": 408,
+  "lifts_found": 39,
+  "lifts_invented": 1,
+  "lifts_in_labels": 41
  },
  "steps": [
   {
@@ -43,6 +46,182 @@
    "five_steps_always_positioning": 0.682195521572911,
    "lifting_and_positioning_as_one": 0.9939240851993446,
    "lifting_and_positioning_as_one_always_positioning": 0.8695385035499726
+  }
+ ],
+ "designs_on_site_B": {
+  "trained_pipeline": {
+   "allowance_60_s_as_one": 0.4528073172075596,
+   "strict": 0.3168769629180671
+  },
+  "sequence_model": {
+   "allowance_60_s_as_one": 0.6794313736294011,
+   "strict": 0.49407680863959447
+  },
+  "claude_first_blind_run": {
+   "allowance_60_s_as_one": 0.8874869138795526,
+   "strict": 0.6594853710948262
+  },
+  "claude_now": {
+   "allowance_60_s_as_one": 0.9868312303708193,
+   "strict": 0.8556945286241666
+  },
+  "always_positioning": {
+   "allowance_60_s_as_one": 0.5800870571381344,
+   "strict": 0.25185960658989476
+  }
+ },
+ "recordings": [
+  {
+   "id": "A1",
+   "lifts": 5,
+   "full_lifts": 2,
+   "hours": 3.9191666666666665,
+   "lifts_per_hour": 1.275781416117372,
+   "typical_min": null,
+   "seconds_per_step": [
+    188,
+    938,
+    958,
+    11786,
+    239,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.8353533205755191,
+   "bottleneck_percent": 83.53533205755191
+  },
+  {
+   "id": "A2",
+   "lifts": 11,
+   "full_lifts": 9,
+   "hours": 5.6658333333333335,
+   "lifts_per_hour": 1.9414619797028974,
+   "typical_min": 21.8,
+   "seconds_per_step": [
+    1134,
+    2008,
+    2524,
+    13652,
+    1079,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.6693141148208069,
+   "bottleneck_percent": 66.9314114820807
+  },
+  {
+   "id": "B1",
+   "lifts": 4,
+   "full_lifts": 2,
+   "hours": 2.788611111111111,
+   "lifts_per_hour": 1.4344058173124814,
+   "typical_min": null,
+   "seconds_per_step": [
+    4269,
+    1034,
+    1331,
+    3007,
+    398,
+    0
+   ],
+   "bottleneck": 0,
+   "bottleneck_share": 0.425241557924096,
+   "bottleneck_percent": 42.5241557924096
+  },
+  {
+   "id": "B2",
+   "lifts": 4,
+   "full_lifts": 3,
+   "hours": 2.2527777777777778,
+   "lifts_per_hour": 1.7755856966707768,
+   "typical_min": 23.9,
+   "seconds_per_step": [
+    54,
+    1952,
+    2161,
+    3334,
+    609,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.41109741060419236,
+   "bottleneck_percent": 41.10974106041924
+  },
+  {
+   "id": "C1",
+   "lifts": 2,
+   "full_lifts": 1,
+   "hours": 1.2897222222222222,
+   "lifts_per_hour": 1.5507215162610382,
+   "typical_min": null,
+   "seconds_per_step": [
+    72,
+    610,
+    930,
+    2930,
+    101,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.6310575059228947,
+   "bottleneck_percent": 63.10575059228947
+  },
+  {
+   "id": "C2",
+   "lifts": 9,
+   "full_lifts": 7,
+   "hours": 2.8725,
+   "lifts_per_hour": 3.133159268929504,
+   "typical_min": 21.9,
+   "seconds_per_step": [
+    800,
+    1956,
+    1617,
+    5415,
+    553,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.5236437481868291,
+   "bottleneck_percent": 52.36437481868291
+  },
+  {
+   "id": "D1",
+   "lifts": 2,
+   "full_lifts": 1,
+   "hours": 1.0216666666666667,
+   "lifts_per_hour": 1.9575856443719413,
+   "typical_min": null,
+   "seconds_per_step": [
+    712,
+    788,
+    466,
+    1083,
+    629,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.29445350734094616,
+   "bottleneck_percent": 29.445350734094617
+  },
+  {
+   "id": "E1",
+   "lifts": 3,
+   "full_lifts": 2,
+   "hours": 0.5341666666666667,
+   "lifts_per_hour": 5.616224648985959,
+   "typical_min": null,
+   "seconds_per_step": [
+    454,
+    538,
+    224,
+    568,
+    139,
+    0
+   ],
+   "bottleneck": 3,
+   "bottleneck_share": 0.2953718148725949,
+   "bottleneck_percent": 29.53718148725949
   }
  ]
 }
