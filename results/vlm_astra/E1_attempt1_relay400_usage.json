@@ -1,0 +1,18 @@
+{
+  "requests": 0,
+  "input_tokens": 0,
+  "cached_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "frames_returned": 0,
+  "reads": 0,
+  "metadata_calls": 0,
+  "reads_refused_too_large": 0,
+  "reads_refused_budget": 0,
+  "wall_s": 1.7,
+  "stop_reason": "API error: HTTP 400: {\"error\":{\"message\":\"The video tool is not enabled for this organization.\",\"type\":\"upstream_error\"}}",
+  "format_retry_used": false,
+  "video": "E1",
+  "model_requested": "gpt-6.3-astra",
+  "seconds_of_video": 1923
+}

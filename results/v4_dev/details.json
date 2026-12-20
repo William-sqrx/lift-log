@@ -1,0 +1,2099 @@
+{
+ "v3": {
+  "folds": {
+   "A": {
+    "seconds": 6902,
+    "accuracy": 0.5143436685018835,
+    "macro_f1": 0.471225195725579,
+    "per_step": {
+     "Idling": {
+      "precision": 0.8253968253968254,
+      "recall": 0.7563636363636363,
+      "f1": 0.7893738140417457,
+      "true_seconds": 825
+     },
+     "Hooking": {
+      "precision": 0.09820485744456177,
+      "recall": 0.1882591093117409,
+      "f1": 0.12907702984038863,
+      "true_seconds": 494
+     },
+     "Lifting": {
+      "precision": 0.128538283062645,
+      "recall": 0.537864077669903,
+      "f1": 0.20749063670411985,
+      "true_seconds": 515
+     },
+     "Positioning": {
+      "precision": 0.9372909698996655,
+      "recall": 0.4807032590051458,
+      "f1": 0.6354875283446713,
+      "true_seconds": 4664
+     },
+     "Returning": {
+      "precision": 0.4815950920245399,
+      "recall": 0.7772277227722773,
+      "f1": 0.5946969696969697,
+      "true_seconds": 404
+     }
+    },
+    "confusion": [
+     [
+      624,
+      13,
+      0,
+      0,
+      188
+     ],
+     [
+      92,
+      93,
+      177,
+      20,
+      112
+     ],
+     [
+      40,
+      89,
+      277,
+      71,
+      38
+     ],
+     [
+      0,
+      745,
+      1677,
+      2242,
+      0
+     ],
+     [
+      0,
+      7,
+      24,
+      59,
+      314
+     ]
+    ],
+    "rules": "if module_now <= 0.5:\n    if since_module_s <= 99.5:\n        if since_module_s <= 75.5:\n            if since_module_s <= 52.5:\n                -> Returning  (728 training seconds, 99% of weighted votes)\n            else:  # since_module_s > 52.5\n                -> Returning  (283 training seconds, 91% of weighted votes)\n        else:  # since_module_s > 75.5\n            -> Returning  (288 training seconds, 66% of weighted votes)\n    else:  # since_module_s > 99.5\n        if crane_change_30s <= 0.0858:\n            if crane_change_10s <= 0.0617:\n                -> Idling  (5506 training seconds, 96% of weighted votes)\n            else:  # crane_change_10s > 0.0617\n                -> Idling  (200 training seconds, 61% of weighted votes)\n        else:  # crane_change_30s > 0.0858\n            if crane_change_10s <= 0.069:\n                -> Returning  (204 training seconds, 54% of weighted votes)\n            else:  # crane_change_10s > 0.069\n                -> Returning  (207 training seconds, 90% of weighted votes)\nelse:  # module_now > 0.5\n    if module_max_travel <= 0.148:\n        if module_dy_10s <= 0.0376:\n            if module_share_30s <= 0.891:\n                -> Hooking  (380 training seconds, 80% of weighted votes)\n            else:  # module_share_30s > 0.891\n                -> Hooking  (4264 training seconds, 95% of weighted votes)\n        else:  # module_dy_10s > 0.0376\n            -> Lifting  (201 training seconds, 69% of weighted votes)\n    else:  # module_max_travel > 0.148\n        if module_move_30s <= 0.0823:\n            if module_max_travel <= 0.903:\n                -> Lifting  (812 training seconds, 100% of weighted votes)\n            else:  # module_max_travel > 0.903\n                -> Positioning  (8452 training seconds, 65% of weighted votes)\n        else:  # module_move_30s > 0.0823\n            if module_max_travel <= 2.52:\n                -> Lifting  (1892 training seconds, 99% of weighted votes)\n            else:  # module_max_travel > 2.52\n                -> Lifting  (333 training seconds, 81% of weighted votes)"
+   },
+   "B": {
+    "seconds": 3630,
+    "accuracy": 0.7884297520661157,
+    "macro_f1": 0.7354859988504144,
+    "per_step": {
+     "Idling": {
+      "precision": 1.0,
+      "recall": 0.6815227483751161,
+      "f1": 0.8106018774157924,
+      "true_seconds": 1077
+     },
+     "Hooking": {
+      "precision": 0.5715922107674685,
+      "recall": 1.0,
+      "f1": 0.7274052478134111,
+      "true_seconds": 499
+     },
+     "Lifting": {
+      "precision": 0.954337899543379,
+      "recall": 0.7977099236641222,
+      "f1": 0.8690228690228691,
+      "true_seconds": 524
+     },
+     "Positioning": {
+      "precision": 0.8774193548387097,
+      "recall": 0.8634920634920635,
+      "f1": 0.8704,
+      "true_seconds": 1260
+     },
+     "Returning": {
+      "precision": 0.3565217391304348,
+      "recall": 0.45555555555555555,
+      "f1": 0.39999999999999997,
+      "true_seconds": 270
+     }
+    },
+    "confusion": [
+     [
+      734,
+      121,
+      0,
+      0,
+      222
+     ],
+     [
+      0,
+      499,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      418,
+      58,
+      0
+     ],
+     [
+      0,
+      172,
+      0,
+      1088,
+      0
+     ],
+     [
+      0,
+      33,
+      20,
+      94,
+      123
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0437:\n            if module_dy_10s <= 0.0257:\n                -> Hooking  (4300 training seconds, 96% of weighted votes)\n            else:  # module_dy_10s > 0.0257\n                -> Hooking  (200 training seconds, 80% of weighted votes)\n        else:  # module_dy_10s > 0.0437\n            -> Lifting  (204 training seconds, 79% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.027:\n            if module_travel <= 0.99:\n                -> Positioning  (8111 training seconds, 58% of weighted votes)\n            else:  # module_travel > 0.99\n                -> Positioning  (15457 training seconds, 84% of weighted votes)\n        else:  # module_move_30s > 0.027\n            if module_move_30s <= 0.0896:\n                -> Lifting  (3188 training seconds, 67% of weighted votes)\n            else:  # module_move_30s > 0.0896\n                -> Lifting  (3853 training seconds, 97% of weighted votes)\nelse:  # since_module_s > 0.5\n    if crane_change_10s <= 0.0679:\n        if since_module_s <= 48.5:\n            -> Returning  (217 training seconds, 96% of weighted votes)\n        else:  # since_module_s > 48.5\n            if crane_change_30s <= 0.0964:\n                -> Idling  (2391 training seconds, 96% of weighted votes)\n            else:  # crane_change_30s > 0.0964\n                -> Idling  (455 training seconds, 58% of weighted votes)\n    else:  # crane_change_10s > 0.0679\n        if crane_change_10s <= 0.102:\n            -> Returning  (311 training seconds, 71% of weighted votes)\n        else:  # crane_change_10s > 0.102\n            if since_module_s <= 52.5:\n                -> Returning  (766 training seconds, 99% of weighted votes)\n            else:  # since_module_s > 52.5\n                -> Returning  (654 training seconds, 90% of weighted votes)"
+   },
+   "D": {
+    "seconds": 736,
+    "accuracy": 0.6182065217391305,
+    "macro_f1": 0.5243067450801264,
+    "per_step": {
+     "Idling": {
+      "precision": 0.47368421052631576,
+      "recall": 1.0,
+      "f1": 0.6428571428571429,
+      "true_seconds": 153
+     },
+     "Hooking": {
+      "precision": 0.9793388429752066,
+      "recall": 0.7547770700636943,
+      "f1": 0.8525179856115108,
+      "true_seconds": 314
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.4304635761589404,
+      "f1": 0.6018518518518519,
+      "true_seconds": 151
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 118
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 0
+     }
+    },
+    "confusion": [
+     [
+      153,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      77,
+      237,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      65,
+      20,
+      61
+     ],
+     [
+      93,
+      0,
+      0,
+      0,
+      25
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0371:\n            if module_dy_10s <= 0.0244:\n                -> Hooking  (6251 training seconds, 98% of weighted votes)\n            else:  # module_dy_10s > 0.0244\n                -> Hooking  (225 training seconds, 79% of weighted votes)\n        else:  # module_dy_10s > 0.0371\n            -> Lifting  (352 training seconds, 73% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.0382:\n            if module_travel <= 0.163:\n                -> Lifting  (712 training seconds, 100% of weighted votes)\n            else:  # module_travel > 0.163\n                -> Positioning  (30440 training seconds, 69% of weighted votes)\n        else:  # module_move_30s > 0.0382\n            if module_move_30s <= 0.104:\n                -> Lifting  (3260 training seconds, 77% of weighted votes)\n            else:  # module_move_30s > 0.104\n                -> Lifting  (4329 training seconds, 98% of weighted votes)\nelse:  # since_module_s > 0.5\n    if since_module_s <= 102:\n        if since_module_s <= 69.5:\n            if since_module_s <= 51.5:\n                -> Returning  (1326 training seconds, 99% of weighted votes)\n            else:  # since_module_s > 51.5\n                -> Returning  (439 training seconds, 89% of weighted votes)\n        else:  # since_module_s > 69.5\n            if crane_change_30s <= 0.0937:\n                -> Idling  (204 training seconds, 76% of weighted votes)\n            else:  # crane_change_30s > 0.0937\n                -> Returning  (535 training seconds, 83% of weighted votes)\n    else:  # since_module_s > 102\n        if crane_change_30s <= 0.0869:\n            if since_module_s <= 452:\n                -> Idling  (2013 training seconds, 91% of weighted votes)\n            else:  # since_module_s > 452\n                -> Idling  (4071 training seconds, 99% of weighted votes)\n        else:  # crane_change_30s > 0.0869\n            if crane_change_10s <= 0.074:\n                -> Returning  (212 training seconds, 54% of weighted votes)\n            else:  # crane_change_10s > 0.074\n                -> Returning  (209 training seconds, 86% of weighted votes)"
+   },
+   "E": {
+    "seconds": 385,
+    "accuracy": 0.23896103896103896,
+    "macro_f1": 0.14909222423146473,
+    "per_step": {
+     "Idling": {
+      "precision": 0.234375,
+      "recall": 1.0,
+      "f1": 0.379746835443038,
+      "true_seconds": 60
+     },
+     "Hooking": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 167
+     },
+     "Lifting": {
+      "precision": 0.47761194029850745,
+      "recall": 0.2962962962962963,
+      "f1": 0.36571428571428566,
+      "true_seconds": 108
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 35
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 15
+     }
+    },
+    "confusion": [
+     [
+      60,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      167,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      14,
+      21,
+      32,
+      0,
+      41
+     ],
+     [
+      0,
+      0,
+      35,
+      0,
+      0
+     ],
+     [
+      15,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0371:\n            if module_dy_10s <= 0.0233:\n                -> Hooking  (6787 training seconds, 98% of weighted votes)\n            else:  # module_dy_10s > 0.0233\n                -> Hooking  (301 training seconds, 83% of weighted votes)\n        else:  # module_dy_10s > 0.0371\n            -> Lifting  (395 training seconds, 69% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.0382:\n            if module_travel <= 0.163:\n                -> Lifting  (712 training seconds, 100% of weighted votes)\n            else:  # module_travel > 0.163\n                -> Positioning  (30548 training seconds, 69% of weighted votes)\n        else:  # module_move_30s > 0.0382\n            if module_move_30s <= 0.101:\n                -> Lifting  (3446 training seconds, 75% of weighted votes)\n            else:  # module_move_30s > 0.101\n                -> Lifting  (4584 training seconds, 98% of weighted votes)\nelse:  # since_module_s > 0.5\n    if since_module_s <= 102:\n        if since_module_s <= 74.5:\n            if since_module_s <= 52.5:\n                -> Returning  (1352 training seconds, 100% of weighted votes)\n            else:  # since_module_s > 52.5\n                -> Returning  (540 training seconds, 92% of weighted votes)\n        else:  # since_module_s > 74.5\n            if crane_change_10s <= 0.068:\n                -> Idling  (364 training seconds, 51% of weighted votes)\n            else:  # crane_change_10s > 0.068\n                -> Returning  (267 training seconds, 91% of weighted votes)\n    else:  # since_module_s > 102\n        if crane_change_10s <= 0.0784:\n            if crane_change_30s <= 0.0871:\n                -> Idling  (6423 training seconds, 97% of weighted votes)\n            else:  # crane_change_30s > 0.0871\n                -> Idling  (289 training seconds, 54% of weighted votes)\n        else:  # crane_change_10s > 0.0784\n            -> Returning  (325 training seconds, 86% of weighted votes)"
+   }
+  },
+  "pooled_offline": {
+   "seconds": 11653,
+   "accuracy": 0.5971852741783232,
+   "macro_f1": 0.5554880860625968,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7593040115998066,
+     "recall": 0.742789598108747,
+     "f1": 0.7509560229445507,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.39798367738838214,
+     "recall": 0.562415196743555,
+     "f1": 0.4661231374754007,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.2906422018348624,
+     "recall": 0.6101694915254238,
+     "f1": 0.39373601789709173,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.911829134720701,
+     "recall": 0.5479677472437058,
+     "f1": 0.6845513413506014,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.3887900355871886,
+     "recall": 0.6342525399129173,
+     "f1": 0.4820739106453392,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1571,
+     134,
+     0,
+     0,
+     410
+    ],
+    [
+     336,
+     829,
+     177,
+     20,
+     112
+    ],
+    [
+     54,
+     163,
+     792,
+     149,
+     140
+    ],
+    [
+     93,
+     917,
+     1712,
+     3330,
+     25
+    ],
+    [
+     15,
+     40,
+     44,
+     153,
+     437
+    ]
+   ]
+  },
+  "pooled_raw": {
+   "seconds": 11653,
+   "accuracy": 0.5930661632197717,
+   "macro_f1": 0.5502204190167619,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7891837756634953,
+     "recall": 0.7451536643026004,
+     "f1": 0.7665369649805447,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.3845132743362832,
+     "recall": 0.5895522388059702,
+     "f1": 0.46545259775040176,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.28399311531841653,
+     "recall": 0.635593220338983,
+     "f1": 0.39257673090649536,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.9514335868929198,
+     "recall": 0.535132466677637,
+     "f1": 0.6849921011058452,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.3625349487418453,
+     "recall": 0.5645863570391872,
+     "f1": 0.4415437003405221,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1576,
+     216,
+     0,
+     0,
+     323
+    ],
+    [
+     288,
+     869,
+     157,
+     0,
+     160
+    ],
+    [
+     14,
+     148,
+     825,
+     135,
+     176
+    ],
+    [
+     99,
+     927,
+     1774,
+     3252,
+     25
+    ],
+    [
+     20,
+     100,
+     149,
+     31,
+     389
+    ]
+   ]
+  },
+  "lifts_offline": {
+   "true_records": 7,
+   "true_complete": 3,
+   "true_fully_observed": 2,
+   "pred_records": 11,
+   "pred_complete": 9,
+   "matched": 5,
+   "matched_fully_observed": 2,
+   "missed_true": 2,
+   "extra_pred": 6,
+   "extra_pred_flagged": 3,
+   "start_error": {
+    "n": 2,
+    "median_abs_s": 158.5,
+    "mean_abs_s": 158.5,
+    "mean_signed_s": 59.5,
+    "max_abs_s": 218.0
+   },
+   "end_error": {
+    "n": 2,
+    "median_abs_s": 63.5,
+    "mean_abs_s": 63.5,
+    "mean_signed_s": 63.5,
+    "max_abs_s": 78.0
+   },
+   "duration_error": {
+    "n": 2,
+    "median_abs_s": 144.0,
+    "mean_abs_s": 144.0,
+    "mean_signed_s": 4.0,
+    "max_abs_s": 148.0
+   },
+   "hooking_s_error": {
+    "n": 2,
+    "median_abs_s": 136.5,
+    "mean_abs_s": 136.5,
+    "mean_signed_s": -34.5,
+    "max_abs_s": 171.0
+   },
+   "lifting_s_error": {
+    "n": 2,
+    "median_abs_s": 76.0,
+    "mean_abs_s": 76.0,
+    "mean_signed_s": -76.0,
+    "max_abs_s": 98.0
+   },
+   "positioning_s_error": {
+    "n": 2,
+    "median_abs_s": 76.0,
+    "mean_abs_s": 76.0,
+    "mean_signed_s": 76.0,
+    "max_abs_s": 82.0
+   },
+   "returning_s_error": {
+    "n": 2,
+    "median_abs_s": 38.5,
+    "mean_abs_s": 38.5,
+    "mean_signed_s": 38.5,
+    "max_abs_s": 59.0
+   },
+   "idling_s_error": {
+    "n": 2,
+    "median_abs_s": 0.0,
+    "mean_abs_s": 0.0,
+    "mean_signed_s": 0.0,
+    "max_abs_s": 0.0
+   }
+  }
+ },
+ "v4_960": {
+  "folds": {
+   "A": {
+    "seconds": 6902,
+    "accuracy": 0.4843523616343089,
+    "macro_f1": 0.41610408341624705,
+    "per_step": {
+     "Idling": {
+      "precision": 0.909706546275395,
+      "recall": 0.48848484848484847,
+      "f1": 0.6356466876971608,
+      "true_seconds": 825
+     },
+     "Hooking": {
+      "precision": 0.09820485744456177,
+      "recall": 0.1882591093117409,
+      "f1": 0.12907702984038863,
+      "true_seconds": 494
+     },
+     "Lifting": {
+      "precision": 0.13416320885200553,
+      "recall": 0.5650485436893203,
+      "f1": 0.2168405365126677,
+      "true_seconds": 515
+     },
+     "Positioning": {
+      "precision": 0.9372909698996655,
+      "recall": 0.4807032590051458,
+      "f1": 0.6354875283446713,
+      "true_seconds": 4664
+     },
+     "Returning": {
+      "precision": 0.3301787592008412,
+      "recall": 0.7772277227722773,
+      "f1": 0.4634686346863469,
+      "true_seconds": 404
+     }
+    },
+    "confusion": [
+     [
+      403,
+      13,
+      0,
+      0,
+      409
+     ],
+     [
+      7,
+      93,
+      177,
+      20,
+      197
+     ],
+     [
+      33,
+      89,
+      291,
+      71,
+      31
+     ],
+     [
+      0,
+      745,
+      1677,
+      2242,
+      0
+     ],
+     [
+      0,
+      7,
+      24,
+      59,
+      314
+     ]
+    ],
+    "rules": "if module_now <= 0.5:\n    if px_crane_10s <= 1.26:\n        if since_module_s <= 82.5:\n            -> Returning  (200 training seconds, 93% of weighted votes)\n        else:  # since_module_s > 82.5\n            if px_crane_10s <= 0.725:\n                -> Idling  (4803 training seconds, 99% of weighted votes)\n            else:  # px_crane_10s > 0.725\n                -> Idling  (1112 training seconds, 80% of weighted votes)\n    else:  # px_crane_10s > 1.26\n        if crane_change_10s <= 0.0536:\n            -> Returning  (258 training seconds, 72% of weighted votes)\n        else:  # crane_change_10s > 0.0536\n            if crane_change_10s <= 0.112:\n                -> Returning  (256 training seconds, 90% of weighted votes)\n            else:  # crane_change_10s > 0.112\n                -> Returning  (787 training seconds, 99% of weighted votes)\nelse:  # module_now > 0.5\n    if module_max_travel <= 0.148:\n        if module_dy_10s <= 0.0376:\n            if px_crane_30s <= 1.28:\n                -> Hooking  (4225 training seconds, 97% of weighted votes)\n            else:  # px_crane_30s > 1.28\n                -> Hooking  (419 training seconds, 54% of weighted votes)\n        else:  # module_dy_10s > 0.0376\n            -> Lifting  (201 training seconds, 69% of weighted votes)\n    else:  # module_max_travel > 0.148\n        if module_move_30s <= 0.0823:\n            if module_max_travel <= 0.903:\n                -> Lifting  (812 training seconds, 100% of weighted votes)\n            else:  # module_max_travel > 0.903\n                -> Positioning  (8452 training seconds, 65% of weighted votes)\n        else:  # module_move_30s > 0.0823\n            if module_max_travel <= 2.52:\n                -> Lifting  (1892 training seconds, 99% of weighted votes)\n            else:  # module_max_travel > 2.52\n                -> Lifting  (333 training seconds, 81% of weighted votes)"
+   },
+   "B": {
+    "seconds": 3630,
+    "accuracy": 0.78732782369146,
+    "macro_f1": 0.7329681624723705,
+    "per_step": {
+     "Idling": {
+      "precision": 1.0,
+      "recall": 0.6815227483751161,
+      "f1": 0.8106018774157924,
+      "true_seconds": 1077
+     },
+     "Hooking": {
+      "precision": 0.5689851767388826,
+      "recall": 1.0,
+      "f1": 0.7252906976744186,
+      "true_seconds": 499
+     },
+     "Lifting": {
+      "precision": 0.954337899543379,
+      "recall": 0.7977099236641222,
+      "f1": 0.8690228690228691,
+      "true_seconds": 524
+     },
+     "Positioning": {
+      "precision": 0.8774193548387097,
+      "recall": 0.8634920634920635,
+      "f1": 0.8704,
+      "true_seconds": 1260
+     },
+     "Returning": {
+      "precision": 0.3489736070381232,
+      "recall": 0.44074074074074077,
+      "f1": 0.38952536824877254,
+      "true_seconds": 270
+     }
+    },
+    "confusion": [
+     [
+      734,
+      121,
+      0,
+      0,
+      222
+     ],
+     [
+      0,
+      499,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      48,
+      418,
+      58,
+      0
+     ],
+     [
+      0,
+      172,
+      0,
+      1088,
+      0
+     ],
+     [
+      0,
+      37,
+      20,
+      94,
+      119
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0437:\n            if px_near_active_10s <= 0.0603:\n                -> Hooking  (4074 training seconds, 96% of weighted votes)\n            else:  # px_near_active_10s > 0.0603\n                -> Hooking  (426 training seconds, 84% of weighted votes)\n        else:  # module_dy_10s > 0.0437\n            -> Lifting  (204 training seconds, 79% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.027:\n            if module_travel <= 0.99:\n                -> Positioning  (8111 training seconds, 58% of weighted votes)\n            else:  # module_travel > 0.99\n                -> Positioning  (15457 training seconds, 84% of weighted votes)\n        else:  # module_move_30s > 0.027\n            if module_move_30s <= 0.0896:\n                -> Lifting  (3188 training seconds, 67% of weighted votes)\n            else:  # module_move_30s > 0.0896\n                -> Lifting  (3853 training seconds, 97% of weighted votes)\nelse:  # since_module_s > 0.5\n    if crane_change_10s <= 0.0679:\n        if since_module_s <= 48.5:\n            -> Returning  (217 training seconds, 96% of weighted votes)\n        else:  # since_module_s > 48.5\n            if crane_change_30s <= 0.0964:\n                -> Idling  (2391 training seconds, 96% of weighted votes)\n            else:  # crane_change_30s > 0.0964\n                -> Idling  (455 training seconds, 58% of weighted votes)\n    else:  # crane_change_10s > 0.0679\n        if crane_change_10s <= 0.102:\n            -> Returning  (311 training seconds, 71% of weighted votes)\n        else:  # crane_change_10s > 0.102\n            if since_module_s <= 52.5:\n                -> Returning  (766 training seconds, 99% of weighted votes)\n            else:  # since_module_s > 52.5\n                -> Returning  (654 training seconds, 90% of weighted votes)"
+   },
+   "D": {
+    "seconds": 736,
+    "accuracy": 0.6182065217391305,
+    "macro_f1": 0.5243067450801264,
+    "per_step": {
+     "Idling": {
+      "precision": 0.47368421052631576,
+      "recall": 1.0,
+      "f1": 0.6428571428571429,
+      "true_seconds": 153
+     },
+     "Hooking": {
+      "precision": 0.9793388429752066,
+      "recall": 0.7547770700636943,
+      "f1": 0.8525179856115108,
+      "true_seconds": 314
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.4304635761589404,
+      "f1": 0.6018518518518519,
+      "true_seconds": 151
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 118
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 0
+     }
+    },
+    "confusion": [
+     [
+      153,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      77,
+      237,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      65,
+      20,
+      61
+     ],
+     [
+      93,
+      0,
+      0,
+      0,
+      25
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0371:\n            if module_dy_10s <= 0.0244:\n                -> Hooking  (6251 training seconds, 98% of weighted votes)\n            else:  # module_dy_10s > 0.0244\n                -> Hooking  (225 training seconds, 79% of weighted votes)\n        else:  # module_dy_10s > 0.0371\n            -> Lifting  (352 training seconds, 73% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.0382:\n            if module_travel <= 0.163:\n                -> Lifting  (712 training seconds, 100% of weighted votes)\n            else:  # module_travel > 0.163\n                -> Positioning  (30440 training seconds, 69% of weighted votes)\n        else:  # module_move_30s > 0.0382\n            if px_module_10s <= 1.23:\n                -> Positioning  (503 training seconds, 64% of weighted votes)\n            else:  # px_module_10s > 1.23\n                -> Lifting  (7086 training seconds, 93% of weighted votes)\nelse:  # since_module_s > 0.5\n    if since_module_s <= 102:\n        if since_module_s <= 69.5:\n            if since_module_s <= 51.5:\n                -> Returning  (1326 training seconds, 99% of weighted votes)\n            else:  # since_module_s > 51.5\n                -> Returning  (439 training seconds, 89% of weighted votes)\n        else:  # since_module_s > 69.5\n            if px_crane_10s <= 1.27:\n                -> Idling  (257 training seconds, 93% of weighted votes)\n            else:  # px_crane_10s > 1.27\n                -> Returning  (482 training seconds, 89% of weighted votes)\n    else:  # since_module_s > 102\n        if crane_change_30s <= 0.0869:\n            if px_frame_10s <= 1.23:\n                -> Idling  (5563 training seconds, 98% of weighted votes)\n            else:  # px_frame_10s > 1.23\n                -> Idling  (521 training seconds, 83% of weighted votes)\n        else:  # crane_change_30s > 0.0869\n            if crane_change_10s <= 0.074:\n                -> Returning  (212 training seconds, 54% of weighted votes)\n            else:  # crane_change_10s > 0.074\n                -> Returning  (209 training seconds, 86% of weighted votes)"
+   },
+   "E": {
+    "seconds": 385,
+    "accuracy": 0.23896103896103896,
+    "macro_f1": 0.14909222423146473,
+    "per_step": {
+     "Idling": {
+      "precision": 0.234375,
+      "recall": 1.0,
+      "f1": 0.379746835443038,
+      "true_seconds": 60
+     },
+     "Hooking": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 167
+     },
+     "Lifting": {
+      "precision": 0.47761194029850745,
+      "recall": 0.2962962962962963,
+      "f1": 0.36571428571428566,
+      "true_seconds": 108
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 35
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 15
+     }
+    },
+    "confusion": [
+     [
+      60,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      167,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      14,
+      21,
+      32,
+      0,
+      41
+     ],
+     [
+      0,
+      0,
+      35,
+      0,
+      0
+     ],
+     [
+      15,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if since_module_s <= 0.5:\n    if module_max_travel <= 0.157:\n        if module_dy_10s <= 0.0371:\n            if module_dy_10s <= 0.0233:\n                -> Hooking  (6787 training seconds, 98% of weighted votes)\n            else:  # module_dy_10s > 0.0233\n                -> Hooking  (301 training seconds, 83% of weighted votes)\n        else:  # module_dy_10s > 0.0371\n            -> Lifting  (395 training seconds, 69% of weighted votes)\n    else:  # module_max_travel > 0.157\n        if module_move_30s <= 0.0382:\n            if module_travel <= 0.163:\n                -> Lifting  (712 training seconds, 100% of weighted votes)\n            else:  # module_travel > 0.163\n                -> Positioning  (30548 training seconds, 69% of weighted votes)\n        else:  # module_move_30s > 0.0382\n            if px_near_active_10s <= 0.0115:\n                -> Lifting  (1859 training seconds, 62% of weighted votes)\n            else:  # px_near_active_10s > 0.0115\n                -> Lifting  (6171 training seconds, 95% of weighted votes)\nelse:  # since_module_s > 0.5\n    if since_module_s <= 102:\n        if since_module_s <= 74.5:\n            if since_module_s <= 52.5:\n                -> Returning  (1352 training seconds, 100% of weighted votes)\n            else:  # since_module_s > 52.5\n                -> Returning  (540 training seconds, 92% of weighted votes)\n        else:  # since_module_s > 74.5\n            if px_crane_10s <= 1.27:\n                -> Idling  (225 training seconds, 95% of weighted votes)\n            else:  # px_crane_10s > 1.27\n                -> Returning  (406 training seconds, 88% of weighted votes)\n    else:  # since_module_s > 102\n        if crane_change_10s <= 0.0784:\n            if crane_change_30s <= 0.0871:\n                -> Idling  (6423 training seconds, 97% of weighted votes)\n            else:  # crane_change_30s > 0.0871\n                -> Idling  (289 training seconds, 54% of weighted votes)\n        else:  # crane_change_10s > 0.0784\n            -> Returning  (325 training seconds, 86% of weighted votes)"
+   }
+  },
+  "pooled_offline": {
+   "seconds": 11653,
+   "accuracy": 0.5790783489230241,
+   "macro_f1": 0.5315534869042349,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7687927107061503,
+     "recall": 0.6382978723404256,
+     "f1": 0.6974941875484372,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.39722089123143267,
+     "recall": 0.562415196743555,
+     "f1": 0.465599550688009,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.294267981014969,
+     "recall": 0.6209553158705701,
+     "f1": 0.3993064156551895,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.911829134720701,
+     "recall": 0.5479677472437058,
+     "f1": 0.6845513413506014,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.3051444679351656,
+     "recall": 0.6284470246734397,
+     "f1": 0.41081593927893734,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1350,
+     134,
+     0,
+     0,
+     631
+    ],
+    [
+     251,
+     829,
+     177,
+     20,
+     197
+    ],
+    [
+     47,
+     163,
+     806,
+     149,
+     133
+    ],
+    [
+     93,
+     917,
+     1712,
+     3330,
+     25
+    ],
+    [
+     15,
+     44,
+     44,
+     153,
+     433
+    ]
+   ]
+  },
+  "pooled_raw": {
+   "seconds": 11653,
+   "accuracy": 0.572728052861924,
+   "macro_f1": 0.5245777067063983,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7956030897207368,
+     "recall": 0.633096926713948,
+     "f1": 0.7051079515534492,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.3845132743362832,
+     "recall": 0.5895522388059702,
+     "f1": 0.46545259775040176,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.28399311531841653,
+     "recall": 0.635593220338983,
+     "f1": 0.39257673090649536,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.9514335868929198,
+     "recall": 0.535132466677637,
+     "f1": 0.6849921011058452,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.28046142754145637,
+     "recall": 0.5645863570391872,
+     "f1": 0.3747591522157996,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1339,
+     216,
+     0,
+     0,
+     560
+    ],
+    [
+     221,
+     869,
+     157,
+     0,
+     227
+    ],
+    [
+     14,
+     148,
+     825,
+     135,
+     176
+    ],
+    [
+     89,
+     927,
+     1774,
+     3252,
+     35
+    ],
+    [
+     20,
+     100,
+     149,
+     31,
+     389
+    ]
+   ]
+  },
+  "lifts_offline": {
+   "true_records": 7,
+   "true_complete": 3,
+   "true_fully_observed": 2,
+   "pred_records": 11,
+   "pred_complete": 9,
+   "matched": 5,
+   "matched_fully_observed": 2,
+   "missed_true": 2,
+   "extra_pred": 6,
+   "extra_pred_flagged": 3,
+   "start_error": {
+    "n": 2,
+    "median_abs_s": 151.5,
+    "mean_abs_s": 151.5,
+    "mean_signed_s": 52.5,
+    "max_abs_s": 204.0
+   },
+   "end_error": {
+    "n": 2,
+    "median_abs_s": 109.5,
+    "mean_abs_s": 109.5,
+    "mean_signed_s": 109.5,
+    "max_abs_s": 170.0
+   },
+   "duration_error": {
+    "n": 2,
+    "median_abs_s": 91.0,
+    "mean_abs_s": 91.0,
+    "mean_signed_s": 57.0,
+    "max_abs_s": 148.0
+   },
+   "hooking_s_error": {
+    "n": 2,
+    "median_abs_s": 136.5,
+    "mean_abs_s": 136.5,
+    "mean_signed_s": -34.5,
+    "max_abs_s": 171.0
+   },
+   "lifting_s_error": {
+    "n": 2,
+    "median_abs_s": 69.0,
+    "mean_abs_s": 69.0,
+    "mean_signed_s": -69.0,
+    "max_abs_s": 84.0
+   },
+   "positioning_s_error": {
+    "n": 2,
+    "median_abs_s": 76.0,
+    "mean_abs_s": 76.0,
+    "mean_signed_s": 76.0,
+    "max_abs_s": 82.0
+   },
+   "returning_s_error": {
+    "n": 2,
+    "median_abs_s": 84.5,
+    "mean_abs_s": 84.5,
+    "mean_signed_s": 84.5,
+    "max_abs_s": 151.0
+   },
+   "idling_s_error": {
+    "n": 2,
+    "median_abs_s": 0.0,
+    "mean_abs_s": 0.0,
+    "mean_signed_s": 0.0,
+    "max_abs_s": 0.0
+   }
+  }
+ },
+ "v3_detboxes": {
+  "folds": {
+   "A": {
+    "seconds": 6902,
+    "accuracy": 0.7712257316719792,
+    "macro_f1": 0.63371578725356,
+    "per_step": {
+     "Idling": {
+      "precision": 0.7872105843439912,
+      "recall": 0.8654545454545455,
+      "f1": 0.8244803695150115,
+      "true_seconds": 825
+     },
+     "Hooking": {
+      "precision": 0.19955898566703417,
+      "recall": 0.36639676113360325,
+      "f1": 0.25838686652391146,
+      "true_seconds": 494
+     },
+     "Lifting": {
+      "precision": 0.6518218623481782,
+      "recall": 0.625242718446602,
+      "f1": 0.6382556987115957,
+      "true_seconds": 515
+     },
+     "Positioning": {
+      "precision": 0.9490225191784212,
+      "recall": 0.8222555746140652,
+      "f1": 0.8811028144744399,
+      "true_seconds": 4664
+     },
+     "Returning": {
+      "precision": 0.49005424954792043,
+      "recall": 0.6707920792079208,
+      "f1": 0.5663531870428422,
+      "true_seconds": 404
+     }
+    },
+    "confusion": [
+     [
+      714,
+      0,
+      33,
+      0,
+      78
+     ],
+     [
+      114,
+      181,
+      21,
+      150,
+      28
+     ],
+     [
+      20,
+      97,
+      322,
+      37,
+      39
+     ],
+     [
+      19,
+      605,
+      68,
+      3835,
+      137
+     ],
+     [
+      40,
+      24,
+      50,
+      19,
+      271
+     ]
+    ],
+    "rules": "if module_max_travel <= 0.191:\n    if module_max_travel <= 0.0315:\n        if crane_change_30s <= 0.178:\n            if module_share_30s <= 0.742:\n                -> Idling  (1652 training seconds, 65% of weighted votes)\n            else:  # module_share_30s > 0.742\n                -> Positioning  (262 training seconds, 40% of weighted votes)\n        else:  # crane_change_30s > 0.178\n            -> Returning  (204 training seconds, 86% of weighted votes)\n    else:  # module_max_travel > 0.0315\n        if module_move_10s <= 0.0249:\n            if module_travel <= 0.0502:\n                -> Hooking  (200 training seconds, 86% of weighted votes)\n            else:  # module_travel > 0.0502\n                -> Hooking  (475 training seconds, 99% of weighted votes)\n        else:  # module_move_10s > 0.0249\n            -> Returning  (200 training seconds, 34% of weighted votes)\nelse:  # module_max_travel > 0.191\n    if module_move_30s <= 0.0436:\n        if crane_change_30s <= 0.0193:\n            if module_dy_10s <= 0.00209:\n                -> Positioning  (771 training seconds, 94% of weighted votes)\n            else:  # module_dy_10s > 0.00209\n                -> Positioning  (200 training seconds, 72% of weighted votes)\n        else:  # crane_change_30s > 0.0193\n            -> Positioning  (276 training seconds, 49% of weighted votes)\n    else:  # module_move_30s > 0.0436\n        if module_max_travel <= 0.97:\n            -> Lifting  (288 training seconds, 98% of weighted votes)\n        else:  # module_max_travel > 0.97\n            -> Lifting  (223 training seconds, 51% of weighted votes)"
+   },
+   "B": {
+    "seconds": 3630,
+    "accuracy": 0.8644628099173554,
+    "macro_f1": 0.8350973949723921,
+    "per_step": {
+     "Idling": {
+      "precision": 1.0,
+      "recall": 0.7158774373259053,
+      "f1": 0.8344155844155844,
+      "true_seconds": 1077
+     },
+     "Hooking": {
+      "precision": 0.6221945137157108,
+      "recall": 1.0,
+      "f1": 0.7671022290545735,
+      "true_seconds": 499
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.7958015267175572,
+      "f1": 0.8862911795961743,
+      "true_seconds": 524
+     },
+     "Positioning": {
+      "precision": 0.9051724137931034,
+      "recall": 1.0,
+      "f1": 0.9502262443438914,
+      "true_seconds": 1260
+     },
+     "Returning": {
+      "precision": 0.7701612903225806,
+      "recall": 0.7074074074074074,
+      "f1": 0.7374517374517374,
+      "true_seconds": 270
+     }
+    },
+    "confusion": [
+     [
+      771,
+      249,
+      0,
+      0,
+      57
+     ],
+     [
+      0,
+      499,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      54,
+      417,
+      53,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1260,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      79,
+      191
+     ]
+    ],
+    "rules": "if module_travel <= 0.198:\n    if crane_change_30s <= 0.106:\n        if module_share_30s <= 0.217:\n            if crane_change_10s <= 0.0164:\n                -> Idling  (1251 training seconds, 75% of weighted votes)\n            else:  # crane_change_10s > 0.0164\n                -> Hooking  (234 training seconds, 47% of weighted votes)\n        else:  # module_share_30s > 0.217\n            if module_max_travel <= 0.114:\n                -> Positioning  (952 training seconds, 38% of weighted votes)\n            else:  # module_max_travel > 0.114\n                -> Hooking  (491 training seconds, 83% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (332 training seconds, 40% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            -> Returning  (367 training seconds, 81% of weighted votes)\nelse:  # module_travel > 0.198\n    if crane_change_30s <= 0.0223:\n        if module_travel <= 0.367:\n            -> Lifting  (200 training seconds, 55% of weighted votes)\n        else:  # module_travel > 0.367\n            if module_travel <= 0.665:\n                -> Positioning  (1419 training seconds, 94% of weighted votes)\n            else:  # module_travel > 0.665\n                -> Positioning  (2034 training seconds, 99% of weighted votes)\n    else:  # crane_change_30s > 0.0223\n        if module_move_30s <= 0.0792:\n            if module_move_30s <= 0.022:\n                -> Positioning  (212 training seconds, 62% of weighted votes)\n            else:  # module_move_30s > 0.022\n                -> Lifting  (209 training seconds, 64% of weighted votes)\n        else:  # module_move_30s > 0.0792\n            -> Lifting  (322 training seconds, 94% of weighted votes)"
+   },
+   "D": {
+    "seconds": 736,
+    "accuracy": 0.6086956521739131,
+    "macro_f1": 0.5020006421540948,
+    "per_step": {
+     "Idling": {
+      "precision": 0.43342776203966005,
+      "recall": 1.0,
+      "f1": 0.6047430830039525,
+      "true_seconds": 153
+     },
+     "Hooking": {
+      "precision": 0.9554655870445344,
+      "recall": 0.7515923566878981,
+      "f1": 0.8413547237076651,
+      "true_seconds": 314
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.39072847682119205,
+      "f1": 0.5619047619047619,
+      "true_seconds": 151
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 118
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 0
+     }
+    },
+    "confusion": [
+     [
+      153,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      78,
+      236,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      11,
+      59,
+      20,
+      57
+     ],
+     [
+      118,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if module_travel <= 0.153:\n    if crane_change_30s <= 0.106:\n        if module_max_travel <= 0.0313:\n            if crane_change_30s <= 0.0146:\n                -> Idling  (2039 training seconds, 79% of weighted votes)\n            else:  # crane_change_30s > 0.0146\n                -> Hooking  (561 training seconds, 46% of weighted votes)\n        else:  # module_max_travel > 0.0313\n            if module_max_travel <= 0.0625:\n                -> Hooking  (788 training seconds, 42% of weighted votes)\n            else:  # module_max_travel > 0.0625\n                -> Hooking  (728 training seconds, 84% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (314 training seconds, 47% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            if crane_change_30s <= 0.374:\n                -> Returning  (203 training seconds, 73% of weighted votes)\n            else:  # crane_change_30s > 0.374\n                -> Returning  (286 training seconds, 91% of weighted votes)\nelse:  # module_travel > 0.153\n    if crane_change_30s <= 0.0222:\n        if module_move_30s <= 0.0515:\n            if module_travel <= 0.887:\n                -> Positioning  (3490 training seconds, 97% of weighted votes)\n            else:  # module_travel > 0.887\n                -> Positioning  (1019 training seconds, 74% of weighted votes)\n        else:  # module_move_30s > 0.0515\n            -> Lifting  (200 training seconds, 54% of weighted votes)\n    else:  # crane_change_30s > 0.0222\n        if crane_change_10s <= 0.0829:\n            if module_move_30s <= 0.0138:\n                -> Positioning  (234 training seconds, 71% of weighted votes)\n            else:  # module_move_30s > 0.0138\n                -> Lifting  (847 training seconds, 90% of weighted votes)\n        else:  # crane_change_10s > 0.0829\n            -> Lifting  (208 training seconds, 52% of weighted votes)"
+   },
+   "E": {
+    "seconds": 385,
+    "accuracy": 0.2779220779220779,
+    "macro_f1": 0.3065964782139482,
+    "per_step": {
+     "Idling": {
+      "precision": 0.23166023166023167,
+      "recall": 1.0,
+      "f1": 0.3761755485893417,
+      "true_seconds": 60
+     },
+     "Hooking": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 167
+     },
+     "Lifting": {
+      "precision": 0.7,
+      "recall": 0.19444444444444445,
+      "f1": 0.30434782608695654,
+      "true_seconds": 108
+     },
+     "Positioning": {
+      "precision": 1.0,
+      "recall": 0.7428571428571429,
+      "f1": 0.8524590163934427,
+      "true_seconds": 35
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 15
+     }
+    },
+    "confusion": [
+     [
+      60,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      167,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      17,
+      20,
+      21,
+      0,
+      50
+     ],
+     [
+      0,
+      0,
+      9,
+      26,
+      0
+     ],
+     [
+      15,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if module_travel <= 0.199:\n    if crane_change_30s <= 0.11:\n        if module_max_travel <= 0.0313:\n            if crane_change_30s <= 0.0146:\n                -> Idling  (2098 training seconds, 84% of weighted votes)\n            else:  # crane_change_30s > 0.0146\n                -> Hooking  (610 training seconds, 39% of weighted votes)\n        else:  # module_max_travel > 0.0313\n            if module_max_travel <= 0.0625:\n                -> Positioning  (791 training seconds, 40% of weighted votes)\n            else:  # module_max_travel > 0.0625\n                -> Hooking  (989 training seconds, 84% of weighted votes)\n    else:  # crane_change_30s > 0.11\n        if crane_change_30s <= 0.262:\n            -> Returning  (336 training seconds, 46% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            if since_module_s <= 24.5:\n                -> Returning  (278 training seconds, 87% of weighted votes)\n            else:  # since_module_s > 24.5\n                -> Returning  (201 training seconds, 91% of weighted votes)\nelse:  # module_travel > 0.199\n    if crane_change_30s <= 0.0222:\n        if module_move_30s <= 0.0511:\n            if module_travel <= 0.887:\n                -> Positioning  (3460 training seconds, 97% of weighted votes)\n            else:  # module_travel > 0.887\n                -> Positioning  (1019 training seconds, 74% of weighted votes)\n        else:  # module_move_30s > 0.0511\n            -> Lifting  (200 training seconds, 50% of weighted votes)\n    else:  # crane_change_30s > 0.0222\n        if module_move_30s <= 0.0138:\n            -> Positioning  (232 training seconds, 69% of weighted votes)\n        else:  # module_move_30s > 0.0138\n            if crane_change_10s <= 0.108:\n                -> Lifting  (848 training seconds, 89% of weighted votes)\n            else:  # crane_change_10s > 0.108\n                -> Lifting  (206 training seconds, 64% of weighted votes)"
+   }
+  },
+  "pooled_offline": {
+   "seconds": 11653,
+   "accuracy": 0.77370634171458,
+   "macro_f1": 0.6959256038301265,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7414847161572052,
+     "recall": 0.8028368794326242,
+     "f1": 0.7709421112372304,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.46356275303643724,
+     "recall": 0.621438263229308,
+     "f1": 0.5310144927536231,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.819,
+     "recall": 0.6309707241910631,
+     "f1": 0.7127937336814621,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.9346596094177769,
+     "recall": 0.8426855356261314,
+     "f1": 0.8862928348909658,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.5088105726872246,
+     "recall": 0.6705370101596516,
+     "f1": 0.5785848465873512,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1698,
+     249,
+     33,
+     0,
+     135
+    ],
+    [
+     359,
+     916,
+     21,
+     150,
+     28
+    ],
+    [
+     41,
+     182,
+     819,
+     110,
+     146
+    ],
+    [
+     137,
+     605,
+     77,
+     5121,
+     137
+    ],
+    [
+     55,
+     24,
+     50,
+     98,
+     462
+    ]
+   ]
+  },
+  "pooled_raw": {
+   "seconds": 11653,
+   "accuracy": 0.7081438256243028,
+   "macro_f1": 0.6105094834503582,
+   "per_step": {
+    "Idling": {
+     "precision": 0.7704841713221602,
+     "recall": 0.7825059101654847,
+     "f1": 0.7764485104386583,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.29365079365079366,
+     "recall": 0.2510176390773406,
+     "f1": 0.27066569129480617,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.6575463371579876,
+     "recall": 0.573959938366718,
+     "f1": 0.6129164952694364,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.8065705128205128,
+     "recall": 0.8282047062695409,
+     "f1": 0.8172444588779736,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.5149082568807339,
+     "recall": 0.6516690856313497,
+     "f1": 0.575272261370916,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1655,
+     97,
+     0,
+     267,
+     96
+    ],
+    [
+     338,
+     370,
+     20,
+     643,
+     103
+    ],
+    [
+     43,
+     89,
+     745,
+     203,
+     218
+    ],
+    [
+     65,
+     672,
+     301,
+     5033,
+     6
+    ],
+    [
+     47,
+     32,
+     67,
+     94,
+     449
+    ]
+   ]
+  },
+  "lifts_offline": {
+   "true_records": 7,
+   "true_complete": 3,
+   "true_fully_observed": 2,
+   "pred_records": 8,
+   "pred_complete": 5,
+   "matched": 5,
+   "matched_fully_observed": 2,
+   "missed_true": 2,
+   "extra_pred": 3,
+   "extra_pred_flagged": 0,
+   "start_error": {
+    "n": 2,
+    "median_abs_s": 51.5,
+    "mean_abs_s": 51.5,
+    "mean_signed_s": -41.5,
+    "max_abs_s": 93.0
+   },
+   "end_error": {
+    "n": 2,
+    "median_abs_s": 44.0,
+    "mean_abs_s": 44.0,
+    "mean_signed_s": 44.0,
+    "max_abs_s": 66.0
+   },
+   "duration_error": {
+    "n": 2,
+    "median_abs_s": 85.5,
+    "mean_abs_s": 85.5,
+    "mean_signed_s": 85.5,
+    "max_abs_s": 115.0
+   },
+   "hooking_s_error": {
+    "n": 2,
+    "median_abs_s": 66.0,
+    "mean_abs_s": 66.0,
+    "mean_signed_s": 66.0,
+    "max_abs_s": 114.0
+   },
+   "lifting_s_error": {
+    "n": 2,
+    "median_abs_s": 38.0,
+    "mean_abs_s": 38.0,
+    "mean_signed_s": -38.0,
+    "max_abs_s": 65.0
+   },
+   "positioning_s_error": {
+    "n": 2,
+    "median_abs_s": 33.0,
+    "mean_abs_s": 33.0,
+    "mean_signed_s": 33.0,
+    "max_abs_s": 64.0
+   },
+   "returning_s_error": {
+    "n": 2,
+    "median_abs_s": 24.5,
+    "mean_abs_s": 24.5,
+    "mean_signed_s": 24.5,
+    "max_abs_s": 47.0
+   },
+   "idling_s_error": {
+    "n": 2,
+    "median_abs_s": 0.0,
+    "mean_abs_s": 0.0,
+    "mean_signed_s": 0.0,
+    "max_abs_s": 0.0
+   }
+  }
+ },
+ "v4_960_detboxes": {
+  "folds": {
+   "A": {
+    "seconds": 6902,
+    "accuracy": 0.4517531150391191,
+    "macro_f1": 0.2814080280479704,
+    "per_step": {
+     "Idling": {
+      "precision": 0.2876712328767123,
+      "recall": 0.025454545454545455,
+      "f1": 0.0467706013363029,
+      "true_seconds": 825
+     },
+     "Hooking": {
+      "precision": 0.14754816112084063,
+      "recall": 0.6821862348178138,
+      "f1": 0.24262059035277175,
+      "true_seconds": 494
+     },
+     "Lifting": {
+      "precision": 0.1699838622915546,
+      "recall": 0.6135922330097088,
+      "f1": 0.26621735467565294,
+      "true_seconds": 515
+     },
+     "Positioning": {
+      "precision": 0.9308200544111932,
+      "recall": 0.513507718696398,
+      "f1": 0.6618764681497858,
+      "true_seconds": 4664
+     },
+     "Returning": {
+      "precision": 0.4336283185840708,
+      "recall": 0.12128712871287128,
+      "f1": 0.1895551257253385,
+      "true_seconds": 404
+     }
+    },
+    "confusion": [
+     [
+      21,
+      798,
+      0,
+      0,
+      6
+     ],
+     [
+      0,
+      337,
+      36,
+      121,
+      0
+     ],
+     [
+      20,
+      105,
+      316,
+      37,
+      37
+     ],
+     [
+      12,
+      749,
+      1487,
+      2395,
+      21
+     ],
+     [
+      20,
+      295,
+      20,
+      20,
+      49
+     ]
+    ],
+    "rules": "if module_max_travel <= 0.191:\n    if module_max_travel <= 0.0315:\n        if px_crane_10s <= 0.662:\n            if since_module_s <= 11.5:\n                -> Idling  (200 training seconds, 95% of weighted votes)\n            else:  # since_module_s > 11.5\n                -> Idling  (754 training seconds, 100% of weighted votes)\n        else:  # px_crane_10s > 0.662\n            if px_frame_10s <= 1.95:\n                -> Hooking  (893 training seconds, 28% of weighted votes)\n            else:  # px_frame_10s > 1.95\n                -> Returning  (271 training seconds, 86% of weighted votes)\n    else:  # module_max_travel > 0.0315\n        if module_move_10s <= 0.0249:\n            if module_travel <= 0.0502:\n                -> Hooking  (200 training seconds, 86% of weighted votes)\n            else:  # module_travel > 0.0502\n                -> Hooking  (475 training seconds, 99% of weighted votes)\n        else:  # module_move_10s > 0.0249\n            -> Returning  (200 training seconds, 34% of weighted votes)\nelse:  # module_max_travel > 0.191\n    if px_crane_30s <= 0.906:\n        if module_dy_10s <= 0.00257:\n            if px_above_10s <= 0.806:\n                -> Positioning  (649 training seconds, 100% of weighted votes)\n            else:  # px_above_10s > 0.806\n                -> Positioning  (200 training seconds, 78% of weighted votes)\n        else:  # module_dy_10s > 0.00257\n            -> Returning  (200 training seconds, 50% of weighted votes)\n    else:  # px_crane_30s > 0.906\n        if module_max_travel <= 0.942:\n            -> Lifting  (347 training seconds, 98% of weighted votes)\n        else:  # module_max_travel > 0.942\n            -> Lifting  (362 training seconds, 55% of weighted votes)"
+   },
+   "B": {
+    "seconds": 3630,
+    "accuracy": 0.8520661157024794,
+    "macro_f1": 0.8089337937282215,
+    "per_step": {
+     "Idling": {
+      "precision": 1.0,
+      "recall": 0.7158774373259053,
+      "f1": 0.8344155844155844,
+      "true_seconds": 1077
+     },
+     "Hooking": {
+      "precision": 0.6221945137157108,
+      "recall": 1.0,
+      "f1": 0.7671022290545735,
+      "true_seconds": 499
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.7900763358778626,
+      "f1": 0.8827292110874201,
+      "true_seconds": 524
+     },
+     "Positioning": {
+      "precision": 0.8768267223382046,
+      "recall": 1.0,
+      "f1": 0.9343715239154615,
+      "true_seconds": 1260
+     },
+     "Returning": {
+      "precision": 0.7233009708737864,
+      "recall": 0.5518518518518518,
+      "f1": 0.6260504201680673,
+      "true_seconds": 270
+     }
+    },
+    "confusion": [
+     [
+      771,
+      249,
+      0,
+      0,
+      57
+     ],
+     [
+      0,
+      499,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      54,
+      414,
+      56,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1260,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      121,
+      149
+     ]
+    ],
+    "rules": "if module_travel <= 0.198:\n    if crane_change_30s <= 0.106:\n        if module_share_30s <= 0.217:\n            if crane_change_10s <= 0.0164:\n                -> Idling  (1251 training seconds, 75% of weighted votes)\n            else:  # crane_change_10s > 0.0164\n                -> Hooking  (234 training seconds, 47% of weighted votes)\n        else:  # module_share_30s > 0.217\n            if module_max_travel <= 0.114:\n                -> Positioning  (952 training seconds, 38% of weighted votes)\n            else:  # module_max_travel > 0.114\n                -> Hooking  (491 training seconds, 83% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (332 training seconds, 40% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            -> Returning  (367 training seconds, 81% of weighted votes)\nelse:  # module_travel > 0.198\n    if crane_change_30s <= 0.0223:\n        if module_travel <= 0.367:\n            -> Lifting  (200 training seconds, 55% of weighted votes)\n        else:  # module_travel > 0.367\n            if px_module_10s <= 2.43:\n                -> Positioning  (3253 training seconds, 98% of weighted votes)\n            else:  # px_module_10s > 2.43\n                -> Positioning  (200 training seconds, 78% of weighted votes)\n    else:  # crane_change_30s > 0.0223\n        if px_crane_30s <= 0.911:\n            -> Positioning  (263 training seconds, 100% of weighted votes)\n        else:  # px_crane_30s > 0.911\n            if module_travel <= 0.698:\n                -> Lifting  (214 training seconds, 76% of weighted votes)\n            else:  # module_travel > 0.698\n                -> Lifting  (266 training seconds, 99% of weighted votes)"
+   },
+   "D": {
+    "seconds": 736,
+    "accuracy": 0.6073369565217391,
+    "macro_f1": 0.5011851930121161,
+    "per_step": {
+     "Idling": {
+      "precision": 0.4322033898305085,
+      "recall": 1.0,
+      "f1": 0.6035502958579883,
+      "true_seconds": 153
+     },
+     "Hooking": {
+      "precision": 0.9552845528455285,
+      "recall": 0.7484076433121019,
+      "f1": 0.8392857142857142,
+      "true_seconds": 314
+     },
+     "Lifting": {
+      "precision": 1.0,
+      "recall": 0.39072847682119205,
+      "f1": 0.5619047619047619,
+      "true_seconds": 151
+     },
+     "Positioning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 118
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 0
+     }
+    },
+    "confusion": [
+     [
+      153,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      79,
+      235,
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      11,
+      59,
+      20,
+      57
+     ],
+     [
+      118,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if module_travel <= 0.153:\n    if crane_change_30s <= 0.106:\n        if module_max_travel <= 0.0313:\n            if px_crane_10s <= 0.662:\n                -> Idling  (973 training seconds, 99% of weighted votes)\n            else:  # px_crane_10s > 0.662\n                -> Idling  (1627 training seconds, 47% of weighted votes)\n        else:  # module_max_travel > 0.0313\n            if module_max_travel <= 0.0625:\n                -> Hooking  (788 training seconds, 42% of weighted votes)\n            else:  # module_max_travel > 0.0625\n                -> Hooking  (728 training seconds, 84% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (314 training seconds, 47% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            if crane_change_30s <= 0.374:\n                -> Returning  (203 training seconds, 73% of weighted votes)\n            else:  # crane_change_30s > 0.374\n                -> Returning  (286 training seconds, 91% of weighted votes)\nelse:  # module_travel > 0.153\n    if crane_change_30s <= 0.0222:\n        if module_move_30s <= 0.0515:\n            if module_travel <= 0.887:\n                -> Positioning  (3490 training seconds, 97% of weighted votes)\n            else:  # module_travel > 0.887\n                -> Positioning  (1019 training seconds, 74% of weighted votes)\n        else:  # module_move_30s > 0.0515\n            -> Lifting  (200 training seconds, 54% of weighted votes)\n    else:  # crane_change_30s > 0.0222\n        if px_crane_30s <= 0.807:\n            -> Positioning  (335 training seconds, 81% of weighted votes)\n        else:  # px_crane_30s > 0.807\n            if crane_change_10s <= 0.0874:\n                -> Lifting  (754 training seconds, 94% of weighted votes)\n            else:  # crane_change_10s > 0.0874\n                -> Lifting  (200 training seconds, 51% of weighted votes)"
+   },
+   "E": {
+    "seconds": 385,
+    "accuracy": 0.2805194805194805,
+    "macro_f1": 0.3107425267181038,
+    "per_step": {
+     "Idling": {
+      "precision": 0.23166023166023167,
+      "recall": 1.0,
+      "f1": 0.3761755485893417,
+      "true_seconds": 60
+     },
+     "Hooking": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 167
+     },
+     "Lifting": {
+      "precision": 0.7241379310344828,
+      "recall": 0.19444444444444445,
+      "f1": 0.30656934306569344,
+      "true_seconds": 108
+     },
+     "Positioning": {
+      "precision": 1.0,
+      "recall": 0.7714285714285715,
+      "f1": 0.870967741935484,
+      "true_seconds": 35
+     },
+     "Returning": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "true_seconds": 15
+     }
+    },
+    "confusion": [
+     [
+      60,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      167,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      17,
+      20,
+      21,
+      0,
+      50
+     ],
+     [
+      0,
+      0,
+      8,
+      27,
+      0
+     ],
+     [
+      15,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "rules": "if module_travel <= 0.199:\n    if crane_change_30s <= 0.11:\n        if module_max_travel <= 0.0313:\n            if crane_change_30s <= 0.0146:\n                -> Idling  (2098 training seconds, 84% of weighted votes)\n            else:  # crane_change_30s > 0.0146\n                -> Hooking  (610 training seconds, 39% of weighted votes)\n        else:  # module_max_travel > 0.0313\n            if module_max_travel <= 0.0625:\n                -> Positioning  (791 training seconds, 40% of weighted votes)\n            else:  # module_max_travel > 0.0625\n                -> Hooking  (989 training seconds, 84% of weighted votes)\n    else:  # crane_change_30s > 0.11\n        if crane_change_30s <= 0.262:\n            -> Returning  (336 training seconds, 46% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            if px_crane_10s <= 3.28:\n                -> Returning  (276 training seconds, 94% of weighted votes)\n            else:  # px_crane_10s > 3.28\n                -> Returning  (203 training seconds, 81% of weighted votes)\nelse:  # module_travel > 0.199\n    if crane_change_30s <= 0.0222:\n        if module_move_30s <= 0.0511:\n            if module_travel <= 0.887:\n                -> Positioning  (3460 training seconds, 97% of weighted votes)\n            else:  # module_travel > 0.887\n                -> Positioning  (1019 training seconds, 74% of weighted votes)\n        else:  # module_move_30s > 0.0511\n            -> Lifting  (200 training seconds, 50% of weighted votes)\n    else:  # crane_change_30s > 0.0222\n        if px_crane_30s <= 0.799:\n            -> Positioning  (328 training seconds, 82% of weighted votes)\n        else:  # px_crane_30s > 0.799\n            if crane_change_10s <= 0.108:\n                -> Lifting  (751 training seconds, 94% of weighted votes)\n            else:  # crane_change_10s > 0.108\n                -> Lifting  (207 training seconds, 64% of weighted votes)"
+   }
+  },
+  "pooled_offline": {
+   "seconds": 11653,
+   "accuracy": 0.5806230155324809,
+   "macro_f1": 0.5062238781599232,
+   "per_step": {
+    "Idling": {
+     "precision": 0.6897735072065889,
+     "recall": 0.475177304964539,
+     "f1": 0.5627099664053752,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.3195107398568019,
+     "recall": 0.7265943012211669,
+     "f1": 0.44384583506009107,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.34307496823379924,
+     "recall": 0.6240369799691834,
+     "f1": 0.44274391910358024,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.9075671678580232,
+     "recall": 0.6058910646700675,
+     "f1": 0.7266627195579239,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.4647887323943662,
+     "recall": 0.28737300435413643,
+     "f1": 0.35515695067264574,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     1005,
+     1047,
+     0,
+     0,
+     63
+    ],
+    [
+     246,
+     1071,
+     36,
+     121,
+     0
+    ],
+    [
+     41,
+     190,
+     810,
+     113,
+     144
+    ],
+    [
+     130,
+     749,
+     1495,
+     3682,
+     21
+    ],
+    [
+     35,
+     295,
+     20,
+     141,
+     198
+    ]
+   ]
+  },
+  "pooled_raw": {
+   "seconds": 11653,
+   "accuracy": 0.44117394662318715,
+   "macro_f1": 0.40450928017366977,
+   "per_step": {
+    "Idling": {
+     "precision": 0.748062015503876,
+     "recall": 0.4562647754137116,
+     "f1": 0.566813509544787,
+     "true_seconds": 2115
+    },
+    "Hooking": {
+     "precision": 0.22332407774692584,
+     "recall": 0.3819538670284939,
+     "f1": 0.2818523153942428,
+     "true_seconds": 1474
+    },
+    "Lifting": {
+     "precision": 0.2949745083758194,
+     "recall": 0.6240369799691834,
+     "f1": 0.40059347181008903,
+     "true_seconds": 1298
+    },
+    "Positioning": {
+     "precision": 0.7051603905160391,
+     "recall": 0.41599473424387035,
+     "f1": 0.52328710411923,
+     "true_seconds": 6077
+    },
+    "Returning": {
+     "precision": 0.18199867637326275,
+     "recall": 0.3991291727140784,
+     "f1": 0.25,
+     "true_seconds": 689
+    }
+   },
+   "confusion": [
+    [
+     965,
+     843,
+     0,
+     267,
+     40
+    ],
+    [
+     176,
+     563,
+     36,
+     569,
+     130
+    ],
+    [
+     16,
+     110,
+     810,
+     134,
+     228
+    ],
+    [
+     132,
+     747,
+     1832,
+     2528,
+     838
+    ],
+    [
+     1,
+     258,
+     68,
+     87,
+     275
+    ]
+   ]
+  },
+  "lifts_offline": {
+   "true_records": 7,
+   "true_complete": 3,
+   "true_fully_observed": 2,
+   "pred_records": 10,
+   "pred_complete": 6,
+   "matched": 5,
+   "matched_fully_observed": 2,
+   "missed_true": 2,
+   "extra_pred": 5,
+   "extra_pred_flagged": 0,
+   "start_error": {
+    "n": 2,
+    "median_abs_s": 552.0,
+    "mean_abs_s": 552.0,
+    "mean_signed_s": -552.0,
+    "max_abs_s": 1011.0
+   },
+   "end_error": {
+    "n": 2,
+    "median_abs_s": 110.0,
+    "mean_abs_s": 110.0,
+    "mean_signed_s": -88.0,
+    "max_abs_s": 198.0
+   },
+   "duration_error": {
+    "n": 2,
+    "median_abs_s": 464.0,
+    "mean_abs_s": 464.0,
+    "mean_signed_s": 464.0,
+    "max_abs_s": 813.0
+   },
+   "hooking_s_error": {
+    "n": 2,
+    "median_abs_s": 579.5,
+    "mean_abs_s": 579.5,
+    "mean_signed_s": 579.5,
+    "max_abs_s": 1045.0
+   },
+   "lifting_s_error": {
+    "n": 2,
+    "median_abs_s": 754.0,
+    "mean_abs_s": 754.0,
+    "mean_signed_s": 696.0,
+    "max_abs_s": 1450.0
+   },
+   "positioning_s_error": {
+    "n": 2,
+    "median_abs_s": 786.5,
+    "mean_abs_s": 786.5,
+    "mean_signed_s": -718.5,
+    "max_abs_s": 1505.0
+   },
+   "returning_s_error": {
+    "n": 2,
+    "median_abs_s": 93.0,
+    "mean_abs_s": 93.0,
+    "mean_signed_s": -93.0,
+    "max_abs_s": 177.0
+   },
+   "idling_s_error": {
+    "n": 2,
+    "median_abs_s": 0.0,
+    "mean_abs_s": 0.0,
+    "mean_signed_s": 0.0,
+    "max_abs_s": 0.0
+   }
+  }
+ },
+ "decision_detboxes": {
+  "rule": "train on detector boxes replaces annotation+noise only if its best variant is >= 0.01 higher",
+  "annotation_best": 0.5554880860625968,
+  "detector_best": 0.6959256038301265
+ },
+ "decision": {
+  "metric": "pooled per-second macro F1, offline, detector boxes, dev sites ABDE",
+  "macro_f1": {
+   "v3": 0.5554880860625968,
+   "v4_960": 0.5315534869042349,
+   "v3_detboxes": 0.6959256038301265,
+   "v4_960_detboxes": 0.5062238781599232
+  },
+  "margin": 0.01,
+  "chosen": "v3_detboxes",
+  "full_size_helps": null
+ }
+}

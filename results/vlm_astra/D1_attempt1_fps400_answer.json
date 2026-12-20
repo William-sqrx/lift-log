@@ -1,0 +1,7 @@
+{
+  "video": "D1",
+  "raw_text": null,
+  "parsed": null,
+  "parse_error": null,
+  "stop_reason": "API error: HTTP 400: {\"error\":{\"message\":\"Invalid 'input[14].frames.fps': max decimal places exceeded. Expected a value with at most 16 decimal places, but got a value with 17 decimal places instead.\",\"type\":\"upstream_error\"}}"
+}

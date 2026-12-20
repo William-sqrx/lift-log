@@ -1,0 +1,3 @@
+test site B, sampling every 25 s (test every 10 s)
+train: 1765 images, 1765 crane boxes, 1601 module boxes
+valid: 441 images, 441 crane boxes, 346 module boxes

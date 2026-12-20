@@ -1,0 +1,44 @@
+{
+ "what": "numbers shown in README.md and its pictures; made by scripts/make_readme_charts.py",
+ "site_B_test": {
+  "reader": 0.66,
+  "pipeline": 0.32,
+  "always": 0.25
+ },
+ "share_of_time_person": {
+  "Waiting": 0.11369470234844348,
+  "Hooking up": 0.1350218459858001,
+  "Lifting": 0.20260786455488805,
+  "Positioning": 0.5002867285636264,
+  "Hook returning": 0.048388858547241946
+ },
+ "share_of_time_lift_log": {
+  "Waiting": 0.10490169306389951,
+  "Hooking up": 0.13413435281267067,
+  "Lifting": 0.1394183506280721,
+  "Positioning": 0.570385035499727,
+  "Hook returning": 0.051160567995630804
+ },
+ "wrong_seconds": 7927,
+ "lifting_vs_positioning_share_of_wrong": 0.6663302636558597,
+ "front_page_A2": {
+  "lift_log": {
+   "lifts": 11,
+   "full_lifts": 9,
+   "typical_min": 21.8,
+   "shortest_min": 15.2,
+   "slowest_min": 48.35,
+   "slower_than_usual": 4,
+   "extra_min": 65.91666666666667
+  },
+  "person": {
+   "lifts": 12,
+   "full_lifts": 9,
+   "typical_min": 22.216666666666665,
+   "shortest_min": 15.666666666666666,
+   "slowest_min": 48.31666666666667,
+   "slower_than_usual": 4,
+   "extra_min": 65.03333333333333
+  }
+ }
+}

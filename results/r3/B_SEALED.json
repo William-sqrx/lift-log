@@ -1,0 +1,31 @@
+{
+  "sealed_at_local": "2026-12-20T05:51:59+08:00",
+  "sealed_by": "coordinator session, after the reader agent was cut off by a usage limit before it could seal; no B labels or B scores had been opened by the reader agent at this point according to its files (no score files existed)",
+  "files": {
+    "results/r3_claude/r3_final/B1_answer.json": {
+      "sha256": "1b16e17d92c89df6a06d0455d7d74cac633efbd22ab00853c49ba323d7b9e231",
+      "bytes": 121599,
+      "modified_local": "2026-12-20T03:58:41+08:00"
+    },
+    "results/r3_claude/r3_final/B2_answer.json": {
+      "sha256": "b13d10389556e4add7fb25ac1ff23e413960ba736be70dd6507eb90e572ef727",
+      "bytes": 123573,
+      "modified_local": "2026-12-20T04:14:21+08:00"
+    },
+    "results/r3_claude/r3_final_hintonly/B1_answer.json": {
+      "sha256": "8baff55e497d43fb734bcadfcac1e410dab39dac04cba2aace19d452a49b5ef0",
+      "bytes": 114857,
+      "modified_local": "2026-12-20T04:14:45+08:00"
+    },
+    "results/r3_claude/r3_final_hintonly/B2_answer.json": {
+      "sha256": "ecd18b5d5647dae3f5723d3e34e528a48d939fef14d33f59be948025cdde3e50",
+      "bytes": 111176,
+      "modified_local": "2026-12-20T04:14:46+08:00"
+    },
+    "results/r3/FROZEN_r3.json": {
+      "sha256": "f7f1cb017ffb37a88f9b6437c73d34c0c0d16e4682c446ad1ef9d41ca6e4a4e6",
+      "bytes": 2974,
+      "modified_local": "2026-12-20T03:44:01+08:00"
+    }
+  }
+}

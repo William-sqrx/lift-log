@@ -1,0 +1,10 @@
+{
+  "phase": "dev",
+  "requests": 33,
+  "input_tokens": 753222,
+  "cached_tokens": 35089,
+  "output_tokens": 2387,
+  "wall_s": 435.6,
+  "seconds_of_video": 3678,
+  "input_tokens_per_hour_of_video": 737248
+}

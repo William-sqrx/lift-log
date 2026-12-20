@@ -1,0 +1,301 @@
+{
+ "scored_at": "2026-12-20 14:20:54",
+ "label": "after the fact, not a blind test: the start question was changed after round 5 was scored on these videos and after the coordinator looked at one B1 start",
+ "videos": [
+  {
+   "video": "C2",
+   "timed_right": 1,
+   "fully_observed": 6,
+   "found": 7,
+   "true_lifts": 8,
+   "invented": 1,
+   "per_lift": [
+    {
+     "start_err_s": -10,
+     "end_err_s": -32,
+     "len_err_s": -22,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -75,
+     "end_err_s": -12,
+     "len_err_s": 63,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 271,
+     "end_err_s": -1,
+     "len_err_s": -272,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 326,
+     "end_err_s": -1,
+     "len_err_s": -327,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 339,
+     "end_err_s": -54,
+     "len_err_s": -393,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": 320,
+     "end_err_s": -21,
+     "len_err_s": -341,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 123,
+     "end_err_s": 0,
+     "len_err_s": -123,
+     "fully_observed": false
+    }
+   ],
+   "step_accuracy": 0.5905618412145828,
+   "counts": {
+    "lifts": 8,
+    "start_placed": 3,
+    "start_not_placed": 5,
+    "start_unobserved": 0,
+    "liftoff_placed": 6,
+    "liftoff_not_placed": 2,
+    "end_placed": 6,
+    "end_not_placed": 1,
+    "end_unobserved": 1,
+    "continued_across_gap": 0
+   }
+  },
+  {
+   "video": "A1",
+   "timed_right": 3,
+   "fully_observed": 3,
+   "found": 5,
+   "true_lifts": 5,
+   "invented": 0,
+   "per_lift": [
+    {
+     "start_err_s": -16,
+     "end_err_s": -19,
+     "len_err_s": -3,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -19,
+     "end_err_s": -5,
+     "len_err_s": 14,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -7,
+     "end_err_s": 0,
+     "len_err_s": 7,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": -66,
+     "end_err_s": 0,
+     "len_err_s": 66,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": -47,
+     "end_err_s": -33,
+     "len_err_s": 14,
+     "fully_observed": true
+    }
+   ],
+   "step_accuracy": 0.6703522574243391,
+   "counts": {
+    "lifts": 5,
+    "start_placed": 4,
+    "start_not_placed": 0,
+    "start_unobserved": 1,
+    "liftoff_placed": 5,
+    "liftoff_not_placed": 0,
+    "end_placed": 3,
+    "end_not_placed": 0,
+    "end_unobserved": 2,
+    "continued_across_gap": 0
+   }
+  },
+  {
+   "video": "A2",
+   "timed_right": 3,
+   "fully_observed": 9,
+   "found": 10,
+   "true_lifts": 12,
+   "invented": 2,
+   "per_lift": [
+    {
+     "start_err_s": -11,
+     "end_err_s": -15,
+     "len_err_s": -4,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -6,
+     "end_err_s": -26,
+     "len_err_s": -20,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -16,
+     "end_err_s": 7,
+     "len_err_s": 23,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 168,
+     "end_err_s": 4,
+     "len_err_s": -164,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 201,
+     "end_err_s": -4,
+     "len_err_s": -205,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 159,
+     "end_err_s": -51,
+     "len_err_s": -210,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": 161,
+     "end_err_s": -23,
+     "len_err_s": -184,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 184,
+     "end_err_s": -5,
+     "len_err_s": -189,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 210,
+     "end_err_s": -8,
+     "len_err_s": -218,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 211,
+     "end_err_s": -10,
+     "len_err_s": -221,
+     "fully_observed": true
+    }
+   ],
+   "step_accuracy": 0.7367259891160465,
+   "counts": {
+    "lifts": 12,
+    "start_placed": 3,
+    "start_not_placed": 9,
+    "start_unobserved": 0,
+    "liftoff_placed": 12,
+    "liftoff_not_placed": 0,
+    "end_placed": 11,
+    "end_not_placed": 0,
+    "end_unobserved": 1,
+    "continued_across_gap": 0
+   }
+  },
+  {
+   "video": "B1",
+   "timed_right": 2,
+   "fully_observed": 2,
+   "found": 4,
+   "true_lifts": 4,
+   "invented": 0,
+   "per_lift": [
+    {
+     "start_err_s": -19,
+     "end_err_s": 0,
+     "len_err_s": 19,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": -8,
+     "end_err_s": -16,
+     "len_err_s": -8,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -20,
+     "end_err_s": -10,
+     "len_err_s": 10,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 219,
+     "end_err_s": -387,
+     "len_err_s": -606,
+     "fully_observed": false
+    }
+   ],
+   "step_accuracy": 0.7069429226018528,
+   "counts": {
+    "lifts": 4,
+    "start_placed": 3,
+    "start_not_placed": 1,
+    "start_unobserved": 0,
+    "liftoff_placed": 4,
+    "liftoff_not_placed": 0,
+    "end_placed": 3,
+    "end_not_placed": 1,
+    "end_unobserved": 0,
+    "continued_across_gap": 0
+   }
+  },
+  {
+   "video": "B2",
+   "timed_right": 2,
+   "fully_observed": 3,
+   "found": 4,
+   "true_lifts": 4,
+   "invented": 0,
+   "per_lift": [
+    {
+     "start_err_s": 0,
+     "end_err_s": 38,
+     "len_err_s": 38,
+     "fully_observed": false
+    },
+    {
+     "start_err_s": -46,
+     "end_err_s": -28,
+     "len_err_s": 18,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": -21,
+     "end_err_s": -49,
+     "len_err_s": -28,
+     "fully_observed": true
+    },
+    {
+     "start_err_s": 375,
+     "end_err_s": -8,
+     "len_err_s": -383,
+     "fully_observed": true
+    }
+   ],
+   "step_accuracy": 0.7224414303329223,
+   "counts": {
+    "lifts": 4,
+    "start_placed": 3,
+    "start_not_placed": 0,
+    "start_unobserved": 1,
+    "liftoff_placed": 4,
+    "liftoff_not_placed": 0,
+    "end_placed": 4,
+    "end_not_placed": 0,
+    "end_unobserved": 0,
+    "continued_across_gap": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,1391 @@
+{
+ "scored_at": "2026-12-20 15:08:01 CST",
+ "label": "after the fact, not a test: designed after these videos were scored and after their labels and frames were looked at",
+ "choice_rule": "Written before scoring. Round 8 or round 7, unchanged, is what runs on new footage: the one with more lifts timed right over all eight videos (of 28). If equal: fewer invented; then more found; then the smaller median start error; if still equal, round 7. No further variant is made after the score. Timed right needs a start that was placed, or cut by the recording edge: a start that was not placed never counts.",
+ "rounds": {
+  "round 7": {
+   "per_video": [
+    {
+     "video": "E1",
+     "timed_right": 0,
+     "fully_observed": 2,
+     "found": 3,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 1,
+     "step_accuracy": 0.7113884555382215,
+     "lifts": [
+      {
+       "true_start_s": 84,
+       "true_end_s": 537,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 141,
+       "end_err_s": -25,
+       "len_err_s": -166,
+       "start_placed": false,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 593,
+       "true_end_s": 1552,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -75,
+       "end_err_s": -436,
+       "len_err_s": -361,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1613,
+       "true_end_s": 1922,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 45,
+       "end_err_s": 0,
+       "len_err_s": -45,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "D1",
+     "timed_right": 1,
+     "fully_observed": 1,
+     "found": 2,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.5799347471451876,
+     "lifts": [
+      {
+       "true_start_s": 854,
+       "true_end_s": 1860,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -7,
+       "end_err_s": -10,
+       "len_err_s": -3,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 1940,
+       "true_end_s": 2125,
+       "fully_observed": false,
+       "found": false,
+       "timed_right": false
+      },
+      {
+       "true_start_s": 3182,
+       "true_end_s": 3764,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -9,
+       "end_err_s": 0,
+       "len_err_s": 9,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "C1",
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 2,
+     "true_lifts": 2,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.9300021537798837,
+     "lifts": [
+      {
+       "true_start_s": 12,
+       "true_end_s": 2690,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -12,
+       "end_err_s": -3,
+       "len_err_s": 9,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2721,
+       "true_end_s": 4596,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -23,
+       "end_err_s": -2,
+       "len_err_s": 21,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      }
+     ]
+    },
+    {
+     "video": "C2",
+     "timed_right": 4,
+     "fully_observed": 6,
+     "found": 7,
+     "true_lifts": 8,
+     "invented": 1,
+     "starts_not_placed": 2,
+     "step_accuracy": 0.6589304709409148,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1252,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 339,
+       "end_err_s": -54,
+       "len_err_s": -393,
+       "start_placed": false,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1253,
+       "true_end_s": 2580,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -26,
+       "end_err_s": -1,
+       "len_err_s": 25,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2726,
+       "true_end_s": 4597,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -10,
+       "end_err_s": -32,
+       "len_err_s": -22,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4598,
+       "true_end_s": 5972,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -31,
+       "end_err_s": -1,
+       "len_err_s": 30,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 5989,
+       "true_end_s": 7045,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -16,
+       "end_err_s": -21,
+       "len_err_s": -5,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 7100,
+       "true_end_s": 8563,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -75,
+       "end_err_s": -12,
+       "len_err_s": 63,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 8607,
+       "true_end_s": 9573,
+       "fully_observed": true,
+       "found": false,
+       "timed_right": false
+      },
+      {
+       "true_start_s": 10076,
+       "true_end_s": 10340,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 123,
+       "end_err_s": 0,
+       "len_err_s": -123,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "A1",
+     "timed_right": 3,
+     "fully_observed": 3,
+     "found": 5,
+     "true_lifts": 5,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.6703522574243391,
+     "lifts": [
+      {
+       "true_start_s": 16,
+       "true_end_s": 4168,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -16,
+       "end_err_s": -19,
+       "len_err_s": -3,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4211,
+       "true_end_s": 6761,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -19,
+       "end_err_s": -5,
+       "len_err_s": 14,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 6861,
+       "true_end_s": 7167,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -7,
+       "end_err_s": 0,
+       "len_err_s": 7,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 17074,
+       "true_end_s": 19366,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -47,
+       "end_err_s": -33,
+       "len_err_s": 14,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 19400,
+       "true_end_s": 21497,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -66,
+       "end_err_s": 0,
+       "len_err_s": 66,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "A2",
+     "timed_right": 9,
+     "fully_observed": 9,
+     "found": 11,
+     "true_lifts": 12,
+     "invented": 1,
+     "starts_not_placed": 2,
+     "step_accuracy": 0.7966367603078884,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1837,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 159,
+       "end_err_s": -51,
+       "len_err_s": -210,
+       "start_placed": false,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1838,
+       "true_end_s": 2777,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -50,
+       "end_err_s": -10,
+       "len_err_s": 40,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2778,
+       "true_end_s": 4630,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -9,
+       "end_err_s": -4,
+       "len_err_s": 5,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4713,
+       "true_end_s": 7016,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -6,
+       "end_err_s": -26,
+       "len_err_s": -20,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 7017,
+       "true_end_s": 7476,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -25,
+       "end_err_s": 0,
+       "len_err_s": 25,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 12564,
+       "true_end_s": 13827,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 7,
+       "end_err_s": -5,
+       "len_err_s": -12,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 13847,
+       "true_end_s": 15179,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -23,
+       "end_err_s": -23,
+       "len_err_s": 0,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 15180,
+       "true_end_s": 17357,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -22,
+       "end_err_s": 4,
+       "len_err_s": 26,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 17358,
+       "true_end_s": 18636,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 5,
+       "end_err_s": -8,
+       "len_err_s": -13,
+       "start_placed": true,
+       "start_how": "previous lift's end + 1 s",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 18820,
+       "true_end_s": 19802,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -16,
+       "end_err_s": 7,
+       "len_err_s": 23,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 20540,
+       "true_end_s": 23438,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -11,
+       "end_err_s": -15,
+       "len_err_s": -4,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 23477,
+       "true_end_s": 23608,
+       "fully_observed": false,
+       "found": false,
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "B1",
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 1,
+     "step_accuracy": 0.7069429226018528,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1822,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 219,
+       "end_err_s": -387,
+       "len_err_s": -606,
+       "start_placed": false,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1839,
+       "true_end_s": 3231,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -8,
+       "end_err_s": -16,
+       "len_err_s": -8,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 3271,
+       "true_end_s": 4951,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -20,
+       "end_err_s": -10,
+       "len_err_s": 10,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 8909,
+       "true_end_s": 10038,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -19,
+       "end_err_s": 0,
+       "len_err_s": 19,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "B2",
+     "timed_right": 2,
+     "fully_observed": 3,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.7224414303329223,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 3137,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 0,
+       "end_err_s": 38,
+       "len_err_s": 38,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 3269,
+       "true_end_s": 4866,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -46,
+       "end_err_s": -28,
+       "len_err_s": 18,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4948,
+       "true_end_s": 6766,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 375,
+       "end_err_s": -8,
+       "len_err_s": -383,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 6917,
+       "true_end_s": 8060,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -21,
+       "end_err_s": -49,
+       "len_err_s": -28,
+       "start_placed": true,
+       "start_how": "as in round 6",
+       "timed_right": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "E1": {
+     "timed_right": 0,
+     "fully_observed": 2,
+     "found": 3,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 1,
+     "median_start": 108.0,
+     "median_end": 230.5,
+     "median_len": 263.5
+    },
+    "D1": {
+     "timed_right": 1,
+     "fully_observed": 1,
+     "found": 2,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 7,
+     "median_end": 10,
+     "median_len": 3
+    },
+    "C1": {
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 2,
+     "true_lifts": 2,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 17.5,
+     "median_end": 2.5,
+     "median_len": 15.0
+    },
+    "C2": {
+     "timed_right": 4,
+     "fully_observed": 6,
+     "found": 7,
+     "true_lifts": 8,
+     "invented": 1,
+     "starts_not_placed": 2,
+     "median_start": 26,
+     "median_end": 12,
+     "median_len": 25
+    },
+    "A1": {
+     "timed_right": 3,
+     "fully_observed": 3,
+     "found": 5,
+     "true_lifts": 5,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 19,
+     "median_end": 19,
+     "median_len": 14
+    },
+    "A2": {
+     "timed_right": 9,
+     "fully_observed": 9,
+     "found": 11,
+     "true_lifts": 12,
+     "invented": 1,
+     "starts_not_placed": 2,
+     "median_start": 11,
+     "median_end": 8,
+     "median_len": 13
+    },
+    "B1": {
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 1,
+     "median_start": 14.0,
+     "median_end": 13.0,
+     "median_len": 9.0
+    },
+    "B2": {
+     "timed_right": 2,
+     "fully_observed": 3,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 46,
+     "median_end": 28,
+     "median_len": 28
+    }
+   },
+   "all_eight": {
+    "timed_right": 23,
+    "fully_observed": 28,
+    "found": 38,
+    "true_lifts": 41,
+    "invented": 2,
+    "starts_not_placed": 6,
+    "median_start": 20,
+    "median_end": 10,
+    "median_len": 18
+   },
+   "five": {
+    "timed_right": 20,
+    "fully_observed": 23,
+    "found": 31,
+    "true_lifts": 33,
+    "invented": 2,
+    "starts_not_placed": 5,
+    "median_start": 19.5,
+    "median_end": 11.0,
+    "median_len": 16.0
+   }
+  },
+  "round 8": {
+   "per_video": [
+    {
+     "video": "E1",
+     "timed_right": 1,
+     "fully_observed": 2,
+     "found": 3,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.8091523660946438,
+     "lifts": [
+      {
+       "true_start_s": 84,
+       "true_end_s": 537,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -15,
+       "end_err_s": -25,
+       "len_err_s": -10,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 593,
+       "true_end_s": 1552,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -28,
+       "end_err_s": -436,
+       "len_err_s": -408,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1613,
+       "true_end_s": 1922,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -9,
+       "end_err_s": 0,
+       "len_err_s": 9,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "D1",
+     "timed_right": 1,
+     "fully_observed": 1,
+     "found": 2,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.7210440456769984,
+     "lifts": [
+      {
+       "true_start_s": 854,
+       "true_end_s": 1860,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -12,
+       "end_err_s": -10,
+       "len_err_s": 2,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 1940,
+       "true_end_s": 2125,
+       "fully_observed": false,
+       "found": false,
+       "timed_right": false
+      },
+      {
+       "true_start_s": 3182,
+       "true_end_s": 3764,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -12,
+       "end_err_s": 0,
+       "len_err_s": 12,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "C1",
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 2,
+     "true_lifts": 2,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.9295713978031446,
+     "lifts": [
+      {
+       "true_start_s": 12,
+       "true_end_s": 2690,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -12,
+       "end_err_s": -3,
+       "len_err_s": 9,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2721,
+       "true_end_s": 4596,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 25,
+       "end_err_s": -2,
+       "len_err_s": -27,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      }
+     ]
+    },
+    {
+     "video": "C2",
+     "timed_right": 6,
+     "fully_observed": 6,
+     "found": 8,
+     "true_lifts": 8,
+     "invented": 1,
+     "starts_not_placed": 1,
+     "step_accuracy": 0.7686877478000194,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1252,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 0,
+       "end_err_s": -54,
+       "len_err_s": -54,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1253,
+       "true_end_s": 2580,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 13,
+       "end_err_s": -1,
+       "len_err_s": -14,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2726,
+       "true_end_s": 4597,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 4,
+       "end_err_s": -32,
+       "len_err_s": -36,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4598,
+       "true_end_s": 5972,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 1,
+       "end_err_s": -1,
+       "len_err_s": -2,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 5989,
+       "true_end_s": 7045,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 1,
+       "end_err_s": -18,
+       "len_err_s": -19,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 7100,
+       "true_end_s": 8563,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -6,
+       "end_err_s": -12,
+       "len_err_s": -6,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 8607,
+       "true_end_s": 9573,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -3,
+       "end_err_s": -7,
+       "len_err_s": -4,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 10076,
+       "true_end_s": 10340,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 6,
+       "end_err_s": 0,
+       "len_err_s": -6,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "A1",
+     "timed_right": 3,
+     "fully_observed": 3,
+     "found": 5,
+     "true_lifts": 5,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.7085548231625204,
+     "lifts": [
+      {
+       "true_start_s": 16,
+       "true_end_s": 4168,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -16,
+       "end_err_s": -19,
+       "len_err_s": -3,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4211,
+       "true_end_s": 6761,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -3,
+       "end_err_s": -5,
+       "len_err_s": -2,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 6861,
+       "true_end_s": 7167,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -60,
+       "end_err_s": 0,
+       "len_err_s": 60,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 17074,
+       "true_end_s": 19366,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 1,
+       "end_err_s": -17,
+       "len_err_s": -18,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 19400,
+       "true_end_s": 21497,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -8,
+       "end_err_s": 0,
+       "len_err_s": 8,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "A2",
+     "timed_right": 9,
+     "fully_observed": 9,
+     "found": 11,
+     "true_lifts": 12,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.8010982007157915,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1837,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 0,
+       "end_err_s": -51,
+       "len_err_s": -51,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1838,
+       "true_end_s": 2777,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 18,
+       "end_err_s": -10,
+       "len_err_s": -28,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 2778,
+       "true_end_s": 4630,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -1,
+       "end_err_s": -4,
+       "len_err_s": -3,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4713,
+       "true_end_s": 7016,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 5,
+       "end_err_s": -26,
+       "len_err_s": -31,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 7017,
+       "true_end_s": 7476,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 11,
+       "end_err_s": 0,
+       "len_err_s": -11,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 12564,
+       "true_end_s": 13827,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 5,
+       "end_err_s": -5,
+       "len_err_s": -10,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 13847,
+       "true_end_s": 15179,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 2,
+       "end_err_s": -23,
+       "len_err_s": -25,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 15180,
+       "true_end_s": 17357,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 19,
+       "end_err_s": 4,
+       "len_err_s": -15,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 17358,
+       "true_end_s": 18636,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 27,
+       "end_err_s": -8,
+       "len_err_s": -35,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 18820,
+       "true_end_s": 19802,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -19,
+       "end_err_s": 7,
+       "len_err_s": 26,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 20540,
+       "true_end_s": 23438,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -17,
+       "end_err_s": -15,
+       "len_err_s": 2,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 23477,
+       "true_end_s": 23608,
+       "fully_observed": false,
+       "found": false,
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "B1",
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.7244745492578942,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 1822,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 0,
+       "end_err_s": -387,
+       "len_err_s": -387,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 1839,
+       "true_end_s": 3231,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 8,
+       "end_err_s": -16,
+       "len_err_s": -24,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 3271,
+       "true_end_s": 4951,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 31,
+       "end_err_s": -10,
+       "len_err_s": -41,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 8909,
+       "true_end_s": 10038,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": -23,
+       "end_err_s": 0,
+       "len_err_s": 23,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": false
+      }
+     ]
+    },
+    {
+     "video": "B2",
+     "timed_right": 2,
+     "fully_observed": 3,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "step_accuracy": 0.7215782983970407,
+     "lifts": [
+      {
+       "true_start_s": 0,
+       "true_end_s": 3137,
+       "fully_observed": false,
+       "found": true,
+       "start_err_s": 0,
+       "end_err_s": 38,
+       "len_err_s": 38,
+       "start_placed": true,
+       "start_how": "before the recording",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 3269,
+       "true_end_s": 4866,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -52,
+       "end_err_s": -28,
+       "len_err_s": 24,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": true
+      },
+      {
+       "true_start_s": 4948,
+       "true_end_s": 6766,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": 377,
+       "end_err_s": -8,
+       "len_err_s": -385,
+       "start_placed": true,
+       "start_how": "worker arrived",
+       "timed_right": false
+      },
+      {
+       "true_start_s": 6917,
+       "true_end_s": 8060,
+       "fully_observed": true,
+       "found": true,
+       "start_err_s": -22,
+       "end_err_s": -49,
+       "len_err_s": -27,
+       "start_placed": true,
+       "start_how": "frame settled",
+       "timed_right": true
+      }
+     ]
+    }
+   ],
+   "summary": {
+    "E1": {
+     "timed_right": 1,
+     "fully_observed": 2,
+     "found": 3,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 21.5,
+     "median_end": 230.5,
+     "median_len": 209.0
+    },
+    "D1": {
+     "timed_right": 1,
+     "fully_observed": 1,
+     "found": 2,
+     "true_lifts": 3,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 12,
+     "median_end": 10,
+     "median_len": 2
+    },
+    "C1": {
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 2,
+     "true_lifts": 2,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 18.5,
+     "median_end": 2.5,
+     "median_len": 18.0
+    },
+    "C2": {
+     "timed_right": 6,
+     "fully_observed": 6,
+     "found": 8,
+     "true_lifts": 8,
+     "invented": 1,
+     "starts_not_placed": 1,
+     "median_start": 3.5,
+     "median_end": 9.5,
+     "median_len": 10.0
+    },
+    "A1": {
+     "timed_right": 3,
+     "fully_observed": 3,
+     "found": 5,
+     "true_lifts": 5,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 3,
+     "median_end": 17,
+     "median_len": 3
+    },
+    "A2": {
+     "timed_right": 9,
+     "fully_observed": 9,
+     "found": 11,
+     "true_lifts": 12,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 17,
+     "median_end": 8,
+     "median_len": 25
+    },
+    "B1": {
+     "timed_right": 2,
+     "fully_observed": 2,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 19.5,
+     "median_end": 13.0,
+     "median_len": 32.5
+    },
+    "B2": {
+     "timed_right": 2,
+     "fully_observed": 3,
+     "found": 4,
+     "true_lifts": 4,
+     "invented": 0,
+     "starts_not_placed": 0,
+     "median_start": 52,
+     "median_end": 28,
+     "median_len": 27
+    }
+   },
+   "all_eight": {
+    "timed_right": 26,
+    "fully_observed": 28,
+    "found": 39,
+    "true_lifts": 41,
+    "invented": 1,
+    "starts_not_placed": 1,
+    "median_start": 12.5,
+    "median_end": 10.0,
+    "median_len": 18.5
+   },
+   "five": {
+    "timed_right": 22,
+    "fully_observed": 23,
+    "found": 32,
+    "true_lifts": 33,
+    "invented": 1,
+    "starts_not_placed": 1,
+    "median_start": 8,
+    "median_end": 10,
+    "median_len": 19
+   }
+  }
+ },
+ "chosen_for_new_footage": "round 8"
+}

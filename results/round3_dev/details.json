@@ -1,0 +1,3729 @@
+{
+ "protocol": "Development rounds on the PRACTICE sites A, C, D, E (site B is sealed and never read).\n\nDetector outputs: det_C (trained on the first 80% of A, B, D, E). Its out-of-sample\nseconds, the only ones used here: all of C1, C2 and the last 20% of A1, A2, D1, E1.\nLeave-one-site-out over A, C, D, E: the step recogniser is trained on the detector's\noutputs of three sites and scored on the fourth; pooled over the four.\n\nVariants (feature sets built from the same detections):\n  v3     boxes only, best box per second (round-0 \"detboxes\" baseline)\n  v5     v3 + load tracking (src/liftlog/track.py)\n  v5m    v5 + picture-change clues read at the (held) load box, from the originals\n  v5L    v5 + rule R2 on the lift records: a record with no pick-up in it is merged into\n         the one before (round 2)\n\nWrites results/<out>/ (default results/round1_dev). Never overwrites: refuses an existing folder.\n\nUsage:  python -I scripts/dev_round.py --out round1_dev\n",
+ "settings": {
+  "tree_max_depth": 4,
+  "tree_min_leaf": 200,
+  "tree_balanced": true,
+  "feature_set": "v3",
+  "track_fill_gap_s": 5,
+  "track_min_run_s": 3,
+  "switch_cost": 20.0,
+  "min_step_s": 20,
+  "live_lag_s": 30
+ },
+ "lift_travel": 0.5,
+ "track_score": 0.3,
+ "variants": {
+  "v5t": {
+   "folds": {
+    "A/offline": {
+     "frames": {
+      "seconds": 6902,
+      "accuracy": 0.12996232975949001,
+      "macro_f1": 0.15918346407006337,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 825
+       },
+       "Hooking": {
+        "precision": 0.22595281306715065,
+        "recall": 0.5040485829959515,
+        "f1": 0.31203007518796994,
+        "true_seconds": 494
+       },
+       "Lifting": {
+        "precision": 0.21739130434782608,
+        "recall": 0.6601941747572816,
+        "f1": 0.3270803270803271,
+        "true_seconds": 515
+       },
+       "Positioning": {
+        "precision": 0.045714285714285714,
+        "recall": 0.008576329331046312,
+        "f1": 0.014443040259974723,
+        "true_seconds": 4664
+       },
+       "Returning": {
+        "precision": 0.07973817316274918,
+        "recall": 0.6633663366336634,
+        "f1": 0.14236387782204515,
+        "true_seconds": 404
+       }
+      },
+      "confusion": [
+       [
+        0,
+        32,
+        144,
+        610,
+        39
+       ],
+       [
+        0,
+        249,
+        17,
+        185,
+        43
+       ],
+       [
+        0,
+        64,
+        340,
+        20,
+        91
+       ],
+       [
+        0,
+        744,
+        960,
+        40,
+        2920
+       ],
+       [
+        0,
+        13,
+        103,
+        20,
+        268
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 3,
+      "true_complete": 1,
+      "true_fully_observed": 1,
+      "pred_records": 6,
+      "pred_complete": 5,
+      "matched": 3,
+      "matched_fully_observed": 1,
+      "missed_true": 0,
+      "extra_pred": 3,
+      "extra_pred_flagged": 2,
+      "start_error": {
+       "n": 1,
+       "median_abs_s": 205.0,
+       "mean_abs_s": 205.0,
+       "mean_signed_s": 205.0,
+       "max_abs_s": 205.0
+      },
+      "end_error": {
+       "n": 1,
+       "median_abs_s": 75.0,
+       "mean_abs_s": 75.0,
+       "mean_signed_s": 75.0,
+       "max_abs_s": 75.0
+      },
+      "duration_error": {
+       "n": 1,
+       "median_abs_s": 130.0,
+       "mean_abs_s": 130.0,
+       "mean_signed_s": -130.0,
+       "max_abs_s": 130.0
+      },
+      "hooking_s_error": {
+       "n": 1,
+       "median_abs_s": 171.0,
+       "mean_abs_s": 171.0,
+       "mean_signed_s": -171.0,
+       "max_abs_s": 171.0
+      },
+      "lifting_s_error": {
+       "n": 1,
+       "median_abs_s": 429.0,
+       "mean_abs_s": 429.0,
+       "mean_signed_s": 429.0,
+       "max_abs_s": 429.0
+      },
+      "positioning_s_error": {
+       "n": 1,
+       "median_abs_s": 2222.0,
+       "mean_abs_s": 2222.0,
+       "mean_signed_s": -2222.0,
+       "max_abs_s": 2222.0
+      },
+      "returning_s_error": {
+       "n": 1,
+       "median_abs_s": 1834.0,
+       "mean_abs_s": 1834.0,
+       "mean_signed_s": 1834.0,
+       "max_abs_s": 1834.0
+      },
+      "idling_s_error": {
+       "n": 1,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 0.0,
+       "mean_signed_s": 0.0,
+       "max_abs_s": 0.0
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         3,
+         34
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         249,
+         463
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 4,
+        "in_missed_lifts": 0
+       },
+       "Returning>Idling": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         1759
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "C/offline": {
+     "frames": {
+      "seconds": 14984,
+      "accuracy": 0.657701548318206,
+      "macro_f1": 0.5756952816797654,
+      "per_step": {
+       "Idling": {
+        "precision": 0.11495246326707001,
+        "recall": 0.3181818181818182,
+        "f1": 0.1688888888888889,
+        "true_seconds": 836
+       },
+       "Hooking": {
+        "precision": 0.6957087126137841,
+        "recall": 0.833008952899961,
+        "f1": 0.7581930912311781,
+        "true_seconds": 2569
+       },
+       "Lifting": {
+        "precision": 0.887308533916849,
+        "recall": 0.5805297065139585,
+        "f1": 0.7018606663781912,
+        "true_seconds": 2794
+       },
+       "Positioning": {
+        "precision": 0.802406015037594,
+        "recall": 0.6653366583541147,
+        "f1": 0.7274710293115202,
+        "true_seconds": 8020
+       },
+       "Returning": {
+        "precision": 0.4399641577060932,
+        "recall": 0.6418300653594772,
+        "f1": 0.5220627325890485,
+        "true_seconds": 765
+       }
+      },
+      "confusion": [
+       [
+        266,
+        178,
+        43,
+        179,
+        170
+       ],
+       [
+        136,
+        2140,
+        0,
+        255,
+        38
+       ],
+       [
+        20,
+        388,
+        1622,
+        744,
+        20
+       ],
+       [
+        1864,
+        338,
+        85,
+        5336,
+        397
+       ],
+       [
+        28,
+        32,
+        78,
+        136,
+        491
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 4,
+      "true_records": 10,
+      "true_complete": 9,
+      "true_fully_observed": 8,
+      "pred_records": 13,
+      "pred_complete": 12,
+      "matched": 9,
+      "matched_fully_observed": 7,
+      "missed_true": 1,
+      "extra_pred": 4,
+      "extra_pred_flagged": 1,
+      "start_error": {
+       "n": 7,
+       "median_abs_s": 26.0,
+       "mean_abs_s": 51.0,
+       "mean_signed_s": -34.42857142857143,
+       "max_abs_s": 141.0
+      },
+      "end_error": {
+       "n": 7,
+       "median_abs_s": 12.0,
+       "mean_abs_s": 61.42857142857143,
+       "mean_signed_s": -19.428571428571427,
+       "max_abs_s": 283.0
+      },
+      "duration_error": {
+       "n": 7,
+       "median_abs_s": 31.0,
+       "mean_abs_s": 98.42857142857143,
+       "mean_signed_s": 15.0,
+       "max_abs_s": 256.0
+      },
+      "hooking_s_error": {
+       "n": 7,
+       "median_abs_s": 43.0,
+       "mean_abs_s": 85.42857142857143,
+       "mean_signed_s": 18.285714285714285,
+       "max_abs_s": 235.0
+      },
+      "lifting_s_error": {
+       "n": 7,
+       "median_abs_s": 90.0,
+       "mean_abs_s": 91.14285714285714,
+       "mean_signed_s": -65.42857142857143,
+       "max_abs_s": 144.0
+      },
+      "positioning_s_error": {
+       "n": 7,
+       "median_abs_s": 147.0,
+       "mean_abs_s": 374.85714285714283,
+       "mean_signed_s": -196.85714285714286,
+       "max_abs_s": 1353.0
+      },
+      "returning_s_error": {
+       "n": 7,
+       "median_abs_s": 39.0,
+       "mean_abs_s": 45.857142857142854,
+       "mean_signed_s": 24.142857142857142,
+       "max_abs_s": 106.0
+      },
+      "idling_s_error": {
+       "n": 7,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 234.85714285714286,
+       "mean_signed_s": 234.85714285714286,
+       "max_abs_s": 1311.0
+      },
+      "boundaries": {
+       "Returning>Idling": {
+        "offsets": [
+         22,
+         3,
+         7,
+         12,
+         97,
+         283
+        ],
+        "missed": 1,
+        "in_missed_lifts": 1
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         4,
+         13,
+         18,
+         18,
+         117,
+         87,
+         286,
+         49
+        ],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Idling>Hooking": {
+        "offsets": [
+         9,
+         16,
+         122,
+         141,
+         27,
+         116
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Hooking>Lifting": {
+        "offsets": [
+         31,
+         59,
+         59,
+         47,
+         27,
+         45,
+         376,
+         54,
+         25
+        ],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         1349,
+         21,
+         151,
+         22,
+         30,
+         45,
+         18,
+         564
+        ],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Returning>Hooking": {
+        "offsets": [],
+        "missed": 4,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    },
+    "D/offline": {
+     "frames": {
+      "seconds": 736,
+      "accuracy": 0.5394021739130435,
+      "macro_f1": 0.3765890060306304,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 153
+       },
+       "Hooking": {
+        "precision": 0.6624472573839663,
+        "recall": 1.0,
+        "f1": 0.7969543147208121,
+        "true_seconds": 314
+       },
+       "Lifting": {
+        "precision": 1.0,
+        "recall": 0.5496688741721855,
+        "f1": 0.7094017094017094,
+        "true_seconds": 151
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 118
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 0
+       }
+      },
+      "confusion": [
+       [
+        0,
+        153,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        314,
+        0,
+        0,
+        0
+       ],
+       [
+        19,
+        7,
+        83,
+        20,
+        22
+       ],
+       [
+        118,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 1,
+      "matched": 1,
+      "matched_fully_observed": 0,
+      "missed_true": 0,
+      "extra_pred": 0,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         61
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "E/offline": {
+     "frames": {
+      "seconds": 385,
+      "accuracy": 0.2519480519480519,
+      "macro_f1": 0.15865534324133052,
+      "per_step": {
+       "Idling": {
+        "precision": 0.23622047244094488,
+        "recall": 1.0,
+        "f1": 0.38216560509554137,
+        "true_seconds": 60
+       },
+       "Hooking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 167
+       },
+       "Lifting": {
+        "precision": 0.5138888888888888,
+        "recall": 0.3425925925925926,
+        "f1": 0.4111111111111111,
+        "true_seconds": 108
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 35
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 15
+       }
+      },
+      "confusion": [
+       [
+        60,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        167,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        20,
+        37,
+        0,
+        39
+       ],
+       [
+        0,
+        0,
+        35,
+        0,
+        0
+       ],
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 0,
+      "matched": 0,
+      "matched_fully_observed": 0,
+      "missed_true": 1,
+      "extra_pred": 1,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Hooking>Lifting": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Lifting>Positioning": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    },
+    "A/live_30s": {
+     "frames": {
+      "seconds": 6902,
+      "accuracy": 0.2693422196464793,
+      "macro_f1": 0.21967771975473496,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 825
+       },
+       "Hooking": {
+        "precision": 0.20580235720761558,
+        "recall": 0.45951417004048584,
+        "f1": 0.28428303068252975,
+        "true_seconds": 494
+       },
+       "Lifting": {
+        "precision": 0.20409468969929623,
+        "recall": 0.6194174757281553,
+        "f1": 0.30702598652550533,
+        "true_seconds": 515
+       },
+       "Positioning": {
+        "precision": 0.5677557579003749,
+        "recall": 0.22727272727272727,
+        "f1": 0.324605726534987,
+        "true_seconds": 4664
+       },
+       "Returning": {
+        "precision": 0.10679611650485436,
+        "recall": 0.6262376237623762,
+        "f1": 0.18247385503065272,
+        "true_seconds": 404
+       }
+      },
+      "confusion": [
+       [
+        0,
+        34,
+        144,
+        610,
+        37
+       ],
+       [
+        0,
+        227,
+        39,
+        191,
+        37
+       ],
+       [
+        0,
+        51,
+        319,
+        3,
+        142
+       ],
+       [
+        0,
+        761,
+        943,
+        1060,
+        1900
+       ],
+       [
+        0,
+        30,
+        118,
+        3,
+        253
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 3,
+      "true_complete": 1,
+      "true_fully_observed": 1,
+      "pred_records": 7,
+      "pred_complete": 2,
+      "matched": 3,
+      "matched_fully_observed": 1,
+      "missed_true": 0,
+      "extra_pred": 4,
+      "extra_pred_flagged": 1,
+      "start_error": {
+       "n": 1,
+       "median_abs_s": 1011.0,
+       "mean_abs_s": 1011.0,
+       "mean_signed_s": -1011.0,
+       "max_abs_s": 1011.0
+      },
+      "end_error": {
+       "n": 1,
+       "median_abs_s": 9.0,
+       "mean_abs_s": 9.0,
+       "mean_signed_s": 9.0,
+       "max_abs_s": 9.0
+      },
+      "duration_error": {
+       "n": 1,
+       "median_abs_s": 1020.0,
+       "mean_abs_s": 1020.0,
+       "mean_signed_s": 1020.0,
+       "max_abs_s": 1020.0
+      },
+      "hooking_s_error": {
+       "n": 1,
+       "median_abs_s": 34.0,
+       "mean_abs_s": 34.0,
+       "mean_signed_s": -34.0,
+       "max_abs_s": 34.0
+      },
+      "lifting_s_error": {
+       "n": 1,
+       "median_abs_s": 634.0,
+       "mean_abs_s": 634.0,
+       "mean_signed_s": 634.0,
+       "max_abs_s": 634.0
+      },
+      "positioning_s_error": {
+       "n": 1,
+       "median_abs_s": 905.0,
+       "mean_abs_s": 905.0,
+       "mean_signed_s": -905.0,
+       "max_abs_s": 905.0
+      },
+      "returning_s_error": {
+       "n": 1,
+       "median_abs_s": 1325.0,
+       "mean_abs_s": 1325.0,
+       "mean_signed_s": 1325.0,
+       "max_abs_s": 1325.0
+      },
+      "idling_s_error": {
+       "n": 1,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 0.0,
+       "mean_signed_s": 0.0,
+       "max_abs_s": 0.0
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7,
+         1045
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         480,
+         463
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 3,
+        "in_missed_lifts": 0
+       },
+       "Returning>Idling": {
+        "offsets": [],
+        "missed": 3,
+        "in_missed_lifts": 0
+       },
+       "Idling>Returning": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         113,
+         1249
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "C/live_30s": {
+     "frames": {
+      "seconds": 14984,
+      "accuracy": 0.573611852642819,
+      "macro_f1": 0.47875246050506987,
+      "per_step": {
+       "Idling": {
+        "precision": 0.09395973154362416,
+        "recall": 0.2511961722488038,
+        "f1": 0.13676326929338978,
+        "true_seconds": 836
+       },
+       "Hooking": {
+        "precision": 0.5713587487781037,
+        "recall": 0.4550408719346049,
+        "f1": 0.5066088840736728,
+        "true_seconds": 2569
+       },
+       "Lifting": {
+        "precision": 0.842274678111588,
+        "recall": 0.5619183965640658,
+        "f1": 0.674109059682267,
+        "true_seconds": 2794
+       },
+       "Positioning": {
+        "precision": 0.7034883720930233,
+        "recall": 0.6487531172069826,
+        "f1": 0.6750129735339907,
+        "true_seconds": 8020
+       },
+       "Returning": {
+        "precision": 0.306999306999307,
+        "recall": 0.5790849673202615,
+        "f1": 0.401268115942029,
+        "true_seconds": 765
+       }
+      },
+      "confusion": [
+       [
+        210,
+        288,
+        84,
+        0,
+        254
+       ],
+       [
+        146,
+        1169,
+        0,
+        1119,
+        135
+       ],
+       [
+        0,
+        254,
+        1570,
+        926,
+        44
+       ],
+       [
+        1844,
+        310,
+        96,
+        5203,
+        567
+       ],
+       [
+        35,
+        25,
+        114,
+        148,
+        443
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 1,
+      "true_records": 10,
+      "true_complete": 9,
+      "true_fully_observed": 8,
+      "pred_records": 17,
+      "pred_complete": 8,
+      "matched": 7,
+      "matched_fully_observed": 5,
+      "missed_true": 3,
+      "extra_pred": 10,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 5,
+       "median_abs_s": 43.0,
+       "mean_abs_s": 57.2,
+       "mean_signed_s": -24.4,
+       "max_abs_s": 134.0
+      },
+      "end_error": {
+       "n": 5,
+       "median_abs_s": 97.0,
+       "mean_abs_s": 303.6,
+       "mean_signed_s": 215.2,
+       "max_abs_s": 1135.0
+      },
+      "duration_error": {
+       "n": 5,
+       "median_abs_s": 231.0,
+       "mean_abs_s": 343.6,
+       "mean_signed_s": 239.6,
+       "max_abs_s": 1092.0
+      },
+      "hooking_s_error": {
+       "n": 5,
+       "median_abs_s": 40.0,
+       "mean_abs_s": 84.8,
+       "mean_signed_s": -18.4,
+       "max_abs_s": 242.0
+      },
+      "lifting_s_error": {
+       "n": 5,
+       "median_abs_s": 42.0,
+       "mean_abs_s": 60.6,
+       "mean_signed_s": -32.2,
+       "max_abs_s": 132.0
+      },
+      "positioning_s_error": {
+       "n": 5,
+       "median_abs_s": 279.0,
+       "mean_abs_s": 544.0,
+       "mean_signed_s": -47.6,
+       "max_abs_s": 1369.0
+      },
+      "returning_s_error": {
+       "n": 5,
+       "median_abs_s": 70.0,
+       "mean_abs_s": 103.6,
+       "mean_signed_s": 75.6,
+       "max_abs_s": 178.0
+      },
+      "idling_s_error": {
+       "n": 5,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 262.2,
+       "mean_signed_s": 262.2,
+       "max_abs_s": 1311.0
+      },
+      "boundaries": {
+       "Returning>Idling": {
+        "offsets": [
+         22,
+         97,
+         221
+        ],
+        "missed": 3,
+        "in_missed_lifts": 3
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         4,
+         87,
+         13,
+         18,
+         18,
+         117
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Idling>Hooking": {
+        "offsets": [
+         9,
+         134,
+         8
+        ],
+        "missed": 3,
+        "in_missed_lifts": 2
+       },
+       "Hooking>Lifting": {
+        "offsets": [
+         31,
+         45,
+         59,
+         376,
+         59,
+         27,
+         25
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         45,
+         21,
+         18,
+         151,
+         22,
+         30
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Returning>Hooking": {
+        "offsets": [
+         43,
+         43
+        ],
+        "missed": 2,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    },
+    "D/live_30s": {
+     "frames": {
+      "seconds": 736,
+      "accuracy": 0.5394021739130435,
+      "macro_f1": 0.3765890060306304,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 153
+       },
+       "Hooking": {
+        "precision": 0.6624472573839663,
+        "recall": 1.0,
+        "f1": 0.7969543147208121,
+        "true_seconds": 314
+       },
+       "Lifting": {
+        "precision": 1.0,
+        "recall": 0.5496688741721855,
+        "f1": 0.7094017094017094,
+        "true_seconds": 151
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 118
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 0
+       }
+      },
+      "confusion": [
+       [
+        0,
+        153,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        314,
+        0,
+        0,
+        0
+       ],
+       [
+        19,
+        7,
+        83,
+        20,
+        22
+       ],
+       [
+        118,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 1,
+      "matched": 1,
+      "matched_fully_observed": 0,
+      "missed_true": 0,
+      "extra_pred": 0,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         61
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "E/live_30s": {
+     "frames": {
+      "seconds": 385,
+      "accuracy": 0.2519480519480519,
+      "macro_f1": 0.15865534324133052,
+      "per_step": {
+       "Idling": {
+        "precision": 0.23622047244094488,
+        "recall": 1.0,
+        "f1": 0.38216560509554137,
+        "true_seconds": 60
+       },
+       "Hooking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 167
+       },
+       "Lifting": {
+        "precision": 0.5138888888888888,
+        "recall": 0.3425925925925926,
+        "f1": 0.4111111111111111,
+        "true_seconds": 108
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 35
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 15
+       }
+      },
+      "confusion": [
+       [
+        60,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        167,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        20,
+        37,
+        0,
+        39
+       ],
+       [
+        0,
+        0,
+        35,
+        0,
+        0
+       ],
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 0,
+      "matched": 0,
+      "matched_fully_observed": 0,
+      "missed_true": 1,
+      "extra_pred": 1,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Hooking>Lifting": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Lifting>Positioning": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    }
+   },
+   "rules": {
+    "A": "if crane_change_10s <= 0.0489:\n    if load_travel <= 0.66:\n        if module_travel <= 0.164:\n            if since_module_s <= 610:\n                -> Hooking  (3047 training seconds, 68% of weighted votes)\n            else:  # since_module_s > 610\n                -> Idling  (461 training seconds, 68% of weighted votes)\n        else:  # module_travel > 0.164\n            if load_since_moved_s <= 538:\n                -> Lifting  (1234 training seconds, 85% of weighted votes)\n            else:  # load_since_moved_s > 538\n                -> Returning  (455 training seconds, 51% of weighted votes)\n    else:  # load_travel > 0.66\n        if static_modules_now <= 0.5:\n            if load_since_moved_s <= 126:\n                -> Lifting  (1503 training seconds, 36% of weighted votes)\n            else:  # load_since_moved_s > 126\n                -> Positioning  (6068 training seconds, 77% of weighted votes)\n        else:  # static_modules_now > 0.5\n            if load_travel <= 1.2:\n                -> Positioning  (627 training seconds, 74% of weighted votes)\n            else:  # load_travel > 1.2\n                -> Idling  (469 training seconds, 96% of weighted votes)\nelse:  # crane_change_10s > 0.0489\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.223:\n            if load_travel <= 0.829:\n                -> Lifting  (201 training seconds, 50% of weighted votes)\n            else:  # load_travel > 0.829\n                -> Returning  (283 training seconds, 63% of weighted votes)\n        else:  # crane_change_30s > 0.223\n            if crane_change_10s <= 0.16:\n                -> Returning  (200 training seconds, 92% of weighted votes)\n            else:  # crane_change_10s > 0.16\n                -> Returning  (201 training seconds, 97% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_move_30s <= 0.468:\n            if module_travel <= 0.315:\n                -> Lifting  (335 training seconds, 51% of weighted votes)\n            else:  # module_travel > 0.315\n                -> Lifting  (764 training seconds, 89% of weighted votes)\n        else:  # module_move_30s > 0.468\n            -> Returning  (257 training seconds, 61% of weighted votes)",
+    "C": "if module_travel <= 0.198:\n    if crane_change_30s <= 0.106:\n        if module_share_30s <= 0.217:\n            if load_travel <= 0.862:\n                -> Hooking  (736 training seconds, 48% of weighted votes)\n            else:  # load_travel > 0.862\n                -> Idling  (749 training seconds, 94% of weighted votes)\n        else:  # module_share_30s > 0.217\n            if module_max_travel <= 0.114:\n                -> Positioning  (952 training seconds, 38% of weighted votes)\n            else:  # module_max_travel > 0.114\n                -> Hooking  (491 training seconds, 83% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (332 training seconds, 40% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            -> Returning  (367 training seconds, 81% of weighted votes)\nelse:  # module_travel > 0.198\n    if load_since_moved_s <= 74.5:\n        if module_travel <= 0.596:\n            -> Lifting  (240 training seconds, 83% of weighted votes)\n        else:  # module_travel > 0.596\n            -> Lifting  (256 training seconds, 100% of weighted votes)\n    else:  # load_since_moved_s > 74.5\n        if load_travel <= 0.225:\n            -> Positioning  (200 training seconds, 52% of weighted votes)\n        else:  # load_travel > 0.225\n            -> Positioning  (3700 training seconds, 100% of weighted votes)",
+    "D": "if crane_change_10s <= 0.0482:\n    if module_travel <= 0.164:\n        if load_travel <= 0.661:\n            if crane_change_30s <= 0.0384:\n                -> Hooking  (3741 training seconds, 72% of weighted votes)\n            else:  # crane_change_30s > 0.0384\n                -> Idling  (429 training seconds, 40% of weighted votes)\n        else:  # load_travel > 0.661\n            if load_travel <= 1.56:\n                -> Idling  (3785 training seconds, 67% of weighted votes)\n            else:  # load_travel > 1.56\n                -> Positioning  (2731 training seconds, 92% of weighted votes)\n    else:  # module_travel > 0.164\n        if load_since_moved_s <= 158:\n            if load_since_moved_s <= 74.5:\n                -> Lifting  (1016 training seconds, 93% of weighted votes)\n            else:  # load_since_moved_s > 74.5\n                -> Lifting  (730 training seconds, 69% of weighted votes)\n        else:  # load_since_moved_s > 158\n            if module_max_travel <= 0.65:\n                -> Positioning  (1996 training seconds, 52% of weighted votes)\n            else:  # module_max_travel > 0.65\n                -> Positioning  (4972 training seconds, 83% of weighted votes)\nelse:  # crane_change_10s > 0.0482\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.224:\n            if load_travel <= 0.681:\n                -> Returning  (285 training seconds, 35% of weighted votes)\n            else:  # load_travel > 0.681\n                -> Returning  (356 training seconds, 65% of weighted votes)\n        else:  # crane_change_30s > 0.224\n            if load_since_moved_s <= 10.5:\n                -> Returning  (419 training seconds, 86% of weighted votes)\n            else:  # load_since_moved_s > 10.5\n                -> Returning  (307 training seconds, 97% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_move_30s <= 0.468:\n            if module_travel <= 0.286:\n                -> Lifting  (331 training seconds, 51% of weighted votes)\n            else:  # module_travel > 0.286\n                -> Lifting  (954 training seconds, 88% of weighted votes)\n        else:  # module_move_30s > 0.468\n            -> Returning  (219 training seconds, 60% of weighted votes)",
+    "E": "if crane_change_10s <= 0.0482:\n    if module_travel <= 0.164:\n        if load_travel <= 0.661:\n            if since_module_s <= 610:\n                -> Hooking  (4163 training seconds, 66% of weighted votes)\n            else:  # since_module_s > 610\n                -> Idling  (225 training seconds, 78% of weighted votes)\n        else:  # load_travel > 0.661\n            if load_travel <= 1.56:\n                -> Idling  (3917 training seconds, 65% of weighted votes)\n            else:  # load_travel > 1.56\n                -> Positioning  (2731 training seconds, 92% of weighted votes)\n    else:  # module_travel > 0.164\n        if load_since_moved_s <= 158:\n            if load_since_moved_s <= 74.5:\n                -> Lifting  (976 training seconds, 94% of weighted votes)\n            else:  # load_since_moved_s > 74.5\n                -> Lifting  (730 training seconds, 69% of weighted votes)\n        else:  # load_since_moved_s > 158\n            if module_max_travel <= 0.65:\n                -> Positioning  (1996 training seconds, 52% of weighted votes)\n            else:  # module_max_travel > 0.65\n                -> Positioning  (4972 training seconds, 83% of weighted votes)\nelse:  # crane_change_10s > 0.0482\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.224:\n            if load_travel <= 0.685:\n                -> Lifting  (299 training seconds, 35% of weighted votes)\n            else:  # load_travel > 0.685\n                -> Returning  (364 training seconds, 64% of weighted votes)\n        else:  # crane_change_30s > 0.224\n            if load_travel <= 0.532:\n                -> Returning  (221 training seconds, 85% of weighted votes)\n            else:  # load_travel > 0.532\n                -> Returning  (476 training seconds, 96% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_travel <= 0.327:\n            if module_dy_10s <= -0.0113:\n                -> Lifting  (215 training seconds, 85% of weighted votes)\n            else:  # module_dy_10s > -0.0113\n                -> Returning  (212 training seconds, 71% of weighted votes)\n        else:  # module_travel > 0.327\n            if crane_change_30s <= 0.428:\n                -> Lifting  (902 training seconds, 90% of weighted votes)\n            else:  # crane_change_30s > 0.428\n                -> Lifting  (223 training seconds, 50% of weighted votes)"
+   },
+   "pooled/offline": {
+    "frames": {
+     "seconds": 23007,
+     "accuracy": 0.48880775416177685,
+     "macro_f1": 0.43568643525001516,
+     "per_step": {
+      "Idling": {
+       "precision": 0.12051756007393716,
+       "recall": 0.17395944503735325,
+       "f1": 0.14238916794059842,
+       "true_seconds": 1874
+      },
+      "Hooking": {
+       "precision": 0.5785530821917808,
+       "recall": 0.7626975169300225,
+       "f1": 0.6579844206426484,
+       "true_seconds": 3544
+      },
+      "Lifting": {
+       "precision": 0.5869749083732732,
+       "recall": 0.5835201793721974,
+       "f1": 0.5852424455375966,
+       "true_seconds": 3568
+      },
+      "Positioning": {
+       "precision": 0.7125248508946322,
+       "recall": 0.4187894367842954,
+       "f1": 0.5275242861348249,
+       "true_seconds": 12837
+      },
+      "Returning": {
+       "precision": 0.16725429704715733,
+       "recall": 0.6410472972972973,
+       "f1": 0.2652918559944075,
+       "true_seconds": 1184
+      }
+     },
+     "confusion": [
+      [
+       326,
+       363,
+       187,
+       789,
+       209
+      ],
+      [
+       303,
+       2703,
+       17,
+       440,
+       81
+      ],
+      [
+       51,
+       479,
+       2082,
+       784,
+       172
+      ],
+      [
+       1982,
+       1082,
+       1080,
+       5376,
+       3317
+      ],
+      [
+       43,
+       45,
+       181,
+       156,
+       759
+      ]
+     ]
+    },
+    "cycles": {
+     "timed_right": 4,
+     "true_records": 15,
+     "true_complete": 10,
+     "true_fully_observed": 9,
+     "pred_records": 21,
+     "pred_complete": 18,
+     "matched": 13,
+     "matched_fully_observed": 8,
+     "missed_true": 2,
+     "extra_pred": 8,
+     "extra_pred_flagged": 3,
+     "start_error": {
+      "n": 8,
+      "median_abs_s": 26.5,
+      "mean_abs_s": 70.25,
+      "mean_signed_s": -4.5,
+      "max_abs_s": 205.0
+     },
+     "end_error": {
+      "n": 8,
+      "median_abs_s": 17.0,
+      "mean_abs_s": 63.125,
+      "mean_signed_s": -7.625,
+      "max_abs_s": 283.0
+     },
+     "duration_error": {
+      "n": 8,
+      "median_abs_s": 79.5,
+      "mean_abs_s": 102.375,
+      "mean_signed_s": -3.125,
+      "max_abs_s": 256.0
+     },
+     "hooking_s_error": {
+      "n": 8,
+      "median_abs_s": 62.0,
+      "mean_abs_s": 96.125,
+      "mean_signed_s": -5.375,
+      "max_abs_s": 235.0
+     },
+     "lifting_s_error": {
+      "n": 8,
+      "median_abs_s": 96.5,
+      "mean_abs_s": 133.375,
+      "mean_signed_s": -3.625,
+      "max_abs_s": 429.0
+     },
+     "positioning_s_error": {
+      "n": 8,
+      "median_abs_s": 225.5,
+      "mean_abs_s": 605.75,
+      "mean_signed_s": -450.0,
+      "max_abs_s": 2222.0
+     },
+     "returning_s_error": {
+      "n": 8,
+      "median_abs_s": 49.5,
+      "mean_abs_s": 269.375,
+      "mean_signed_s": 250.375,
+      "max_abs_s": 1834.0
+     },
+     "idling_s_error": {
+      "n": 8,
+      "median_abs_s": 0.0,
+      "mean_abs_s": 205.5,
+      "mean_signed_s": 205.5,
+      "max_abs_s": 1311.0
+     },
+     "boundary_summary": {
+      "Hooking>Lifting": {
+       "n": 12,
+       "missed": 0,
+       "in_missed_lifts": 2,
+       "median_abs_s": 39.5,
+       "mean_abs_s": 63.916666666666664,
+       "max_abs_s": 376.0
+      },
+      "Idling>Hooking": {
+       "n": 6,
+       "missed": 5,
+       "in_missed_lifts": 1,
+       "median_abs_s": 71.5,
+       "mean_abs_s": 71.83333333333333,
+       "max_abs_s": 141.0
+      },
+      "Lifting>Positioning": {
+       "n": 11,
+       "missed": 0,
+       "in_missed_lifts": 2,
+       "median_abs_s": 61.0,
+       "mean_abs_s": 124.0909090909091,
+       "max_abs_s": 463.0
+      },
+      "Positioning>Returning": {
+       "n": 9,
+       "missed": 0,
+       "in_missed_lifts": 1,
+       "median_abs_s": 45.0,
+       "mean_abs_s": 439.8888888888889,
+       "max_abs_s": 1759.0
+      },
+      "Returning>Hooking": {
+       "n": 0,
+       "missed": 4,
+       "in_missed_lifts": 1,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "max_abs_s": null
+      },
+      "Returning>Idling": {
+       "n": 6,
+       "missed": 2,
+       "in_missed_lifts": 1,
+       "median_abs_s": 17.0,
+       "mean_abs_s": 70.66666666666667,
+       "max_abs_s": 283.0
+      }
+     }
+    }
+   },
+   "pooled/live_30s": {
+    "frames": {
+     "seconds": 23007,
+     "accuracy": 0.475855174512105,
+     "macro_f1": 0.3998708219179849,
+     "per_step": {
+      "Idling": {
+       "precision": 0.10281797410510282,
+       "recall": 0.144076840981857,
+       "f1": 0.12000000000000001,
+       "true_seconds": 1874
+      },
+      "Hooking": {
+       "precision": 0.4693933571232501,
+       "recall": 0.48250564334085777,
+       "f1": 0.47585919020453593,
+       "true_seconds": 3544
+      },
+      "Lifting": {
+       "precision": 0.5608598548297041,
+       "recall": 0.563060538116592,
+       "f1": 0.5619580419580421,
+       "true_seconds": 3568
+      },
+      "Positioning": {
+       "precision": 0.6746741355165357,
+       "recall": 0.4878865778608709,
+       "f1": 0.5662748643761302,
+       "true_seconds": 12837
+      },
+      "Returning": {
+       "precision": 0.17970565453137102,
+       "recall": 0.5878378378378378,
+       "f1": 0.2752620130512161,
+       "true_seconds": 1184
+      }
+     },
+     "confusion": [
+      [
+       270,
+       475,
+       228,
+       610,
+       291
+      ],
+      [
+       313,
+       1710,
+       39,
+       1310,
+       172
+      ],
+      [
+       31,
+       332,
+       2009,
+       949,
+       247
+      ],
+      [
+       1962,
+       1071,
+       1074,
+       6263,
+       2467
+      ],
+      [
+       50,
+       55,
+       232,
+       151,
+       696
+      ]
+     ]
+    },
+    "cycles": {
+     "timed_right": 1,
+     "true_records": 15,
+     "true_complete": 10,
+     "true_fully_observed": 9,
+     "pred_records": 26,
+     "pred_complete": 11,
+     "matched": 11,
+     "matched_fully_observed": 6,
+     "missed_true": 4,
+     "extra_pred": 15,
+     "extra_pred_flagged": 1,
+     "start_error": {
+      "n": 6,
+      "median_abs_s": 52.0,
+      "mean_abs_s": 216.16666666666666,
+      "mean_signed_s": -188.83333333333334,
+      "max_abs_s": 1011.0
+     },
+     "end_error": {
+      "n": 6,
+      "median_abs_s": 70.0,
+      "mean_abs_s": 254.5,
+      "mean_signed_s": 180.83333333333334,
+      "max_abs_s": 1135.0
+     },
+     "duration_error": {
+      "n": 6,
+      "median_abs_s": 245.5,
+      "mean_abs_s": 456.3333333333333,
+      "mean_signed_s": 369.6666666666667,
+      "max_abs_s": 1092.0
+     },
+     "hooking_s_error": {
+      "n": 6,
+      "median_abs_s": 37.0,
+      "mean_abs_s": 76.33333333333333,
+      "mean_signed_s": -21.0,
+      "max_abs_s": 242.0
+     },
+     "lifting_s_error": {
+      "n": 6,
+      "median_abs_s": 71.0,
+      "mean_abs_s": 156.16666666666666,
+      "mean_signed_s": 78.83333333333333,
+      "max_abs_s": 634.0
+     },
+     "positioning_s_error": {
+      "n": 6,
+      "median_abs_s": 583.5,
+      "mean_abs_s": 604.1666666666666,
+      "mean_signed_s": -190.5,
+      "max_abs_s": 1369.0
+     },
+     "returning_s_error": {
+      "n": 6,
+      "median_abs_s": 119.5,
+      "mean_abs_s": 307.1666666666667,
+      "mean_signed_s": 283.8333333333333,
+      "max_abs_s": 1325.0
+     },
+     "idling_s_error": {
+      "n": 6,
+      "median_abs_s": 0.0,
+      "mean_abs_s": 218.5,
+      "mean_signed_s": 218.5,
+      "max_abs_s": 1311.0
+     },
+     "boundary_summary": {
+      "Hooking>Lifting": {
+       "n": 10,
+       "missed": 1,
+       "in_missed_lifts": 4,
+       "median_abs_s": 38.0,
+       "mean_abs_s": 168.1,
+       "max_abs_s": 1045.0
+      },
+      "Idling>Hooking": {
+       "n": 3,
+       "missed": 7,
+       "in_missed_lifts": 3,
+       "median_abs_s": 9.0,
+       "mean_abs_s": 50.333333333333336,
+       "max_abs_s": 134.0
+      },
+      "Idling>Returning": {
+       "n": 0,
+       "missed": 1,
+       "in_missed_lifts": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "max_abs_s": null
+      },
+      "Lifting>Positioning": {
+       "n": 9,
+       "missed": 1,
+       "in_missed_lifts": 4,
+       "median_abs_s": 61.0,
+       "mean_abs_s": 140.11111111111111,
+       "max_abs_s": 480.0
+      },
+      "Positioning>Returning": {
+       "n": 8,
+       "missed": 1,
+       "in_missed_lifts": 3,
+       "median_abs_s": 37.5,
+       "mean_abs_s": 206.125,
+       "max_abs_s": 1249.0
+      },
+      "Returning>Hooking": {
+       "n": 2,
+       "missed": 2,
+       "in_missed_lifts": 1,
+       "median_abs_s": 43.0,
+       "mean_abs_s": 43.0,
+       "max_abs_s": 43.0
+      },
+      "Returning>Idling": {
+       "n": 3,
+       "missed": 6,
+       "in_missed_lifts": 3,
+       "median_abs_s": 97.0,
+       "mean_abs_s": 113.33333333333333,
+       "max_abs_s": 221.0
+      }
+     }
+    }
+   }
+  },
+  "v5tL": {
+   "folds": {
+    "A/offline": {
+     "frames": {
+      "seconds": 6902,
+      "accuracy": 0.12996232975949001,
+      "macro_f1": 0.15918346407006337,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 825
+       },
+       "Hooking": {
+        "precision": 0.22595281306715065,
+        "recall": 0.5040485829959515,
+        "f1": 0.31203007518796994,
+        "true_seconds": 494
+       },
+       "Lifting": {
+        "precision": 0.21739130434782608,
+        "recall": 0.6601941747572816,
+        "f1": 0.3270803270803271,
+        "true_seconds": 515
+       },
+       "Positioning": {
+        "precision": 0.045714285714285714,
+        "recall": 0.008576329331046312,
+        "f1": 0.014443040259974723,
+        "true_seconds": 4664
+       },
+       "Returning": {
+        "precision": 0.07973817316274918,
+        "recall": 0.6633663366336634,
+        "f1": 0.14236387782204515,
+        "true_seconds": 404
+       }
+      },
+      "confusion": [
+       [
+        0,
+        32,
+        144,
+        610,
+        39
+       ],
+       [
+        0,
+        249,
+        17,
+        185,
+        43
+       ],
+       [
+        0,
+        64,
+        340,
+        20,
+        91
+       ],
+       [
+        0,
+        744,
+        960,
+        40,
+        2920
+       ],
+       [
+        0,
+        13,
+        103,
+        20,
+        268
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 3,
+      "true_complete": 1,
+      "true_fully_observed": 1,
+      "pred_records": 4,
+      "pred_complete": 4,
+      "matched": 2,
+      "matched_fully_observed": 1,
+      "missed_true": 1,
+      "extra_pred": 2,
+      "extra_pred_flagged": 2,
+      "start_error": {
+       "n": 1,
+       "median_abs_s": 205.0,
+       "mean_abs_s": 205.0,
+       "mean_signed_s": 205.0,
+       "max_abs_s": 205.0
+      },
+      "end_error": {
+       "n": 1,
+       "median_abs_s": 170.0,
+       "mean_abs_s": 170.0,
+       "mean_signed_s": 170.0,
+       "max_abs_s": 170.0
+      },
+      "duration_error": {
+       "n": 1,
+       "median_abs_s": 35.0,
+       "mean_abs_s": 35.0,
+       "mean_signed_s": -35.0,
+       "max_abs_s": 35.0
+      },
+      "hooking_s_error": {
+       "n": 1,
+       "median_abs_s": 90.0,
+       "mean_abs_s": 90.0,
+       "mean_signed_s": -90.0,
+       "max_abs_s": 90.0
+      },
+      "lifting_s_error": {
+       "n": 1,
+       "median_abs_s": 443.0,
+       "mean_abs_s": 443.0,
+       "mean_signed_s": 443.0,
+       "max_abs_s": 443.0
+      },
+      "positioning_s_error": {
+       "n": 1,
+       "median_abs_s": 2222.0,
+       "mean_abs_s": 2222.0,
+       "mean_signed_s": -2222.0,
+       "max_abs_s": 2222.0
+      },
+      "returning_s_error": {
+       "n": 1,
+       "median_abs_s": 1834.0,
+       "mean_abs_s": 1834.0,
+       "mean_signed_s": 1834.0,
+       "max_abs_s": 1834.0
+      },
+      "idling_s_error": {
+       "n": 1,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 0.0,
+       "mean_signed_s": 0.0,
+       "max_abs_s": 0.0
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         3,
+         34
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         249,
+         463
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 3,
+        "in_missed_lifts": 1
+       },
+       "Returning>Idling": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         1759
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "C/offline": {
+     "frames": {
+      "seconds": 14984,
+      "accuracy": 0.657701548318206,
+      "macro_f1": 0.5756952816797654,
+      "per_step": {
+       "Idling": {
+        "precision": 0.11495246326707001,
+        "recall": 0.3181818181818182,
+        "f1": 0.1688888888888889,
+        "true_seconds": 836
+       },
+       "Hooking": {
+        "precision": 0.6957087126137841,
+        "recall": 0.833008952899961,
+        "f1": 0.7581930912311781,
+        "true_seconds": 2569
+       },
+       "Lifting": {
+        "precision": 0.887308533916849,
+        "recall": 0.5805297065139585,
+        "f1": 0.7018606663781912,
+        "true_seconds": 2794
+       },
+       "Positioning": {
+        "precision": 0.802406015037594,
+        "recall": 0.6653366583541147,
+        "f1": 0.7274710293115202,
+        "true_seconds": 8020
+       },
+       "Returning": {
+        "precision": 0.4399641577060932,
+        "recall": 0.6418300653594772,
+        "f1": 0.5220627325890485,
+        "true_seconds": 765
+       }
+      },
+      "confusion": [
+       [
+        266,
+        178,
+        43,
+        179,
+        170
+       ],
+       [
+        136,
+        2140,
+        0,
+        255,
+        38
+       ],
+       [
+        20,
+        388,
+        1622,
+        744,
+        20
+       ],
+       [
+        1864,
+        338,
+        85,
+        5336,
+        397
+       ],
+       [
+        28,
+        32,
+        78,
+        136,
+        491
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 4,
+      "true_records": 10,
+      "true_complete": 9,
+      "true_fully_observed": 8,
+      "pred_records": 10,
+      "pred_complete": 9,
+      "matched": 8,
+      "matched_fully_observed": 6,
+      "missed_true": 2,
+      "extra_pred": 2,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 6,
+       "median_abs_s": 21.0,
+       "mean_abs_s": 54.333333333333336,
+       "mean_signed_s": -40.333333333333336,
+       "max_abs_s": 141.0
+      },
+      "end_error": {
+       "n": 6,
+       "median_abs_s": 9.0,
+       "mean_abs_s": 23.5,
+       "mean_signed_s": 23.5,
+       "max_abs_s": 97.0
+      },
+      "duration_error": {
+       "n": 6,
+       "median_abs_s": 22.5,
+       "mean_abs_s": 72.83333333333333,
+       "mean_signed_s": 63.833333333333336,
+       "max_abs_s": 238.0
+      },
+      "hooking_s_error": {
+       "n": 6,
+       "median_abs_s": 105.0,
+       "mean_abs_s": 146.16666666666666,
+       "mean_signed_s": 67.83333333333333,
+       "max_abs_s": 391.0
+      },
+      "lifting_s_error": {
+       "n": 6,
+       "median_abs_s": 111.0,
+       "mean_abs_s": 154.5,
+       "mean_signed_s": -124.5,
+       "max_abs_s": 457.0
+      },
+      "positioning_s_error": {
+       "n": 6,
+       "median_abs_s": 153.0,
+       "mean_abs_s": 371.3333333333333,
+       "mean_signed_s": -177.0,
+       "max_abs_s": 1353.0
+      },
+      "returning_s_error": {
+       "n": 6,
+       "median_abs_s": 69.5,
+       "mean_abs_s": 76.83333333333333,
+       "mean_signed_s": 57.833333333333336,
+       "max_abs_s": 159.0
+      },
+      "idling_s_error": {
+       "n": 6,
+       "median_abs_s": 24.0,
+       "mean_abs_s": 239.66666666666666,
+       "mean_signed_s": 239.66666666666666,
+       "max_abs_s": 1311.0
+      },
+      "boundaries": {
+       "Returning>Idling": {
+        "offsets": [
+         1,
+         22,
+         3,
+         12,
+         97
+        ],
+        "missed": 1,
+        "in_missed_lifts": 2
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         48,
+         4,
+         13,
+         18,
+         117,
+         87,
+         286
+        ],
+        "missed": 0,
+        "in_missed_lifts": 2
+       },
+       "Returning>Hooking": {
+        "offsets": [],
+        "missed": 5,
+        "in_missed_lifts": 0
+       },
+       "Hooking>Lifting": {
+        "offsets": [
+         21,
+         31,
+         59,
+         59,
+         27,
+         45,
+         376,
+         25
+        ],
+        "missed": 0,
+        "in_missed_lifts": 2
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         48,
+         1349,
+         21,
+         151,
+         30,
+         45,
+         18
+        ],
+        "missed": 0,
+        "in_missed_lifts": 2
+       },
+       "Idling>Hooking": {
+        "offsets": [
+         9,
+         122,
+         141,
+         116
+        ],
+        "missed": 0,
+        "in_missed_lifts": 2
+       }
+      }
+     }
+    },
+    "D/offline": {
+     "frames": {
+      "seconds": 736,
+      "accuracy": 0.5394021739130435,
+      "macro_f1": 0.3765890060306304,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 153
+       },
+       "Hooking": {
+        "precision": 0.6624472573839663,
+        "recall": 1.0,
+        "f1": 0.7969543147208121,
+        "true_seconds": 314
+       },
+       "Lifting": {
+        "precision": 1.0,
+        "recall": 0.5496688741721855,
+        "f1": 0.7094017094017094,
+        "true_seconds": 151
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 118
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 0
+       }
+      },
+      "confusion": [
+       [
+        0,
+        153,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        314,
+        0,
+        0,
+        0
+       ],
+       [
+        19,
+        7,
+        83,
+        20,
+        22
+       ],
+       [
+        118,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 1,
+      "matched": 1,
+      "matched_fully_observed": 0,
+      "missed_true": 0,
+      "extra_pred": 0,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         61
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "E/offline": {
+     "frames": {
+      "seconds": 385,
+      "accuracy": 0.2519480519480519,
+      "macro_f1": 0.15865534324133052,
+      "per_step": {
+       "Idling": {
+        "precision": 0.23622047244094488,
+        "recall": 1.0,
+        "f1": 0.38216560509554137,
+        "true_seconds": 60
+       },
+       "Hooking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 167
+       },
+       "Lifting": {
+        "precision": 0.5138888888888888,
+        "recall": 0.3425925925925926,
+        "f1": 0.4111111111111111,
+        "true_seconds": 108
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 35
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 15
+       }
+      },
+      "confusion": [
+       [
+        60,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        167,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        20,
+        37,
+        0,
+        39
+       ],
+       [
+        0,
+        0,
+        35,
+        0,
+        0
+       ],
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 0,
+      "matched": 0,
+      "matched_fully_observed": 0,
+      "missed_true": 1,
+      "extra_pred": 1,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Hooking>Lifting": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Lifting>Positioning": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    },
+    "A/live_30s": {
+     "frames": {
+      "seconds": 6902,
+      "accuracy": 0.2693422196464793,
+      "macro_f1": 0.21967771975473496,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 825
+       },
+       "Hooking": {
+        "precision": 0.20580235720761558,
+        "recall": 0.45951417004048584,
+        "f1": 0.28428303068252975,
+        "true_seconds": 494
+       },
+       "Lifting": {
+        "precision": 0.20409468969929623,
+        "recall": 0.6194174757281553,
+        "f1": 0.30702598652550533,
+        "true_seconds": 515
+       },
+       "Positioning": {
+        "precision": 0.5677557579003749,
+        "recall": 0.22727272727272727,
+        "f1": 0.324605726534987,
+        "true_seconds": 4664
+       },
+       "Returning": {
+        "precision": 0.10679611650485436,
+        "recall": 0.6262376237623762,
+        "f1": 0.18247385503065272,
+        "true_seconds": 404
+       }
+      },
+      "confusion": [
+       [
+        0,
+        34,
+        144,
+        610,
+        37
+       ],
+       [
+        0,
+        227,
+        39,
+        191,
+        37
+       ],
+       [
+        0,
+        51,
+        319,
+        3,
+        142
+       ],
+       [
+        0,
+        761,
+        943,
+        1060,
+        1900
+       ],
+       [
+        0,
+        30,
+        118,
+        3,
+        253
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 3,
+      "true_complete": 1,
+      "true_fully_observed": 1,
+      "pred_records": 3,
+      "pred_complete": 2,
+      "matched": 2,
+      "matched_fully_observed": 1,
+      "missed_true": 1,
+      "extra_pred": 1,
+      "extra_pred_flagged": 1,
+      "start_error": {
+       "n": 1,
+       "median_abs_s": 1011.0,
+       "mean_abs_s": 1011.0,
+       "mean_signed_s": -1011.0,
+       "max_abs_s": 1011.0
+      },
+      "end_error": {
+       "n": 1,
+       "median_abs_s": 170.0,
+       "mean_abs_s": 170.0,
+       "mean_signed_s": 170.0,
+       "max_abs_s": 170.0
+      },
+      "duration_error": {
+       "n": 1,
+       "median_abs_s": 1181.0,
+       "mean_abs_s": 1181.0,
+       "mean_signed_s": 1181.0,
+       "max_abs_s": 1181.0
+      },
+      "hooking_s_error": {
+       "n": 1,
+       "median_abs_s": 49.0,
+       "mean_abs_s": 49.0,
+       "mean_signed_s": 49.0,
+       "max_abs_s": 49.0
+      },
+      "lifting_s_error": {
+       "n": 1,
+       "median_abs_s": 648.0,
+       "mean_abs_s": 648.0,
+       "mean_signed_s": 648.0,
+       "max_abs_s": 648.0
+      },
+      "positioning_s_error": {
+       "n": 1,
+       "median_abs_s": 905.0,
+       "mean_abs_s": 905.0,
+       "mean_signed_s": -905.0,
+       "max_abs_s": 905.0
+      },
+      "returning_s_error": {
+       "n": 1,
+       "median_abs_s": 1389.0,
+       "mean_abs_s": 1389.0,
+       "mean_signed_s": 1389.0,
+       "max_abs_s": 1389.0
+      },
+      "idling_s_error": {
+       "n": 1,
+       "median_abs_s": 0.0,
+       "mean_abs_s": 0.0,
+       "mean_signed_s": 0.0,
+       "max_abs_s": 0.0
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7,
+         1045
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         480,
+         463
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 3,
+        "in_missed_lifts": 1
+       },
+       "Returning>Idling": {
+        "offsets": [],
+        "missed": 3,
+        "in_missed_lifts": 0
+       },
+       "Idling>Returning": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         113,
+         1249
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "C/live_30s": {
+     "frames": {
+      "seconds": 14984,
+      "accuracy": 0.573611852642819,
+      "macro_f1": 0.47875246050506987,
+      "per_step": {
+       "Idling": {
+        "precision": 0.09395973154362416,
+        "recall": 0.2511961722488038,
+        "f1": 0.13676326929338978,
+        "true_seconds": 836
+       },
+       "Hooking": {
+        "precision": 0.5713587487781037,
+        "recall": 0.4550408719346049,
+        "f1": 0.5066088840736728,
+        "true_seconds": 2569
+       },
+       "Lifting": {
+        "precision": 0.842274678111588,
+        "recall": 0.5619183965640658,
+        "f1": 0.674109059682267,
+        "true_seconds": 2794
+       },
+       "Positioning": {
+        "precision": 0.7034883720930233,
+        "recall": 0.6487531172069826,
+        "f1": 0.6750129735339907,
+        "true_seconds": 8020
+       },
+       "Returning": {
+        "precision": 0.306999306999307,
+        "recall": 0.5790849673202615,
+        "f1": 0.401268115942029,
+        "true_seconds": 765
+       }
+      },
+      "confusion": [
+       [
+        210,
+        288,
+        84,
+        0,
+        254
+       ],
+       [
+        146,
+        1169,
+        0,
+        1119,
+        135
+       ],
+       [
+        0,
+        254,
+        1570,
+        926,
+        44
+       ],
+       [
+        1844,
+        310,
+        96,
+        5203,
+        567
+       ],
+       [
+        35,
+        25,
+        114,
+        148,
+        443
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 1,
+      "true_records": 10,
+      "true_complete": 9,
+      "true_fully_observed": 8,
+      "pred_records": 10,
+      "pred_complete": 7,
+      "matched": 7,
+      "matched_fully_observed": 5,
+      "missed_true": 3,
+      "extra_pred": 3,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 5,
+       "median_abs_s": 61.0,
+       "mean_abs_s": 260.6,
+       "mean_signed_s": 179.0,
+       "max_abs_s": 1060.0
+      },
+      "end_error": {
+       "n": 5,
+       "median_abs_s": 43.0,
+       "mean_abs_s": 53.4,
+       "mean_signed_s": 53.4,
+       "max_abs_s": 97.0
+      },
+      "duration_error": {
+       "n": 5,
+       "median_abs_s": 104.0,
+       "mean_abs_s": 290.0,
+       "mean_signed_s": -125.6,
+       "max_abs_s": 1039.0
+      },
+      "hooking_s_error": {
+       "n": 5,
+       "median_abs_s": 115.0,
+       "mean_abs_s": 149.6,
+       "mean_signed_s": -45.2,
+       "max_abs_s": 245.0
+      },
+      "lifting_s_error": {
+       "n": 5,
+       "median_abs_s": 62.0,
+       "mean_abs_s": 162.4,
+       "mean_signed_s": -126.0,
+       "max_abs_s": 589.0
+      },
+      "positioning_s_error": {
+       "n": 5,
+       "median_abs_s": 279.0,
+       "mean_abs_s": 502.2,
+       "mean_signed_s": -361.0,
+       "max_abs_s": 1369.0
+      },
+      "returning_s_error": {
+       "n": 5,
+       "median_abs_s": 70.0,
+       "mean_abs_s": 153.4,
+       "mean_signed_s": 125.4,
+       "max_abs_s": 427.0
+      },
+      "idling_s_error": {
+       "n": 5,
+       "median_abs_s": 47.0,
+       "mean_abs_s": 281.2,
+       "mean_signed_s": 281.2,
+       "max_abs_s": 1311.0
+      },
+      "boundaries": {
+       "Returning>Idling": {
+        "offsets": [
+         22,
+         13,
+         221,
+         97
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         4,
+         48,
+         87,
+         18,
+         13
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Idling>Hooking": {
+        "offsets": [
+         9,
+         8,
+         134
+        ],
+        "missed": 1,
+        "in_missed_lifts": 2
+       },
+       "Hooking>Lifting": {
+        "offsets": [
+         31,
+         637,
+         25,
+         45,
+         59,
+         59,
+         376
+        ],
+        "missed": 0,
+        "in_missed_lifts": 3
+       },
+       "Positioning>Returning": {
+        "offsets": [
+         48,
+         45,
+         151,
+         21,
+         18
+        ],
+        "missed": 1,
+        "in_missed_lifts": 3
+       },
+       "Returning>Hooking": {
+        "offsets": [
+         1745,
+         43
+        ],
+        "missed": 2,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    },
+    "D/live_30s": {
+     "frames": {
+      "seconds": 736,
+      "accuracy": 0.5394021739130435,
+      "macro_f1": 0.3765890060306304,
+      "per_step": {
+       "Idling": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 153
+       },
+       "Hooking": {
+        "precision": 0.6624472573839663,
+        "recall": 1.0,
+        "f1": 0.7969543147208121,
+        "true_seconds": 314
+       },
+       "Lifting": {
+        "precision": 1.0,
+        "recall": 0.5496688741721855,
+        "f1": 0.7094017094017094,
+        "true_seconds": 151
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 118
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 0
+       }
+      },
+      "confusion": [
+       [
+        0,
+        153,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        314,
+        0,
+        0,
+        0
+       ],
+       [
+        19,
+        7,
+        83,
+        20,
+        22
+       ],
+       [
+        118,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 1,
+      "matched": 1,
+      "matched_fully_observed": 0,
+      "missed_true": 0,
+      "extra_pred": 0,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Hooking>Lifting": {
+        "offsets": [
+         7
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Lifting>Positioning": {
+        "offsets": [
+         61
+        ],
+        "missed": 0,
+        "in_missed_lifts": 0
+       },
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 1,
+        "in_missed_lifts": 0
+       }
+      }
+     }
+    },
+    "E/live_30s": {
+     "frames": {
+      "seconds": 385,
+      "accuracy": 0.2519480519480519,
+      "macro_f1": 0.15865534324133052,
+      "per_step": {
+       "Idling": {
+        "precision": 0.23622047244094488,
+        "recall": 1.0,
+        "f1": 0.38216560509554137,
+        "true_seconds": 60
+       },
+       "Hooking": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 167
+       },
+       "Lifting": {
+        "precision": 0.5138888888888888,
+        "recall": 0.3425925925925926,
+        "f1": 0.4111111111111111,
+        "true_seconds": 108
+       },
+       "Positioning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 35
+       },
+       "Returning": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "true_seconds": 15
+       }
+      },
+      "confusion": [
+       [
+        60,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        167,
+        0,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        20,
+        37,
+        0,
+        39
+       ],
+       [
+        0,
+        0,
+        35,
+        0,
+        0
+       ],
+       [
+        15,
+        0,
+        0,
+        0,
+        0
+       ]
+      ]
+     },
+     "cycles": {
+      "timed_right": 0,
+      "true_records": 1,
+      "true_complete": 0,
+      "true_fully_observed": 0,
+      "pred_records": 1,
+      "pred_complete": 0,
+      "matched": 0,
+      "matched_fully_observed": 0,
+      "missed_true": 1,
+      "extra_pred": 1,
+      "extra_pred_flagged": 0,
+      "start_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "end_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "duration_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "hooking_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "lifting_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "positioning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "returning_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "idling_s_error": {
+       "n": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "mean_signed_s": null,
+       "max_abs_s": null
+      },
+      "boundaries": {
+       "Idling>Hooking": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Hooking>Lifting": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       },
+       "Lifting>Positioning": {
+        "offsets": [],
+        "missed": 0,
+        "in_missed_lifts": 1
+       }
+      }
+     }
+    }
+   },
+   "rules": {
+    "A": "if crane_change_10s <= 0.0489:\n    if load_travel <= 0.66:\n        if module_travel <= 0.164:\n            if since_module_s <= 610:\n                -> Hooking  (3047 training seconds, 68% of weighted votes)\n            else:  # since_module_s > 610\n                -> Idling  (461 training seconds, 68% of weighted votes)\n        else:  # module_travel > 0.164\n            if load_since_moved_s <= 538:\n                -> Lifting  (1234 training seconds, 85% of weighted votes)\n            else:  # load_since_moved_s > 538\n                -> Returning  (455 training seconds, 51% of weighted votes)\n    else:  # load_travel > 0.66\n        if static_modules_now <= 0.5:\n            if load_since_moved_s <= 126:\n                -> Lifting  (1503 training seconds, 36% of weighted votes)\n            else:  # load_since_moved_s > 126\n                -> Positioning  (6068 training seconds, 77% of weighted votes)\n        else:  # static_modules_now > 0.5\n            if load_travel <= 1.2:\n                -> Positioning  (627 training seconds, 74% of weighted votes)\n            else:  # load_travel > 1.2\n                -> Idling  (469 training seconds, 96% of weighted votes)\nelse:  # crane_change_10s > 0.0489\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.223:\n            if load_travel <= 0.829:\n                -> Lifting  (201 training seconds, 50% of weighted votes)\n            else:  # load_travel > 0.829\n                -> Returning  (283 training seconds, 63% of weighted votes)\n        else:  # crane_change_30s > 0.223\n            if crane_change_10s <= 0.16:\n                -> Returning  (200 training seconds, 92% of weighted votes)\n            else:  # crane_change_10s > 0.16\n                -> Returning  (201 training seconds, 97% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_move_30s <= 0.468:\n            if module_travel <= 0.315:\n                -> Lifting  (335 training seconds, 51% of weighted votes)\n            else:  # module_travel > 0.315\n                -> Lifting  (764 training seconds, 89% of weighted votes)\n        else:  # module_move_30s > 0.468\n            -> Returning  (257 training seconds, 61% of weighted votes)",
+    "C": "if module_travel <= 0.198:\n    if crane_change_30s <= 0.106:\n        if module_share_30s <= 0.217:\n            if load_travel <= 0.862:\n                -> Hooking  (736 training seconds, 48% of weighted votes)\n            else:  # load_travel > 0.862\n                -> Idling  (749 training seconds, 94% of weighted votes)\n        else:  # module_share_30s > 0.217\n            if module_max_travel <= 0.114:\n                -> Positioning  (952 training seconds, 38% of weighted votes)\n            else:  # module_max_travel > 0.114\n                -> Hooking  (491 training seconds, 83% of weighted votes)\n    else:  # crane_change_30s > 0.106\n        if crane_change_30s <= 0.262:\n            -> Returning  (332 training seconds, 40% of weighted votes)\n        else:  # crane_change_30s > 0.262\n            -> Returning  (367 training seconds, 81% of weighted votes)\nelse:  # module_travel > 0.198\n    if load_since_moved_s <= 74.5:\n        if module_travel <= 0.596:\n            -> Lifting  (240 training seconds, 83% of weighted votes)\n        else:  # module_travel > 0.596\n            -> Lifting  (256 training seconds, 100% of weighted votes)\n    else:  # load_since_moved_s > 74.5\n        if load_travel <= 0.225:\n            -> Positioning  (200 training seconds, 52% of weighted votes)\n        else:  # load_travel > 0.225\n            -> Positioning  (3700 training seconds, 100% of weighted votes)",
+    "D": "if crane_change_10s <= 0.0482:\n    if module_travel <= 0.164:\n        if load_travel <= 0.661:\n            if crane_change_30s <= 0.0384:\n                -> Hooking  (3741 training seconds, 72% of weighted votes)\n            else:  # crane_change_30s > 0.0384\n                -> Idling  (429 training seconds, 40% of weighted votes)\n        else:  # load_travel > 0.661\n            if load_travel <= 1.56:\n                -> Idling  (3785 training seconds, 67% of weighted votes)\n            else:  # load_travel > 1.56\n                -> Positioning  (2731 training seconds, 92% of weighted votes)\n    else:  # module_travel > 0.164\n        if load_since_moved_s <= 158:\n            if load_since_moved_s <= 74.5:\n                -> Lifting  (1016 training seconds, 93% of weighted votes)\n            else:  # load_since_moved_s > 74.5\n                -> Lifting  (730 training seconds, 69% of weighted votes)\n        else:  # load_since_moved_s > 158\n            if module_max_travel <= 0.65:\n                -> Positioning  (1996 training seconds, 52% of weighted votes)\n            else:  # module_max_travel > 0.65\n                -> Positioning  (4972 training seconds, 83% of weighted votes)\nelse:  # crane_change_10s > 0.0482\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.224:\n            if load_travel <= 0.681:\n                -> Returning  (285 training seconds, 35% of weighted votes)\n            else:  # load_travel > 0.681\n                -> Returning  (356 training seconds, 65% of weighted votes)\n        else:  # crane_change_30s > 0.224\n            if load_since_moved_s <= 10.5:\n                -> Returning  (419 training seconds, 86% of weighted votes)\n            else:  # load_since_moved_s > 10.5\n                -> Returning  (307 training seconds, 97% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_move_30s <= 0.468:\n            if module_travel <= 0.286:\n                -> Lifting  (331 training seconds, 51% of weighted votes)\n            else:  # module_travel > 0.286\n                -> Lifting  (954 training seconds, 88% of weighted votes)\n        else:  # module_move_30s > 0.468\n            -> Returning  (219 training seconds, 60% of weighted votes)",
+    "E": "if crane_change_10s <= 0.0482:\n    if module_travel <= 0.164:\n        if load_travel <= 0.661:\n            if since_module_s <= 610:\n                -> Hooking  (4163 training seconds, 66% of weighted votes)\n            else:  # since_module_s > 610\n                -> Idling  (225 training seconds, 78% of weighted votes)\n        else:  # load_travel > 0.661\n            if load_travel <= 1.56:\n                -> Idling  (3917 training seconds, 65% of weighted votes)\n            else:  # load_travel > 1.56\n                -> Positioning  (2731 training seconds, 92% of weighted votes)\n    else:  # module_travel > 0.164\n        if load_since_moved_s <= 158:\n            if load_since_moved_s <= 74.5:\n                -> Lifting  (976 training seconds, 94% of weighted votes)\n            else:  # load_since_moved_s > 74.5\n                -> Lifting  (730 training seconds, 69% of weighted votes)\n        else:  # load_since_moved_s > 158\n            if module_max_travel <= 0.65:\n                -> Positioning  (1996 training seconds, 52% of weighted votes)\n            else:  # module_max_travel > 0.65\n                -> Positioning  (4972 training seconds, 83% of weighted votes)\nelse:  # crane_change_10s > 0.0482\n    if module_max_travel <= 0.163:\n        if crane_change_30s <= 0.224:\n            if load_travel <= 0.685:\n                -> Lifting  (299 training seconds, 35% of weighted votes)\n            else:  # load_travel > 0.685\n                -> Returning  (364 training seconds, 64% of weighted votes)\n        else:  # crane_change_30s > 0.224\n            if load_travel <= 0.532:\n                -> Returning  (221 training seconds, 85% of weighted votes)\n            else:  # load_travel > 0.532\n                -> Returning  (476 training seconds, 96% of weighted votes)\n    else:  # module_max_travel > 0.163\n        if module_travel <= 0.327:\n            if module_dy_10s <= -0.0113:\n                -> Lifting  (215 training seconds, 85% of weighted votes)\n            else:  # module_dy_10s > -0.0113\n                -> Returning  (212 training seconds, 71% of weighted votes)\n        else:  # module_travel > 0.327\n            if crane_change_30s <= 0.428:\n                -> Lifting  (902 training seconds, 90% of weighted votes)\n            else:  # crane_change_30s > 0.428\n                -> Lifting  (223 training seconds, 50% of weighted votes)"
+   },
+   "pooled/offline": {
+    "frames": {
+     "seconds": 23007,
+     "accuracy": 0.48880775416177685,
+     "macro_f1": 0.43568643525001516,
+     "per_step": {
+      "Idling": {
+       "precision": 0.12051756007393716,
+       "recall": 0.17395944503735325,
+       "f1": 0.14238916794059842,
+       "true_seconds": 1874
+      },
+      "Hooking": {
+       "precision": 0.5785530821917808,
+       "recall": 0.7626975169300225,
+       "f1": 0.6579844206426484,
+       "true_seconds": 3544
+      },
+      "Lifting": {
+       "precision": 0.5869749083732732,
+       "recall": 0.5835201793721974,
+       "f1": 0.5852424455375966,
+       "true_seconds": 3568
+      },
+      "Positioning": {
+       "precision": 0.7125248508946322,
+       "recall": 0.4187894367842954,
+       "f1": 0.5275242861348249,
+       "true_seconds": 12837
+      },
+      "Returning": {
+       "precision": 0.16725429704715733,
+       "recall": 0.6410472972972973,
+       "f1": 0.2652918559944075,
+       "true_seconds": 1184
+      }
+     },
+     "confusion": [
+      [
+       326,
+       363,
+       187,
+       789,
+       209
+      ],
+      [
+       303,
+       2703,
+       17,
+       440,
+       81
+      ],
+      [
+       51,
+       479,
+       2082,
+       784,
+       172
+      ],
+      [
+       1982,
+       1082,
+       1080,
+       5376,
+       3317
+      ],
+      [
+       43,
+       45,
+       181,
+       156,
+       759
+      ]
+     ]
+    },
+    "cycles": {
+     "timed_right": 4,
+     "true_records": 15,
+     "true_complete": 10,
+     "true_fully_observed": 9,
+     "pred_records": 16,
+     "pred_complete": 14,
+     "matched": 11,
+     "matched_fully_observed": 7,
+     "missed_true": 4,
+     "extra_pred": 5,
+     "extra_pred_flagged": 2,
+     "start_error": {
+      "n": 7,
+      "median_abs_s": 26.0,
+      "mean_abs_s": 75.85714285714286,
+      "mean_signed_s": -5.285714285714286,
+      "max_abs_s": 205.0
+     },
+     "end_error": {
+      "n": 7,
+      "median_abs_s": 12.0,
+      "mean_abs_s": 44.42857142857143,
+      "mean_signed_s": 44.42857142857143,
+      "max_abs_s": 170.0
+     },
+     "duration_error": {
+      "n": 7,
+      "median_abs_s": 31.0,
+      "mean_abs_s": 67.42857142857143,
+      "mean_signed_s": 49.714285714285715,
+      "max_abs_s": 238.0
+     },
+     "hooking_s_error": {
+      "n": 7,
+      "median_abs_s": 90.0,
+      "mean_abs_s": 138.14285714285714,
+      "mean_signed_s": 45.285714285714285,
+      "max_abs_s": 391.0
+     },
+     "lifting_s_error": {
+      "n": 7,
+      "median_abs_s": 132.0,
+      "mean_abs_s": 195.71428571428572,
+      "mean_signed_s": -43.42857142857143,
+      "max_abs_s": 457.0
+     },
+     "positioning_s_error": {
+      "n": 7,
+      "median_abs_s": 159.0,
+      "mean_abs_s": 635.7142857142857,
+      "mean_signed_s": -469.14285714285717,
+      "max_abs_s": 2222.0
+     },
+     "returning_s_error": {
+      "n": 7,
+      "median_abs_s": 79.0,
+      "mean_abs_s": 327.85714285714283,
+      "mean_signed_s": 311.57142857142856,
+      "max_abs_s": 1834.0
+     },
+     "idling_s_error": {
+      "n": 7,
+      "median_abs_s": 0.0,
+      "mean_abs_s": 205.42857142857142,
+      "mean_signed_s": 205.42857142857142,
+      "max_abs_s": 1311.0
+     },
+     "boundary_summary": {
+      "Hooking>Lifting": {
+       "n": 11,
+       "missed": 0,
+       "in_missed_lifts": 3,
+       "median_abs_s": 31.0,
+       "mean_abs_s": 62.45454545454545,
+       "max_abs_s": 376.0
+      },
+      "Idling>Hooking": {
+       "n": 4,
+       "missed": 4,
+       "in_missed_lifts": 4,
+       "median_abs_s": 119.0,
+       "mean_abs_s": 97.0,
+       "max_abs_s": 141.0
+      },
+      "Lifting>Positioning": {
+       "n": 10,
+       "missed": 0,
+       "in_missed_lifts": 3,
+       "median_abs_s": 74.0,
+       "mean_abs_s": 134.6,
+       "max_abs_s": 463.0
+      },
+      "Positioning>Returning": {
+       "n": 8,
+       "missed": 0,
+       "in_missed_lifts": 2,
+       "median_abs_s": 46.5,
+       "mean_abs_s": 427.625,
+       "max_abs_s": 1759.0
+      },
+      "Returning>Hooking": {
+       "n": 0,
+       "missed": 5,
+       "in_missed_lifts": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "max_abs_s": null
+      },
+      "Returning>Idling": {
+       "n": 5,
+       "missed": 2,
+       "in_missed_lifts": 2,
+       "median_abs_s": 12.0,
+       "mean_abs_s": 27.0,
+       "max_abs_s": 97.0
+      }
+     }
+    }
+   },
+   "pooled/live_30s": {
+    "frames": {
+     "seconds": 23007,
+     "accuracy": 0.475855174512105,
+     "macro_f1": 0.3998708219179849,
+     "per_step": {
+      "Idling": {
+       "precision": 0.10281797410510282,
+       "recall": 0.144076840981857,
+       "f1": 0.12000000000000001,
+       "true_seconds": 1874
+      },
+      "Hooking": {
+       "precision": 0.4693933571232501,
+       "recall": 0.48250564334085777,
+       "f1": 0.47585919020453593,
+       "true_seconds": 3544
+      },
+      "Lifting": {
+       "precision": 0.5608598548297041,
+       "recall": 0.563060538116592,
+       "f1": 0.5619580419580421,
+       "true_seconds": 3568
+      },
+      "Positioning": {
+       "precision": 0.6746741355165357,
+       "recall": 0.4878865778608709,
+       "f1": 0.5662748643761302,
+       "true_seconds": 12837
+      },
+      "Returning": {
+       "precision": 0.17970565453137102,
+       "recall": 0.5878378378378378,
+       "f1": 0.2752620130512161,
+       "true_seconds": 1184
+      }
+     },
+     "confusion": [
+      [
+       270,
+       475,
+       228,
+       610,
+       291
+      ],
+      [
+       313,
+       1710,
+       39,
+       1310,
+       172
+      ],
+      [
+       31,
+       332,
+       2009,
+       949,
+       247
+      ],
+      [
+       1962,
+       1071,
+       1074,
+       6263,
+       2467
+      ],
+      [
+       50,
+       55,
+       232,
+       151,
+       696
+      ]
+     ]
+    },
+    "cycles": {
+     "timed_right": 1,
+     "true_records": 15,
+     "true_complete": 10,
+     "true_fully_observed": 9,
+     "pred_records": 15,
+     "pred_complete": 10,
+     "matched": 10,
+     "matched_fully_observed": 6,
+     "missed_true": 5,
+     "extra_pred": 5,
+     "extra_pred_flagged": 1,
+     "start_error": {
+      "n": 6,
+      "median_abs_s": 97.5,
+      "mean_abs_s": 385.6666666666667,
+      "mean_signed_s": -19.333333333333332,
+      "max_abs_s": 1060.0
+     },
+     "end_error": {
+      "n": 6,
+      "median_abs_s": 63.5,
+      "mean_abs_s": 72.83333333333333,
+      "mean_signed_s": 72.83333333333333,
+      "max_abs_s": 170.0
+     },
+     "duration_error": {
+      "n": 6,
+      "median_abs_s": 167.5,
+      "mean_abs_s": 438.5,
+      "mean_signed_s": 92.16666666666667,
+      "max_abs_s": 1181.0
+     },
+     "hooking_s_error": {
+      "n": 6,
+      "median_abs_s": 110.5,
+      "mean_abs_s": 132.83333333333334,
+      "mean_signed_s": -29.5,
+      "max_abs_s": 245.0
+     },
+     "lifting_s_error": {
+      "n": 6,
+      "median_abs_s": 97.0,
+      "mean_abs_s": 243.33333333333334,
+      "mean_signed_s": 3.0,
+      "max_abs_s": 648.0
+     },
+     "positioning_s_error": {
+      "n": 6,
+      "median_abs_s": 479.0,
+      "mean_abs_s": 569.3333333333334,
+      "mean_signed_s": -451.6666666666667,
+      "max_abs_s": 1369.0
+     },
+     "returning_s_error": {
+      "n": 6,
+      "median_abs_s": 119.5,
+      "mean_abs_s": 359.3333333333333,
+      "mean_signed_s": 336.0,
+      "max_abs_s": 1389.0
+     },
+     "idling_s_error": {
+      "n": 6,
+      "median_abs_s": 23.5,
+      "mean_abs_s": 234.33333333333334,
+      "mean_signed_s": 234.33333333333334,
+      "max_abs_s": 1311.0
+     },
+     "boundary_summary": {
+      "Hooking>Lifting": {
+       "n": 10,
+       "missed": 0,
+       "in_missed_lifts": 4,
+       "median_abs_s": 52.0,
+       "mean_abs_s": 229.1,
+       "max_abs_s": 1045.0
+      },
+      "Idling>Hooking": {
+       "n": 3,
+       "missed": 5,
+       "in_missed_lifts": 4,
+       "median_abs_s": 9.0,
+       "mean_abs_s": 50.333333333333336,
+       "max_abs_s": 134.0
+      },
+      "Idling>Returning": {
+       "n": 0,
+       "missed": 1,
+       "in_missed_lifts": 0,
+       "median_abs_s": null,
+       "mean_abs_s": null,
+       "max_abs_s": null
+      },
+      "Lifting>Positioning": {
+       "n": 8,
+       "missed": 1,
+       "in_missed_lifts": 4,
+       "median_abs_s": 54.5,
+       "mean_abs_s": 146.75,
+       "max_abs_s": 480.0
+      },
+      "Positioning>Returning": {
+       "n": 7,
+       "missed": 1,
+       "in_missed_lifts": 3,
+       "median_abs_s": 48.0,
+       "mean_abs_s": 235.0,
+       "max_abs_s": 1249.0
+      },
+      "Returning>Hooking": {
+       "n": 2,
+       "missed": 2,
+       "in_missed_lifts": 1,
+       "median_abs_s": 894.0,
+       "mean_abs_s": 894.0,
+       "max_abs_s": 1745.0
+      },
+      "Returning>Idling": {
+       "n": 4,
+       "missed": 4,
+       "in_missed_lifts": 3,
+       "median_abs_s": 59.5,
+       "mean_abs_s": 88.25,
+       "max_abs_s": 221.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

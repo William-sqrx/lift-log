@@ -1,0 +1,106 @@
+{
+ "A1": {
+  "detections": "results/detections/detections_C/full/A1.csv",
+  "frames": [
+   1,
+   21498
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "partly: trained on every 25th second of the first 80% of this video",
+  "seconds": [
+   0,
+   14108
+  ]
+ },
+ "A2": {
+  "detections": "results/detections/detections_C/full/A2.csv",
+  "frames": [
+   1,
+   23609
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "partly: trained on every 25th second of the first 80% of this video",
+  "seconds": [
+   0,
+   20396
+  ]
+ },
+ "B1": {
+  "detections": "results/detections/detections_final/B/B1.csv",
+  "frames": [
+   1,
+   10039
+  ],
+  "model": "det_final",
+  "saw_this_site_in_training": "no",
+  "seconds": [
+   0,
+   10038
+  ]
+ },
+ "B2": {
+  "detections": "results/detections/detections_final/B/B2.csv",
+  "frames": [
+   1,
+   8110
+  ],
+  "model": "det_final",
+  "saw_this_site_in_training": "no",
+  "seconds": [
+   0,
+   8109
+  ]
+ },
+ "C1": {
+  "detections": "results/detections/detections_C/test/C1.csv",
+  "frames": [
+   1,
+   4643
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "no",
+  "seconds": [
+   0,
+   4642
+  ]
+ },
+ "C2": {
+  "detections": "results/detections/detections_C/test/C2.csv",
+  "frames": [
+   1,
+   10341
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "no",
+  "seconds": [
+   0,
+   10340
+  ]
+ },
+ "D1": {
+  "detections": "results/detections/detections_C/full/D1.csv",
+  "frames": [
+   1,
+   3765
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "partly: trained on every 25th second of the first 80% of this video",
+  "seconds": [
+   0,
+   3677
+  ]
+ },
+ "E1": {
+  "detections": "results/detections/detections_C/full/E1.csv",
+  "frames": [
+   1,
+   1923
+  ],
+  "model": "det_C",
+  "saw_this_site_in_training": "partly: trained on every 25th second of the first 80% of this video",
+  "seconds": [
+   0,
+   1922
+  ]
+ }
+}

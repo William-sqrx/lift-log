@@ -1,0 +1,43 @@
+if module_travel <= 0.0911:
+    if module_now <= 0.5:
+        if since_module_s <= 60.5:
+            if since_module_s <= 35.5:
+                -> Returning  (280 training seconds, 100% of weighted votes)
+            else:  # since_module_s > 35.5
+                -> Returning  (200 training seconds, 88% of weighted votes)
+        else:  # since_module_s > 60.5
+            if crane_change_30s <= 0.094:
+                -> Idling  (324 training seconds, 92% of weighted votes)
+            else:  # crane_change_30s > 0.094
+                -> Idling  (278 training seconds, 52% of weighted votes)
+    else:  # module_now > 0.5
+        if module_dy_10s <= 0.0194:
+            if module_move_30s <= 0.0342:
+                -> Hooking  (1408 training seconds, 99% of weighted votes)
+            else:  # module_move_30s > 0.0342
+                -> Hooking  (200 training seconds, 94% of weighted votes)
+        else:  # module_dy_10s > 0.0194
+            -> Hooking  (200 training seconds, 78% of weighted votes)
+else:  # module_travel > 0.0911
+    if module_move_30s <= 0.0607:
+        if module_max_travel <= 1.5:
+            if module_move_30s <= 0.0214:
+                -> Positioning  (6824 training seconds, 92% of weighted votes)
+            else:  # module_move_30s > 0.0214
+                -> Positioning  (816 training seconds, 51% of weighted votes)
+        else:  # module_max_travel > 1.5
+            if module_travel <= 1.02:
+                -> Lifting  (3260 training seconds, 64% of weighted votes)
+            else:  # module_travel > 1.02
+                -> Positioning  (5239 training seconds, 69% of weighted votes)
+    else:  # module_move_30s > 0.0607
+        if module_move_30s <= 0.131:
+            if module_travel <= 0.932:
+                -> Lifting  (245 training seconds, 45% of weighted votes)
+            else:  # module_travel > 0.932
+                -> Lifting  (642 training seconds, 85% of weighted votes)
+        else:  # module_move_30s > 0.131
+            if module_move_30s <= 0.173:
+                -> Lifting  (304 training seconds, 92% of weighted votes)
+            else:  # module_move_30s > 0.173
+                -> Lifting  (1366 training seconds, 100% of weighted votes)

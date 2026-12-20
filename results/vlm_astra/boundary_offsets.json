@@ -1,0 +1,419 @@
+{
+  "human_vs_human": {
+    "Hooking>Lifting": {
+      "n": 8,
+      "median_abs_s": 1.5,
+      "abs_offsets_s": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        7.0,
+        21.0,
+        24.0
+      ]
+    },
+    "Idling>Hooking": {
+      "n": 6,
+      "median_abs_s": 4.5,
+      "abs_offsets_s": [
+        0.0,
+        0.0,
+        4.0,
+        5.0,
+        19.0,
+        58.0
+      ]
+    },
+    "Lifting>Positioning": {
+      "n": 9,
+      "median_abs_s": 29.0,
+      "abs_offsets_s": [
+        2.0,
+        4.0,
+        13.0,
+        21.0,
+        29.0,
+        38.0,
+        38.0,
+        93.0,
+        224.0
+      ]
+    },
+    "Positioning>Returning": {
+      "n": 11,
+      "median_abs_s": 3.0,
+      "abs_offsets_s": [
+        0.0,
+        1.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        4.0,
+        6.0,
+        13.0,
+        116.0
+      ]
+    },
+    "Returning>Hooking": {
+      "n": 2,
+      "median_abs_s": 12.0,
+      "abs_offsets_s": [
+        2.0,
+        22.0
+      ]
+    },
+    "Returning>Idling": {
+      "n": 5,
+      "median_abs_s": 0.0,
+      "abs_offsets_s": [
+        0.0,
+        0.0,
+        0.0,
+        25.0,
+        35.0
+      ]
+    }
+  },
+  "runs": {
+    "960x540": {
+      "D1": {
+        "Hooking>Lifting": {
+          "matched": 2,
+          "abs_offsets_s": [
+            0,
+            2
+          ],
+          "signed_offsets_s": [
+            0,
+            2
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Idling>Hooking": {
+          "matched": 2,
+          "abs_offsets_s": [
+            116,
+            146
+          ],
+          "signed_offsets_s": [
+            -116,
+            -146
+          ],
+          "true_only": 1,
+          "pred_only": 0
+        },
+        "Idling>Returning": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 5,
+          "pred_only": 0
+        },
+        "Lifting>Positioning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            75,
+            126,
+            142
+          ],
+          "signed_offsets_s": [
+            -75,
+            -126,
+            -142
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Positioning>Returning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            0,
+            3,
+            4
+          ],
+          "signed_offsets_s": [
+            0,
+            -3,
+            4
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Returning>Hooking": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 0,
+          "pred_only": 1
+        },
+        "Returning>Idling": {
+          "matched": 2,
+          "abs_offsets_s": [
+            9,
+            47
+          ],
+          "signed_offsets_s": [
+            -9,
+            47
+          ],
+          "true_only": 6,
+          "pred_only": 0
+        }
+      },
+      "E1": {
+        "Hooking>Lifting": {
+          "matched": 3,
+          "abs_offsets_s": [
+            2,
+            3,
+            12
+          ],
+          "signed_offsets_s": [
+            -2,
+            -3,
+            -12
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Idling>Hooking": {
+          "matched": 1,
+          "abs_offsets_s": [
+            110
+          ],
+          "signed_offsets_s": [
+            -110
+          ],
+          "true_only": 2,
+          "pred_only": 0
+        },
+        "Idling>Returning": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 1,
+          "pred_only": 0
+        },
+        "Lifting>Positioning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            28,
+            48,
+            54
+          ],
+          "signed_offsets_s": [
+            -28,
+            -48,
+            -54
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Positioning>Returning": {
+          "matched": 2,
+          "abs_offsets_s": [
+            2,
+            3
+          ],
+          "signed_offsets_s": [
+            -2,
+            -3
+          ],
+          "true_only": 0,
+          "pred_only": 1
+        },
+        "Returning>Hooking": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 0,
+          "pred_only": 2
+        },
+        "Returning>Idling": {
+          "matched": 1,
+          "abs_offsets_s": [
+            5
+          ],
+          "signed_offsets_s": [
+            -5
+          ],
+          "true_only": 3,
+          "pred_only": 0
+        }
+      }
+    },
+    "full": {
+      "D1": {
+        "Hooking>Lifting": {
+          "matched": 2,
+          "abs_offsets_s": [
+            0,
+            1
+          ],
+          "signed_offsets_s": [
+            0,
+            -1
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Idling>Hooking": {
+          "matched": 2,
+          "abs_offsets_s": [
+            52,
+            74
+          ],
+          "signed_offsets_s": [
+            52,
+            74
+          ],
+          "true_only": 1,
+          "pred_only": 0
+        },
+        "Idling>Returning": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 5,
+          "pred_only": 0
+        },
+        "Lifting>Positioning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            55,
+            107,
+            138
+          ],
+          "signed_offsets_s": [
+            -55,
+            -107,
+            -138
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Positioning>Returning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            0,
+            2,
+            3
+          ],
+          "signed_offsets_s": [
+            0,
+            -2,
+            -3
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Returning>Hooking": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 0,
+          "pred_only": 1
+        },
+        "Returning>Idling": {
+          "matched": 2,
+          "abs_offsets_s": [
+            7,
+            46
+          ],
+          "signed_offsets_s": [
+            -7,
+            46
+          ],
+          "true_only": 6,
+          "pred_only": 0
+        }
+      },
+      "E1": {
+        "Hooking>Lifting": {
+          "matched": 3,
+          "abs_offsets_s": [
+            3,
+            7,
+            8
+          ],
+          "signed_offsets_s": [
+            -3,
+            -7,
+            -8
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Idling>Hooking": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 3,
+          "pred_only": 0
+        },
+        "Idling>Returning": {
+          "matched": 1,
+          "abs_offsets_s": [
+            1
+          ],
+          "signed_offsets_s": [
+            1
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Lifting>Positioning": {
+          "matched": 3,
+          "abs_offsets_s": [
+            27,
+            50,
+            57
+          ],
+          "signed_offsets_s": [
+            -27,
+            -50,
+            -57
+          ],
+          "true_only": 0,
+          "pred_only": 0
+        },
+        "Positioning>Returning": {
+          "matched": 2,
+          "abs_offsets_s": [
+            1,
+            3
+          ],
+          "signed_offsets_s": [
+            -1,
+            -3
+          ],
+          "true_only": 0,
+          "pred_only": 1
+        },
+        "Returning>Hooking": {
+          "matched": 0,
+          "abs_offsets_s": [],
+          "signed_offsets_s": [],
+          "true_only": 0,
+          "pred_only": 3
+        },
+        "Returning>Idling": {
+          "matched": 1,
+          "abs_offsets_s": [
+            6
+          ],
+          "signed_offsets_s": [
+            -6
+          ],
+          "true_only": 3,
+          "pred_only": 0
+        }
+      }
+    }
+  }
+}

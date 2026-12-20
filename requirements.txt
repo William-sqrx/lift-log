@@ -1,0 +1,10 @@
+# Versions used for the results in results/ (Python 3.11.14, macOS, Apple GPU via MPS)
+numpy==2.4.1
+opencv-python==5.0.0.93
+torch==2.13.0
+rfdetr[train]==1.13.2   # detector training and inference only
+supervision==0.34.1     # installed with rfdetr; holds the detections
+pytest==9.1.1
+# ffmpeg (system binary) is used only to encode the monitor replay video
+requests                # src/gptlog only (the separate GPT method)
+Pillow                  # src/gptlog only

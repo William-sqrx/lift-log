@@ -1,0 +1,18 @@
+{
+  "requests": 8,
+  "input_tokens": 39298,
+  "cached_tokens": 24303,
+  "output_tokens": 490,
+  "reasoning_tokens": 9,
+  "frames_returned": 166,
+  "reads": 7,
+  "metadata_calls": 1,
+  "reads_refused_too_large": 0,
+  "reads_refused_budget": 0,
+  "wall_s": 60.8,
+  "stop_reason": "API error: HTTP 400: {\"error\":{\"message\":\"Invalid 'input[14].frames.fps': max decimal places exceeded. Expected a value with at most 16 decimal places, but got a value with 17 decimal places instead.\",\"type\":\"upstream_error\"}}",
+  "format_retry_used": false,
+  "video": "D1",
+  "model_requested": "gpt-6.3-astra",
+  "seconds_of_video": 3678
+}

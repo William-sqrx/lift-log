@@ -1,0 +1,13 @@
+start_s,start_status,liftoff_s,end_s,end_status,found_by
+,before the recording,160,1787,placed,scan
+1856,worker arrived,2050,2768,placed,scan
+2777,frame settled,2980,4627,placed,scan
+4718,frame settled,4880,6991,placed,scan
+7028,frame settled,7270,,after the recording,scan
+,before the recording,10739,12570,placed,scan
+12569,frame settled,12749,13823,placed,scan
+13849,frame settled,14009,15157,placed,scan
+15199,frame settled,15349,17362,placed,scan
+17385,frame settled,17569,18629,placed,scan
+18801,worker arrived,18999,19810,placed,scan
+20523,worker arrived,20759,23424,placed,scan

@@ -1,0 +1,104 @@
+{
+  "video": "D1",
+  "raw_text": "{\n  \"duration_seconds\": 3678,\n  \"timeline\": [\n    {\"start\": 0, \"end\": 233, \"step\": \"Positioning\"},\n    {\"start\": 233, \"end\": 555, \"step\": \"Returning\"},\n    {\"start\": 555, \"end\": 738, \"step\": \"Idling\"},\n    {\"start\": 738, \"end\": 1225, \"step\": \"Hooking\"},\n    {\"start\": 1225, \"end\": 1306, \"step\": \"Lifting\"},\n    {\"start\": 1306, \"end\": 1776, \"step\": \"Positioning\"},\n    {\"start\": 1776, \"end\": 1860, \"step\": \"Returning\"},\n    {\"start\": 1860, \"end\": 2126, \"step\": \"Hooking\"},\n    {\"start\": 2126, \"end\": 2166, \"step\": \"Lifting\"},\n    {\"start\": 2166, \"end\": 2623, \"step\": \"Positioning\"},\n    {\"start\": 2623, \"end\": 2746, \"step\": \"Returning\"},\n    {\"start\": 2746, \"end\": 2949, \"step\": \"Idling\"},\n    {\"start\": 2949, \"end\": 3411, \"step\": \"Hooking\"},\n    {\"start\": 3411, \"end\": 3485, \"step\": \"Lifting\"},\n    {\"start\": 3485, \"end\": 3678, \"step\": \"Positioning\"}\n  ],\n  \"lifts\": [\n    {\"start\": 738, \"end\": 1860, \"complete\": true},\n    {\"start\": 1860, \"end\": 2746, \"complete\": true},\n    {\"start\": 2949, \"end\": 3678, \"complete\": false}\n  ],\n  \"notes\": \"The video begins during Positioning of an earlier lift, which is excluded from the lift count. There is a visible recording discontinuity at 2126 seconds, where the second module changes from being rigged on the truck to already airborne; the exact start of Lifting is therefore uncertain.\"\n}",
+  "parsed": {
+    "duration_seconds": 3678,
+    "timeline": [
+      {
+        "start": 0,
+        "end": 233,
+        "step": "Positioning"
+      },
+      {
+        "start": 233,
+        "end": 555,
+        "step": "Returning"
+      },
+      {
+        "start": 555,
+        "end": 738,
+        "step": "Idling"
+      },
+      {
+        "start": 738,
+        "end": 1225,
+        "step": "Hooking"
+      },
+      {
+        "start": 1225,
+        "end": 1306,
+        "step": "Lifting"
+      },
+      {
+        "start": 1306,
+        "end": 1776,
+        "step": "Positioning"
+      },
+      {
+        "start": 1776,
+        "end": 1860,
+        "step": "Returning"
+      },
+      {
+        "start": 1860,
+        "end": 2126,
+        "step": "Hooking"
+      },
+      {
+        "start": 2126,
+        "end": 2166,
+        "step": "Lifting"
+      },
+      {
+        "start": 2166,
+        "end": 2623,
+        "step": "Positioning"
+      },
+      {
+        "start": 2623,
+        "end": 2746,
+        "step": "Returning"
+      },
+      {
+        "start": 2746,
+        "end": 2949,
+        "step": "Idling"
+      },
+      {
+        "start": 2949,
+        "end": 3411,
+        "step": "Hooking"
+      },
+      {
+        "start": 3411,
+        "end": 3485,
+        "step": "Lifting"
+      },
+      {
+        "start": 3485,
+        "end": 3678,
+        "step": "Positioning"
+      }
+    ],
+    "lifts": [
+      {
+        "start": 738,
+        "end": 1860,
+        "complete": true
+      },
+      {
+        "start": 1860,
+        "end": 2746,
+        "complete": true
+      },
+      {
+        "start": 2949,
+        "end": 3678,
+        "complete": false
+      }
+    ],
+    "notes": "The video begins during Positioning of an earlier lift, which is excluded from the lift count. There is a visible recording discontinuity at 2126 seconds, where the second module changes from being rigged on the truck to already airborne; the exact start of Lifting is therefore uncertain."
+  },
+  "parse_error": null,
+  "stop_reason": "final answer"
+}

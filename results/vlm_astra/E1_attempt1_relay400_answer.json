@@ -1,0 +1,7 @@
+{
+  "video": "E1",
+  "raw_text": null,
+  "parsed": null,
+  "parse_error": null,
+  "stop_reason": "API error: HTTP 400: {\"error\":{\"message\":\"The video tool is not enabled for this organization.\",\"type\":\"upstream_error\"}}"
+}

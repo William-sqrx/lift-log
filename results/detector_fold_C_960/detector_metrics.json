@@ -1,0 +1,16 @@
+{
+ "split": "test",
+ "dataset_summary": "test site C, sampling every 25 s (test every 10 s)\ntrain: 1867 images, 1867 crane boxes, 1570 module boxes\nvalid: 466 images, 466 crane boxes, 353 module boxes\ntest: 1500 images, 1500 crane boxes, 1336 module boxes\n",
+ "metrics": {
+  "test/loss": 2.5126936435699463,
+  "test/mAP_50_95": 0.7916471362113953,
+  "test/mAP_50": 0.9583687782287598,
+  "test/mAP_75": 0.8825231790542603,
+  "test/mAR": 0.8653076887130737,
+  "test/F1": 0.9291681051254272,
+  "test/precision": 0.901106059551239,
+  "test/recall": 0.961452066898346,
+  "test/AP/crane": 0.9253833293914795,
+  "test/AP/module": 0.657910943031311
+ }
+}

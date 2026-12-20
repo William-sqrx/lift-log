@@ -1,0 +1,47 @@
+# decision tree trained on A1, A2, B1, B2, C1, C2, D1 (test site E)
+if module_now <= 0.5:
+    if since_module_s <= 102:
+        if since_module_s <= 71.5:
+            if since_module_s <= 55.5:
+                -> Returning  (1922 training seconds, 100% of weighted votes)
+            else:  # since_module_s > 55.5
+                -> Returning  (537 training seconds, 89% of weighted votes)
+        else:  # since_module_s > 71.5
+            if px_crane_10s <= 1.24:
+                -> Idling  (332 training seconds, 85% of weighted votes)
+            else:  # px_crane_10s > 1.24
+                -> Returning  (623 training seconds, 86% of weighted votes)
+    else:  # since_module_s > 102
+        if crane_change_10s <= 0.0375:
+            if crane_change_30s <= 0.0868:
+                -> Idling  (7031 training seconds, 98% of weighted votes)
+            else:  # crane_change_30s > 0.0868
+                -> Idling  (206 training seconds, 65% of weighted votes)
+        else:  # crane_change_10s > 0.0375
+            if crane_change_10s <= 0.0997:
+                -> Returning  (260 training seconds, 53% of weighted votes)
+            else:  # crane_change_10s > 0.0997
+                -> Returning  (231 training seconds, 93% of weighted votes)
+else:  # module_now > 0.5
+    if module_max_travel <= 0.142:
+        if module_dy_10s <= 0.0307:
+            if module_max_travel <= 0.0974:
+                -> Hooking  (8785 training seconds, 97% of weighted votes)
+            else:  # module_max_travel > 0.0974
+                -> Hooking  (1489 training seconds, 79% of weighted votes)
+        else:  # module_dy_10s > 0.0307
+            if module_move_30s <= 0.0672:
+                -> Hooking  (249 training seconds, 56% of weighted votes)
+            else:  # module_move_30s > 0.0672
+                -> Lifting  (329 training seconds, 91% of weighted votes)
+    else:  # module_max_travel > 0.142
+        if module_move_30s <= 0.0381:
+            if module_travel <= 0.156:
+                -> Lifting  (717 training seconds, 100% of weighted votes)
+            else:  # module_travel > 0.156
+                -> Positioning  (38573 training seconds, 70% of weighted votes)
+        else:  # module_move_30s > 0.0381
+            if px_near_active_10s <= 0.0136:
+                -> Lifting  (2202 training seconds, 65% of weighted votes)
+            else:  # px_near_active_10s > 0.0136
+                -> Lifting  (7831 training seconds, 96% of weighted votes)

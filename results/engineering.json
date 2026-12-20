@@ -1,0 +1,66 @@
+{
+ "what": "measured figures for docs/ENGINEERING.md, with their source; made by scripts/make_readme_charts.py",
+ "detector_pictures_per_s": {
+  "value": 9,
+  "source": "docs/STATUS.md 00:56, whole detection job on an Apple laptop GPU"
+ },
+ "detector_training_min": {
+  "value": 55.3,
+  "source": "docs/STATUS.md 00:56"
+ },
+ "detector_training_images": 1765,
+ "detector_input_px": 384,
+ "live_delay_s": {
+  "value": 30,
+  "source": "docs/WALKTHROUGH.md, offline vs live"
+ },
+ "minutes_of_detector_per_camera_hour": 6.666666666666667,
+ "site_B_reader": {
+  "minutes": 28,
+  "hours_of_video": 5.041388888888889,
+  "minutes_per_camera_hour": 5.55402501515235,
+  "source": "docs/PICTURE_READING.md, final exam: site B: 03:46 to 04:14, one reader at a time"
+ },
+ "sharp_reading": {
+  "tokens_and_ms_per_reader": {
+   "A1": [
+    235267,
+    198875
+   ],
+   "A2": [
+    316572,
+    1013015
+   ],
+   "B1 B2": [
+    322925,
+    661006
+   ],
+   "C2": [
+    262292,
+    542066
+   ],
+   "C1 D1 E1": [
+    345668,
+    809018
+   ]
+  },
+  "readers": 5,
+  "tokens": 1482724,
+  "tokens_millions": 1.482724,
+  "hours_of_video": 20.344444444444445,
+  "tokens_per_camera_hour": 72881.0267613326,
+  "thousand_tokens_per_camera_hour": 72.8810267613326,
+  "slowest_reader_min": 16.883583333333334,
+  "all_readers_min": 53.733,
+  "source": "usage reported for each reader agent, 20 Dec; context size, repeated reads of it not counted"
+ },
+ "gpt_C1": {
+  "million_tokens_per_hour": 1.35,
+  "source": "docs/PICTURE_READING.md, round 1 site C"
+ },
+ "original_pictures": {
+  "gb": 15,
+  "gb_per_camera_hour": 0.7373020207536864,
+  "source": "scripts/fetch_site_full.sh, all five sites"
+ }
+}

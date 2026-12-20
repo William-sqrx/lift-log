@@ -1,0 +1,99 @@
+{
+  "video": "E1",
+  "raw_text": "{\n  \"duration_seconds\": 1923,\n  \"timeline\": [\n    {\"start\": 0, \"end\": 25, \"step\": \"Positioning\"},\n    {\"start\": 25, \"end\": 70, \"step\": \"Returning\"},\n    {\"start\": 70, \"end\": 222, \"step\": \"Hooking\"},\n    {\"start\": 222, \"end\": 274, \"step\": \"Lifting\"},\n    {\"start\": 274, \"end\": 475, \"step\": \"Positioning\"},\n    {\"start\": 475, \"end\": 568, \"step\": \"Returning\"},\n    {\"start\": 568, \"end\": 718, \"step\": \"Hooking\"},\n    {\"start\": 718, \"end\": 793, \"step\": \"Lifting\"},\n    {\"start\": 793, \"end\": 1083, \"step\": \"Positioning\"},\n    {\"start\": 1083, \"end\": 1133, \"step\": \"Returning\"},\n    {\"start\": 1133, \"end\": 1503, \"step\": \"Idling\"},\n    {\"start\": 1503, \"end\": 1777, \"step\": \"Hooking\"},\n    {\"start\": 1777, \"end\": 1840, \"step\": \"Lifting\"},\n    {\"start\": 1840, \"end\": 1923, \"step\": \"Positioning\"}\n  ],\n  \"lifts\": [\n    {\"start\": 70, \"end\": 568, \"complete\": true},\n    {\"start\": 568, \"end\": 1133, \"complete\": true},\n    {\"start\": 1503, \"end\": 1923, \"complete\": false}\n  ],\n  \"notes\": \"The opening Positioning and Returning belong to a lift that began before the recording. Hooking and disconnection boundaries are approximate because the crew and attachment points are partially obscured; the prolonged stationary period before the third lift is classified as Idling.\"\n}",
+  "parsed": {
+    "duration_seconds": 1923,
+    "timeline": [
+      {
+        "start": 0,
+        "end": 25,
+        "step": "Positioning"
+      },
+      {
+        "start": 25,
+        "end": 70,
+        "step": "Returning"
+      },
+      {
+        "start": 70,
+        "end": 222,
+        "step": "Hooking"
+      },
+      {
+        "start": 222,
+        "end": 274,
+        "step": "Lifting"
+      },
+      {
+        "start": 274,
+        "end": 475,
+        "step": "Positioning"
+      },
+      {
+        "start": 475,
+        "end": 568,
+        "step": "Returning"
+      },
+      {
+        "start": 568,
+        "end": 718,
+        "step": "Hooking"
+      },
+      {
+        "start": 718,
+        "end": 793,
+        "step": "Lifting"
+      },
+      {
+        "start": 793,
+        "end": 1083,
+        "step": "Positioning"
+      },
+      {
+        "start": 1083,
+        "end": 1133,
+        "step": "Returning"
+      },
+      {
+        "start": 1133,
+        "end": 1503,
+        "step": "Idling"
+      },
+      {
+        "start": 1503,
+        "end": 1777,
+        "step": "Hooking"
+      },
+      {
+        "start": 1777,
+        "end": 1840,
+        "step": "Lifting"
+      },
+      {
+        "start": 1840,
+        "end": 1923,
+        "step": "Positioning"
+      }
+    ],
+    "lifts": [
+      {
+        "start": 70,
+        "end": 568,
+        "complete": true
+      },
+      {
+        "start": 568,
+        "end": 1133,
+        "complete": true
+      },
+      {
+        "start": 1503,
+        "end": 1923,
+        "complete": false
+      }
+    ],
+    "notes": "The opening Positioning and Returning belong to a lift that began before the recording. Hooking and disconnection boundaries are approximate because the crew and attachment points are partially obscured; the prolonged stationary period before the third lift is classified as Idling."
+  },
+  "parse_error": null,
+  "stop_reason": "final answer"
+}

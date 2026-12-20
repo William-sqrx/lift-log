@@ -1,0 +1,104 @@
+{
+  "video": "D1",
+  "raw_text": "{\n  \"duration_seconds\": 3678,\n  \"timeline\": [\n    {\"start\": 0, \"end\": 229, \"step\": \"Positioning\"},\n    {\"start\": 229, \"end\": 557, \"step\": \"Returning\"},\n    {\"start\": 557, \"end\": 906, \"step\": \"Idling\"},\n    {\"start\": 906, \"end\": 1224, \"step\": \"Hooking\"},\n    {\"start\": 1224, \"end\": 1325, \"step\": \"Lifting\"},\n    {\"start\": 1325, \"end\": 1776, \"step\": \"Positioning\"},\n    {\"start\": 1776, \"end\": 1860, \"step\": \"Returning\"},\n    {\"start\": 1860, \"end\": 2126, \"step\": \"Hooking\"},\n    {\"start\": 2126, \"end\": 2170, \"step\": \"Lifting\"},\n    {\"start\": 2170, \"end\": 2621, \"step\": \"Positioning\"},\n    {\"start\": 2621, \"end\": 2745, \"step\": \"Returning\"},\n    {\"start\": 2745, \"end\": 3169, \"step\": \"Idling\"},\n    {\"start\": 3169, \"end\": 3409, \"step\": \"Hooking\"},\n    {\"start\": 3409, \"end\": 3505, \"step\": \"Lifting\"},\n    {\"start\": 3505, \"end\": 3678, \"step\": \"Positioning\"}\n  ],\n  \"lifts\": [\n    {\"start\": 906, \"end\": 1860, \"complete\": true},\n    {\"start\": 1860, \"end\": 2745, \"complete\": true},\n    {\"start\": 3169, \"end\": 3678, \"complete\": false}\n  ],\n  \"notes\": \"There is a visible recording discontinuity at 2126 seconds, so the second lift's exact hoisting onset is uncertain. Hooking and positioning boundaries are estimated from frame movement and crew activity where the attachment points are obscured.\"\n}",
+  "parsed": {
+    "duration_seconds": 3678,
+    "timeline": [
+      {
+        "start": 0,
+        "end": 229,
+        "step": "Positioning"
+      },
+      {
+        "start": 229,
+        "end": 557,
+        "step": "Returning"
+      },
+      {
+        "start": 557,
+        "end": 906,
+        "step": "Idling"
+      },
+      {
+        "start": 906,
+        "end": 1224,
+        "step": "Hooking"
+      },
+      {
+        "start": 1224,
+        "end": 1325,
+        "step": "Lifting"
+      },
+      {
+        "start": 1325,
+        "end": 1776,
+        "step": "Positioning"
+      },
+      {
+        "start": 1776,
+        "end": 1860,
+        "step": "Returning"
+      },
+      {
+        "start": 1860,
+        "end": 2126,
+        "step": "Hooking"
+      },
+      {
+        "start": 2126,
+        "end": 2170,
+        "step": "Lifting"
+      },
+      {
+        "start": 2170,
+        "end": 2621,
+        "step": "Positioning"
+      },
+      {
+        "start": 2621,
+        "end": 2745,
+        "step": "Returning"
+      },
+      {
+        "start": 2745,
+        "end": 3169,
+        "step": "Idling"
+      },
+      {
+        "start": 3169,
+        "end": 3409,
+        "step": "Hooking"
+      },
+      {
+        "start": 3409,
+        "end": 3505,
+        "step": "Lifting"
+      },
+      {
+        "start": 3505,
+        "end": 3678,
+        "step": "Positioning"
+      }
+    ],
+    "lifts": [
+      {
+        "start": 906,
+        "end": 1860,
+        "complete": true
+      },
+      {
+        "start": 1860,
+        "end": 2745,
+        "complete": true
+      },
+      {
+        "start": 3169,
+        "end": 3678,
+        "complete": false
+      }
+    ],
+    "notes": "There is a visible recording discontinuity at 2126 seconds, so the second lift's exact hoisting onset is uncertain. Hooking and positioning boundaries are estimated from frame movement and crew activity where the attachment points are obscured."
+  },
+  "parse_error": null,
+  "stop_reason": "final answer"
+}

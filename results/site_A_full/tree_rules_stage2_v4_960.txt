@@ -1,0 +1,40 @@
+if module_travel <= 0.0911:
+    if module_now <= 0.5:
+        if px_crane_10s <= 1.79:
+            if since_module_s <= 91.5:
+                -> Idling  (201 training seconds, 71% of weighted votes)
+            else:  # since_module_s > 91.5
+                -> Idling  (274 training seconds, 91% of weighted votes)
+        else:  # px_crane_10s > 1.79
+            if px_crane_10s <= 2.99:
+                -> Returning  (200 training seconds, 66% of weighted votes)
+            else:  # px_crane_10s > 2.99
+                -> Returning  (407 training seconds, 98% of weighted votes)
+    else:  # module_now > 0.5
+        if module_dy_10s <= 0.0194:
+            if px_near_active_10s <= 0.0588:
+                -> Hooking  (1408 training seconds, 99% of weighted votes)
+            else:  # px_near_active_10s > 0.0588
+                -> Hooking  (200 training seconds, 94% of weighted votes)
+        else:  # module_dy_10s > 0.0194
+            -> Hooking  (200 training seconds, 78% of weighted votes)
+else:  # module_travel > 0.0911
+    if module_move_30s <= 0.0607:
+        if module_max_travel <= 1.5:
+            if module_move_30s <= 0.0214:
+                -> Positioning  (6824 training seconds, 92% of weighted votes)
+            else:  # module_move_30s > 0.0214
+                -> Positioning  (816 training seconds, 51% of weighted votes)
+        else:  # module_max_travel > 1.5
+            if module_travel <= 1.02:
+                -> Lifting  (3260 training seconds, 64% of weighted votes)
+            else:  # module_travel > 1.02
+                -> Positioning  (5239 training seconds, 69% of weighted votes)
+    else:  # module_move_30s > 0.0607
+        if px_above_10s <= 1.05:
+            -> Positioning  (204 training seconds, 63% of weighted votes)
+        else:  # px_above_10s > 1.05
+            if module_travel <= 0.221:
+                -> Lifting  (227 training seconds, 69% of weighted votes)
+            else:  # module_travel > 0.221
+                -> Lifting  (2126 training seconds, 97% of weighted votes)

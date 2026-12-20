@@ -1,0 +1,62 @@
+{
+  "A_input_image_high": {
+    "ok": true,
+    "usage": {
+      "input_tokens": 3309,
+      "cached_tokens": 0,
+      "output_tokens": 112,
+      "reasoning_tokens": 15
+    },
+    "s": 6.2,
+    "text": "- **100 s:** Hanging low with lifting frame.\n- **200 s:** Nearly stationary, slightly raised.\n- **300 s:** Swinging left and rising.\n- **400 s:** Holding position on the left.\n- **500 s:** Swinging back to the right.\n- **600 s:** Lowering near the crane.\n- **700 s:** Holding steady near the ground.\n- **800 s:** Lifting a load toward the left.",
+    "model": "gpt-6.3-astra"
+  },
+  "B_input_image_low": {
+    "ok": true,
+    "usage": {
+      "input_tokens": 1461,
+      "cached_tokens": 0,
+      "output_tokens": 96,
+      "reasoning_tokens": 0
+    },
+    "s": 5.2,
+    "text": "- **100 s:** Hanging low with a suspended load.\n- **200 s:** Slightly lifting the load.\n- **300 s:** Swinging upward and left.\n- **400 s:** Lowering slightly on the left.\n- **500 s:** Swinging back toward the right.\n- **600 s:** Lowering the load near the crane.\n- **700 s:** Holding nearly stationary.\n- **800 s:** Lifting and swinging left again.",
+    "model": "gpt-6.3-astra"
+  },
+  "C_prefilled_video_read": {
+    "ok": true,
+    "usage": {
+      "input_tokens": 2949,
+      "cached_tokens": 0,
+      "output_tokens": 114,
+      "reasoning_tokens": 8
+    },
+    "s": 6.8,
+    "text": "| Time | Crane hook activity |\n|---|---|\n| 100s | Holding load low near crane |\n| 200s | Holding load nearly stationary |\n| 300s | Lifting and swinging left |\n| 400s | Positioning load on left |\n| 500s | Swinging back toward crane |\n| 600s | Lowering near crane base |\n| 700s | Preparing to lift another load |\n| 800s | Lifting white load toward left |",
+    "model": "gpt-6.3-astra"
+  },
+  "D_json_schema": {
+    "ok": true,
+    "usage": {
+      "input_tokens": 1505,
+      "cached_tokens": 0,
+      "output_tokens": 111,
+      "reasoning_tokens": 0
+    },
+    "s": 5.8,
+    "text": "{\"frames\":[{\"hook\":\"Hanging low with slings attached\",\"second\":100},{\"hook\":\"Lifting slightly\",\"second\":200},{\"hook\":\"Moving up and left\",\"second\":300},{\"hook\":\"Lowering slightly on the left\",\"second\":400},{\"hook\":\"Swinging right with slings\",\"second\":500},{\"hook\":\"Lowering over the load\",\"second\":600},{\"hook\":\"Holding steady above the load\",\"second\":700},{\"hook\":\"Lifting the load up and left\",\"se",
+    "model": "gpt-6.3-astra"
+  },
+  "E_reasoning_high": {
+    "ok": true,
+    "usage": {
+      "input_tokens": 1472,
+      "cached_tokens": 0,
+      "output_tokens": 230,
+      "reasoning_tokens": 137
+    },
+    "s": 12.2,
+    "text": "- **100 s:** Hanging low near the crane.\n- **200 s:** Rising slightly.\n- **300 s:** Swinging left and upward.\n- **400 s:** Lowering slightly on the left.\n- **500 s:** Swinging right with a load.\n- **600 s:** Lowering near the crane.\n- **700 s:** Holding nearly stationary.\n- **800 s:** Lifting a load up and left.",
+    "model": "gpt-6.3-astra"
+  }
+}

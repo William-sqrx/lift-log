@@ -1,0 +1,10 @@
+start_s,start_status,liftoff_s,end_s,end_status,found_by
+,before the recording,340,not placed,not placed,scan
+not placed,not placed: frame: answers contradict each other,,1226,placed,scan
+1266,frame settled,1580,2580,placed,scan
+2730,frame settled,3070,4566,placed,scan
+4599,frame settled,4870,5972,placed,scan
+5990,frame settled,6310,7028,placed,scan
+7094,frame settled,7420,8552,placed,scan
+8604,frame settled,8850,9567,placed,close-up scan
+10082,frame settled,,,after the recording,scan

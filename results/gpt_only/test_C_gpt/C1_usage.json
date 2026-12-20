@@ -1,0 +1,11 @@
+{
+  "phase": "test",
+  "requests": 82,
+  "input_tokens": 1744380,
+  "cached_tokens": 9245,
+  "output_tokens": 12913,
+  "wall_s": 489.9,
+  "seconds_of_video": 4643,
+  "input_tokens_per_hour_of_video": 1352524,
+  "note": "this run only (v4.2); the crashed attempt 1 (71 requests, 1,459,037 tokens) is listed separately"
+}

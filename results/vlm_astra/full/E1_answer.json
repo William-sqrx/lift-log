@@ -1,0 +1,104 @@
+{
+  "video": "E1",
+  "raw_text": "{\n  \"duration_seconds\": 1923,\n  \"timeline\": [\n    {\"start\": 0, \"end\": 24, \"step\": \"Positioning\"},\n    {\"start\": 24, \"end\": 68, \"step\": \"Returning\"},\n    {\"start\": 68, \"end\": 221, \"step\": \"Hooking\"},\n    {\"start\": 221, \"end\": 275, \"step\": \"Lifting\"},\n    {\"start\": 275, \"end\": 476, \"step\": \"Positioning\"},\n    {\"start\": 476, \"end\": 555, \"step\": \"Returning\"},\n    {\"start\": 555, \"end\": 722, \"step\": \"Hooking\"},\n    {\"start\": 722, \"end\": 790, \"step\": \"Lifting\"},\n    {\"start\": 790, \"end\": 1083, \"step\": \"Positioning\"},\n    {\"start\": 1083, \"end\": 1132, \"step\": \"Returning\"},\n    {\"start\": 1132, \"end\": 1505, \"step\": \"Idling\"},\n    {\"start\": 1505, \"end\": 1590, \"step\": \"Returning\"},\n    {\"start\": 1590, \"end\": 1773, \"step\": \"Hooking\"},\n    {\"start\": 1773, \"end\": 1838, \"step\": \"Lifting\"},\n    {\"start\": 1838, \"end\": 1923, \"step\": \"Positioning\"}\n  ],\n  \"lifts\": [\n    {\"start\": 68, \"end\": 555, \"complete\": true},\n    {\"start\": 555, \"end\": 1590, \"complete\": true},\n    {\"start\": 1590, \"end\": 1923, \"complete\": false}\n  ],\n  \"notes\": \"The initial partial lift is excluded from the lift list. Some hooking and positioning boundaries are approximate because the connection points are partly obscured; the prolonged stationary period before the third pickup is classified as Idling within the second lift's return.\"\n}",
+  "parsed": {
+    "duration_seconds": 1923,
+    "timeline": [
+      {
+        "start": 0,
+        "end": 24,
+        "step": "Positioning"
+      },
+      {
+        "start": 24,
+        "end": 68,
+        "step": "Returning"
+      },
+      {
+        "start": 68,
+        "end": 221,
+        "step": "Hooking"
+      },
+      {
+        "start": 221,
+        "end": 275,
+        "step": "Lifting"
+      },
+      {
+        "start": 275,
+        "end": 476,
+        "step": "Positioning"
+      },
+      {
+        "start": 476,
+        "end": 555,
+        "step": "Returning"
+      },
+      {
+        "start": 555,
+        "end": 722,
+        "step": "Hooking"
+      },
+      {
+        "start": 722,
+        "end": 790,
+        "step": "Lifting"
+      },
+      {
+        "start": 790,
+        "end": 1083,
+        "step": "Positioning"
+      },
+      {
+        "start": 1083,
+        "end": 1132,
+        "step": "Returning"
+      },
+      {
+        "start": 1132,
+        "end": 1505,
+        "step": "Idling"
+      },
+      {
+        "start": 1505,
+        "end": 1590,
+        "step": "Returning"
+      },
+      {
+        "start": 1590,
+        "end": 1773,
+        "step": "Hooking"
+      },
+      {
+        "start": 1773,
+        "end": 1838,
+        "step": "Lifting"
+      },
+      {
+        "start": 1838,
+        "end": 1923,
+        "step": "Positioning"
+      }
+    ],
+    "lifts": [
+      {
+        "start": 68,
+        "end": 555,
+        "complete": true
+      },
+      {
+        "start": 555,
+        "end": 1590,
+        "complete": true
+      },
+      {
+        "start": 1590,
+        "end": 1923,
+        "complete": false
+      }
+    ],
+    "notes": "The initial partial lift is excluded from the lift list. Some hooking and positioning boundaries are approximate because the connection points are partly obscured; the prolonged stationary period before the third pickup is classified as Idling within the second lift's return."
+  },
+  "parse_error": null,
+  "stop_reason": "final answer"
+}

@@ -1,0 +1,43 @@
+if since_module_s <= 0.5:
+    if module_max_travel <= 0.157:
+        if module_dy_10s <= 0.0437:
+            if module_dy_10s <= 0.0281:
+                -> Hooking  (7382 training seconds, 97% of weighted votes)
+            else:  # module_dy_10s > 0.0281
+                -> Hooking  (229 training seconds, 73% of weighted votes)
+        else:  # module_dy_10s > 0.0437
+            -> Lifting  (345 training seconds, 78% of weighted votes)
+    else:  # module_max_travel > 0.157
+        if module_move_30s <= 0.046:
+            if module_travel <= 0.176:
+                -> Lifting  (726 training seconds, 99% of weighted votes)
+            else:  # module_travel > 0.176
+                -> Positioning  (31609 training seconds, 69% of weighted votes)
+        else:  # module_move_30s > 0.046
+            if px_near_active_10s <= 0.0119:
+                -> Lifting  (1544 training seconds, 65% of weighted votes)
+            else:  # px_near_active_10s > 0.0119
+                -> Lifting  (6156 training seconds, 96% of weighted votes)
+else:  # since_module_s > 0.5
+    if since_module_s <= 100:
+        if since_module_s <= 74.5:
+            if since_module_s <= 52.5:
+                -> Returning  (1508 training seconds, 99% of weighted votes)
+            else:  # since_module_s > 52.5
+                -> Returning  (594 training seconds, 88% of weighted votes)
+        else:  # since_module_s > 74.5
+            if px_crane_10s <= 1.41:
+                -> Idling  (266 training seconds, 92% of weighted votes)
+            else:  # px_crane_10s > 1.41
+                -> Returning  (396 training seconds, 87% of weighted votes)
+    else:  # since_module_s > 100
+        if crane_change_30s <= 0.0913:
+            if crane_change_30s <= 0.0657:
+                -> Idling  (6597 training seconds, 97% of weighted votes)
+            else:  # crane_change_30s > 0.0657
+                -> Idling  (270 training seconds, 72% of weighted votes)
+        else:  # crane_change_30s > 0.0913
+            if crane_change_10s <= 0.0941:
+                -> Returning  (349 training seconds, 50% of weighted votes)
+            else:  # crane_change_10s > 0.0941
+                -> Returning  (285 training seconds, 91% of weighted votes)

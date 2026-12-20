@@ -1,0 +1,100 @@
+{
+ "frozen_at": "2026-12-20 18:02:57 CST",
+ "label": "after the fact, not a test: designed after these videos were scored and their errors looked at",
+ "base": "round 8 (kept by its own choice rule); its lift starts and ends are not moved",
+ "cfg": {
+  "tile_w": 510,
+  "tile_h": 335,
+  "liftoff_back": [
+   40,
+   20,
+   10,
+   5,
+   2,
+   0
+  ],
+  "liftoff_far": [
+   80,
+   160,
+   320
+  ],
+  "placed_after": [
+   40,
+   80,
+   160,
+   320,
+   640,
+   1280
+  ],
+  "placed_ref_before_release": 30,
+  "release_back": [
+   60,
+   30,
+   15,
+   7,
+   3,
+   0
+  ],
+  "release_fwd": [
+   20,
+   60,
+   150,
+   400,
+   900
+  ],
+  "spot_pad": {
+   "side": 0.8,
+   "up": 1.0,
+   "down": 0.25
+  },
+  "spot_min_w": 640,
+  "box_w": 1500,
+  "inner": 4,
+  "rounds": 8,
+  "stop_s": 1,
+  "check_min_s": 120,
+  "edge_min_s": 5,
+  "check_step": 40,
+  "check_max_n": 36,
+  "check_chunk": 12,
+  "change_stop_s": 5,
+  "change_rounds": 2
+ },
+ "reused_answers": "round 8's site answer; on E1, D1 and C1 the practice answers to word-for-word and picture-for-picture identical questions",
+ "base_answer_sha256": {
+  "E1": "8be08fbedb7579230b62e13b1b9a3751e985c34cfe1d53654e2b658b92883946",
+  "D1": "6890a4f449e9b8940ad354d6793fab3c44d89e6ca62ea8bfbaa558c22887616b",
+  "C1": "86e64dce8f7a69148f960497a6804fdf5e4a44f8897c691ee5639fabe077d8b1",
+  "C2": "a15c1ec40fe79cbc57995d3e437df1db01ab1a7cac96ba2e4b6df9b2f1838ff7",
+  "A1": "b1d8a0ef43a6d92d4f42f9c35b4cfe06d68f91a5be5aff3ddb2e95e4980cb3c2",
+  "A2": "27f3680219908b2e4ed220dfe01c43c2e0b7df832397c3fbd003fef6228e8acb",
+  "B1": "220d25c68436c1e983fb60f01606e03544975d36769e45d91d709567c34e4326",
+  "B2": "b509b4a8f4515b6d64baa9181a1681e47c4d1130c3f2b49fc230e6233019a859"
+ },
+ "code_sha256": {
+  "src/gptlog/liftfirst_r8.py": "ca12ca8c7e42e238029318ef83e071d7b37c89e1c47e4b2ce3e515741005d636",
+  "src/gptlog/prompts_r8.py": "1e47def56c86aff85f7a5cc17829cfa65796f0c0cd5ee5a14f802c6ed1b17c01",
+  "src/gptlog/liftfirst_r6.py": "560237feb2d1f0943775c16174218a6b44dc1d6301a90c25b1de8a3e75817ba9",
+  "src/gptlog/prompts_r6.py": "0ed6fb7ef2846f9c5b54bf0ca17390b960f4ed9ea0e6b3c0d7be15fb9fd2c089",
+  "src/gptlog/persons.py": "2ae28ad856fdf9d31f3645b8fb8a663b264b920380cc233a79b0bf32ed8193cb",
+  "src/gptlog/liftfirst_r5.py": "9589e40591f84734a2dfe0e97165c54673255bbf9ab5169a3669617c974965fa",
+  "src/gptlog/prompts_r5.py": "8f14bad10a16c75edf80e8fd10838a0f053f39792c3a3e7a48489c75aa129970",
+  "src/gptlog/liftfirst_r3.py": "0c2fb6e313b3918fa4c00b4a2a2c9d2b1ecbbd1a2cd96640b9a6acbf327c2305",
+  "src/gptlog/prompts_r3.py": "d2445f889ee0a00e0a37455d565efa7cb6208d20f026a9ed5a65e43d2bf6d36f",
+  "src/gptlog/liftfirst.py": "f180eeddd16d85069e26c3feaf1d78d92377f27451ab90a793e30193278f5fbe",
+  "src/gptlog/prompts_r2.py": "8f5eced4512d12d23527087af1c3b128948b3932ff2cd7ee80242ba230207147",
+  "src/gptlog/prompts.py": "5c361b816ca8f9b575326003cd9e62a5b6576d57692a8b7a54b5bf6999ada0b8",
+  "src/gptlog/pipeline.py": "fc7586f76d042a0631199cb0121b6d987515e0b417d2e1dff84ce99db9fbf466",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/packs.py": "6fff84b16da7e471ae5cd1c9a97991930fce431d5d3787d4323c9ae58ac46909",
+  "src/gptlog/api.py": "c95f783da6e8b1924d23ec686b7842cfcf866544b3c8006b101559098710eb58",
+  "src/gptlog/startrule_r7.py": "7d1d8608eac4b28968205eca5312e5a11a25b97e3eed334f6fa8ed359469fae2",
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "src/liftlog/cycles.py": "2019f183cbdc57d98feb10277ae3fdb74a2c417a0d5be86a726020183000186a",
+  "src/liftlog/evaluate.py": "0364e8bd59c697ab4aebdbe5b9719c910fb46b1b574301c7c56d9303ead9ef7e",
+  "scripts/r8_liftlog.py": "1357d34cc054e6491d170f4b5a65fb8618825b3b7cfed126e2c3c4f99a55c630",
+  "src/gptlog/steptimes.py": "7110c2158d91aee9271fbd65376fe9b1b5e108d285c7434138c66ec27c469c40",
+  "src/gptlog/prompts_steptimes.py": "3817c15294ed5fd67a99b6b692c1f579ebb2fc53b619899323667e7912ba0bea",
+  "scripts/step_times.py": "2f30ea6c8f2ed413fac4c3c7a1a607749525d22623f2aa494529a0bbaee47755"
+ }
+}

@@ -1,0 +1,44 @@
+# decision tree trained on A1, A2, B1, B2, D1, E1 (test site C)
+if since_module_s <= 0.5:
+    if module_rise <= 0.0243:
+        if module_rise <= -0.109:
+            if module_rise <= -0.11:
+                -> Positioning  (2817 training seconds, 79% of weighted votes)
+            else:  # module_rise > -0.11
+                -> Lifting  (535 training seconds, 100% of weighted votes)
+        else:  # module_rise > -0.109
+            if module_vs_crane_y <= 0.156:
+                -> Hooking  (7216 training seconds, 97% of weighted votes)
+            else:  # module_vs_crane_y > 0.156
+                -> Positioning  (443 training seconds, 57% of weighted votes)
+    else:  # module_rise > 0.0243
+        if module_move_10s <= 0.000594:
+            if module_age_s <= 900:
+                -> Positioning  (9699 training seconds, 50% of weighted votes)
+            else:  # module_age_s > 900
+                -> Positioning  (18222 training seconds, 81% of weighted votes)
+        else:  # module_move_10s > 0.000594
+            if module_age_s <= 514:
+                -> Lifting  (6197 training seconds, 93% of weighted votes)
+            else:  # module_age_s > 514
+                -> Lifting  (2897 training seconds, 66% of weighted votes)
+else:  # since_module_s > 0.5
+    if crane_change_10s <= 9.44e-16:
+        if since_module_s <= 71.5:
+            -> Returning  (323 training seconds, 89% of weighted votes)
+        else:  # since_module_s > 71.5
+            if crane_change_30s <= 0.0892:
+                -> Idling  (6760 training seconds, 98% of weighted votes)
+            else:  # crane_change_30s > 0.0892
+                -> Idling  (249 training seconds, 74% of weighted votes)
+    else:  # crane_change_10s > 9.44e-16
+        if crane_change_10s <= 0.0679:
+            if since_module_s <= 100:
+                -> Returning  (425 training seconds, 86% of weighted votes)
+            else:  # since_module_s > 100
+                -> Idling  (412 training seconds, 54% of weighted votes)
+        else:  # crane_change_10s > 0.0679
+            if since_module_s <= 74.5:
+                -> Returning  (1508 training seconds, 99% of weighted votes)
+            else:  # since_module_s > 74.5
+                -> Returning  (553 training seconds, 91% of weighted votes)

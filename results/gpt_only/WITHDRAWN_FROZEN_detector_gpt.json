@@ -1,0 +1,24 @@
+{
+ "name": "detector_gpt_v1_frozen",
+ "frozen_at": "2026-12-19T23:59:17+08:00",
+ "base": "FROZEN_gpt_only_v4_3.json: site + coarse answers reused from the GPT-only run of the same video",
+ "cfg_overrides": {
+  "det_focus": true,
+  "det_draw": true,
+  "det_numbers": true
+ },
+ "code_sha256": {
+  "src/gptlog/__init__.py": "9466d867902c955269bdba517d7e46f9736de88b7d0349b05e6171e8da42576f",
+  "src/gptlog/api.py": "46f1c895e17d630ab0d0114e187124b8ca6595b787aa10ddf6eba239582ba0e5",
+  "src/gptlog/detector_aid.py": "31f790b2a2b41fdcd6d10db92ab96f0339d8ca01578aa76b28caba68b867eb3e",
+  "src/gptlog/fewshot.py": "ff64e2e203e228f30832efa67f5d659760b1c654186e7c4f3507dda0b86442d5",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/pipeline.py": "fc7586f76d042a0631199cb0121b6d987515e0b417d2e1dff84ce99db9fbf466",
+  "src/gptlog/prompts.py": "5c361b816ca8f9b575326003cd9e62a5b6576d57692a8b7a54b5bf6999ada0b8",
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "scripts/gpt_detector_liftlog.py": "42c80946b6212a76ecbff0ceb8dd0c60871c76af74e17d707c9df50fb295d9a0"
+ },
+ "detections": "runs/detections_C/test/<video>.csv (RF-DETR, 960 px, trained on A, B, D, E; never on C); crane threshold 0.05, module 0.6 from its own validation",
+ "dev_check": "NOT DONE: the relay answered HTTP 403 'Insufficient member quota' before the practice check could run. Untested settings.",
+ "frozen_before": "any detector+GPT request on site C and before any site C score was computed"
+}

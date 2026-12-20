@@ -1,0 +1,225 @@
+{
+ "frozen_at": "2026-12-20 14:59:13 CST",
+ "round": 8,
+ "label": "after the fact, not a test: designed after these videos were scored and after their labels and frames were looked at",
+ "choice_rule": "Written before scoring. Round 8 or round 7, unchanged, is what runs on new footage: the one with more lifts timed right over all eight videos (of 28). If equal: fewer invented; then more found; then the smaller median start error; if still equal, round 7. No further variant is made after the score. Timed right needs a start that was placed, or cut by the recording edge: a start that was not placed never counts.",
+ "cfg": {
+  "site_frames": 6,
+  "site_width": 768,
+  "scan_step": 30,
+  "scan_width": 512,
+  "scan_chunk": 36,
+  "narrow_n": 6,
+  "narrow_width": 760,
+  "target_s": {
+   "start": 1,
+   "back": 1,
+   "liftoff": 10,
+   "placed": 10,
+   "release": 10,
+   "g_liftoff": 5,
+   "g_release": 5,
+   "g_back": 3
+  },
+  "narrow_placed": false,
+  "repeat_final": [
+   "start",
+   "back"
+  ],
+  "max_rounds": 9,
+  "max_moves": {
+   "start": 2,
+   "liftoff": 2,
+   "placed": 2,
+   "release": 4,
+   "back": 3,
+   "g_liftoff": 2,
+   "g_release": 4,
+   "g_back": 3
+  },
+  "move_min_s": 60,
+  "back_window": 90,
+  "hint_csv": "results/detections_display/{v}.csv",
+  "hint_lag_s": 10,
+  "hint_thr": 0.01,
+  "hint_guard_s": 20,
+  "hint_back_s": 600,
+  "start_before_hint_s": 30,
+  "start_after_liftoff_s": 20,
+  "start_no_hint_s": 300,
+  "fill_hint_offset_s": 30,
+  "fill_prior_hooking_s": 187,
+  "back_to_back_s": 0,
+  "start_edge_fill": false,
+  "start_mode": "reader",
+  "start_offsets": [
+   20,
+   40,
+   80,
+   160,
+   320,
+   640
+  ],
+  "start_far_offsets": [
+   1280,
+   2560,
+   5120,
+   10240
+  ],
+  "end_offsets": [
+   0,
+   20,
+   40,
+   80,
+   160,
+   320,
+   640
+  ],
+  "end_far_offsets": [
+   1280,
+   2560,
+   5120
+  ],
+  "narrow5_n": 6,
+  "narrow5_rounds": 8,
+  "dense_max_s": 8,
+  "motion_share": 0.5,
+  "signal_width": 192,
+  "start_crop": {
+   "widen": 0.15,
+   "up": 0.6
+  },
+  "strip_width": 518,
+  "strip_max_h": 690,
+  "ref_width": 330,
+  "ref_max_h": 330,
+  "references": [
+   {
+    "video": "E1",
+    "start": 593,
+    "offsets": [
+     -25,
+     5,
+     30
+    ],
+    "zones_from": "results/r3_claude/r3_practice3/E1_answer.json"
+   },
+   {
+    "video": "C1",
+    "start": 2721,
+    "offsets": [
+     -25,
+     5,
+     30
+    ],
+    "zones_from": "results/r3_claude/r3_practice3/C1_answer.json"
+   },
+   {
+    "video": "D1",
+    "start": 854,
+    "offsets": [
+     -25,
+     5,
+     30
+    ],
+    "zones_from": "results/r3_claude/r3_practice3/D1_answer.json"
+   }
+  ],
+  "box_before_s": 20,
+  "box_after_s": 25,
+  "box_width": 1100,
+  "module_pad": {
+   "side": 0.2,
+   "up": 0.6,
+   "down": 0.25
+  },
+  "feet_pad": {
+   "side": 0.1,
+   "up": 0.0,
+   "down": 0.2
+  },
+  "start6_width": 760,
+  "start6_max_h": 690,
+  "start6_max_zoom": 2.0,
+  "guide_back_s": 900,
+  "guide_gap_s": 30,
+  "guide_offsets": [
+   -45,
+   -20,
+   -6,
+   6,
+   20
+  ],
+  "guide_width": 500,
+  "guide_thr": 0.5,
+  "gap_min_s": 600,
+  "gap_step": 20,
+  "gap_chunk": 24,
+  "gap_w": 710,
+  "gap_h": 366,
+  "gap_min_yes": 2,
+  "tile_w": 510,
+  "tile_h": 335,
+  "frame_pad": {
+   "side": 0.35,
+   "up_h": 1.6,
+   "up_w": 0.9,
+   "down": 0.2
+  },
+  "worker_w": 760,
+  "worker_h": 560,
+  "worker_zoom": 2.0,
+  "a_offsets": [
+   20,
+   40,
+   80,
+   160,
+   320,
+   640
+  ],
+  "a_far": [
+   1280,
+   2560,
+   5120,
+   10240
+  ],
+  "b_offsets": [
+   0,
+   15,
+   45,
+   120
+  ],
+  "b_late_offsets": [
+   10,
+   40,
+   110,
+   260
+  ],
+  "stop_s": 4,
+  "rounds8": 8
+ },
+ "reused_answers": "site, scan, lift-off, release, end and module-box answers of round 6",
+ "code_sha256": {
+  "src/gptlog/liftfirst_r8.py": "ca12ca8c7e42e238029318ef83e071d7b37c89e1c47e4b2ce3e515741005d636",
+  "src/gptlog/prompts_r8.py": "1e47def56c86aff85f7a5cc17829cfa65796f0c0cd5ee5a14f802c6ed1b17c01",
+  "src/gptlog/liftfirst_r6.py": "560237feb2d1f0943775c16174218a6b44dc1d6301a90c25b1de8a3e75817ba9",
+  "src/gptlog/prompts_r6.py": "0ed6fb7ef2846f9c5b54bf0ca17390b960f4ed9ea0e6b3c0d7be15fb9fd2c089",
+  "src/gptlog/persons.py": "2ae28ad856fdf9d31f3645b8fb8a663b264b920380cc233a79b0bf32ed8193cb",
+  "src/gptlog/liftfirst_r5.py": "9589e40591f84734a2dfe0e97165c54673255bbf9ab5169a3669617c974965fa",
+  "src/gptlog/prompts_r5.py": "8f14bad10a16c75edf80e8fd10838a0f053f39792c3a3e7a48489c75aa129970",
+  "src/gptlog/liftfirst_r3.py": "0c2fb6e313b3918fa4c00b4a2a2c9d2b1ecbbd1a2cd96640b9a6acbf327c2305",
+  "src/gptlog/prompts_r3.py": "d2445f889ee0a00e0a37455d565efa7cb6208d20f026a9ed5a65e43d2bf6d36f",
+  "src/gptlog/liftfirst.py": "f180eeddd16d85069e26c3feaf1d78d92377f27451ab90a793e30193278f5fbe",
+  "src/gptlog/prompts_r2.py": "8f5eced4512d12d23527087af1c3b128948b3932ff2cd7ee80242ba230207147",
+  "src/gptlog/prompts.py": "5c361b816ca8f9b575326003cd9e62a5b6576d57692a8b7a54b5bf6999ada0b8",
+  "src/gptlog/pipeline.py": "fc7586f76d042a0631199cb0121b6d987515e0b417d2e1dff84ce99db9fbf466",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/packs.py": "6fff84b16da7e471ae5cd1c9a97991930fce431d5d3787d4323c9ae58ac46909",
+  "src/gptlog/api.py": "c95f783da6e8b1924d23ec686b7842cfcf866544b3c8006b101559098710eb58",
+  "src/gptlog/startrule_r7.py": "7d1d8608eac4b28968205eca5312e5a11a25b97e3eed334f6fa8ed359469fae2",
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "src/liftlog/cycles.py": "2019f183cbdc57d98feb10277ae3fdb74a2c417a0d5be86a726020183000186a",
+  "src/liftlog/evaluate.py": "0364e8bd59c697ab4aebdbe5b9719c910fb46b1b574301c7c56d9303ead9ef7e",
+  "scripts/r8_liftlog.py": "1357d34cc054e6491d170f4b5a65fb8618825b3b7cfed126e2c3c4f99a55c630"
+ }
+}

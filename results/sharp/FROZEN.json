@@ -1,0 +1,17 @@
+{
+ "frozen_at": "2026-12-20 19:37:56 CST",
+ "label": "after the fact, not a test: rereading designed after these videos were scored and their errors looked at",
+ "sha256": {
+  "GUIDE.md": "a9522b76ab04f03f3f7bd188c1aba7b2641e091027ec45dfc7a5ebab7a50e143",
+  "look.py": "cee35c8e428f43256f11fc41779bff47e37689c51555c2bfceb92ed59fa30488",
+  "task_A1.json": "a9a2c9443aa8451645b40ce8b8a25fa5461a85cefad260e55e8be204860f1dd9",
+  "task_A2.json": "4e4123beec6561cbf65aaa06ac392d115dd4be632b727b665b070cdce4944150",
+  "task_B1.json": "33a319b2a3a019c72d0286e278c18ac49eac832e57368f633d7c8e6e485f1620",
+  "task_B2.json": "9008b573038b07b1cb5fae35bcfe961d6231c0f2c9e35eb76790a42ef96fb34d",
+  "task_C1.json": "d7afb6faf1ec89f36f9fc0fc95e6b8108a3fa6d83a431f9d1332b44d223b7da5",
+  "task_C2.json": "9f93d1ba778d3c94222edc5d5b85c0372a5540e228337f2ff9e03cf59c43141e",
+  "task_D1.json": "04fc09f87318159b40ac549848cb1c458bad965a178e13f7b1e48d836fbbbe29",
+  "task_E1.json": "2f4ca1304923372858855d5993fd28a0bfe7fbaa342431cf10b60a90a44eb0c7",
+  "scripts/sharp_steps.py": "e2b4fd00163ce8deb5f762cfd4ab1c2cea8d54c326609aa6ee648b2d7d46b221"
+ }
+}

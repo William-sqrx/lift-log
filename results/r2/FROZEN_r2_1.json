@@ -1,0 +1,70 @@
+{
+ "frozen_at": "2026-12-20T02:12:39+08:00",
+ "method": "round 2 lift-first (src/gptlog/liftfirst.py)",
+ "cfg": {
+  "site_frames": 6,
+  "site_width": 768,
+  "scan_step": 30,
+  "scan_width": 512,
+  "scan_chunk": 36,
+  "narrow_n": 6,
+  "narrow_width": 760,
+  "target_s": {
+   "start": 1,
+   "back": 1,
+   "liftoff": 10,
+   "placed": 10,
+   "release": 10
+  },
+  "narrow_placed": false,
+  "repeat_final": [
+   "start",
+   "back"
+  ],
+  "max_rounds": 9,
+  "max_moves": {
+   "start": 4,
+   "liftoff": 2,
+   "placed": 2,
+   "release": 4,
+   "back": 3
+  },
+  "move_min_s": 60,
+  "back_window": 90
+ },
+ "code_sha256": {
+  "src/gptlog/liftfirst.py": "f180eeddd16d85069e26c3feaf1d78d92377f27451ab90a793e30193278f5fbe",
+  "src/gptlog/prompts_r2.py": "8f5eced4512d12d23527087af1c3b128948b3932ff2cd7ee80242ba230207147",
+  "src/gptlog/prompts.py": "5c361b816ca8f9b575326003cd9e62a5b6576d57692a8b7a54b5bf6999ada0b8",
+  "src/gptlog/pipeline.py": "fc7586f76d042a0631199cb0121b6d987515e0b417d2e1dff84ce99db9fbf466",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/packs.py": "6fff84b16da7e471ae5cd1c9a97991930fce431d5d3787d4323c9ae58ac46909",
+  "src/gptlog/api.py": "c95f783da6e8b1924d23ec686b7842cfcf866544b3c8006b101559098710eb58",
+  "scripts/r2_liftlog.py": "03e73895303ef2c27f8f6f5090dfa7d47f07475701434e1070dea784348c6780"
+ },
+ "scoring_sha256": {
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "src/liftlog/cycles.py": "2019f183cbdc57d98feb10277ae3fdb74a2c417a0d5be86a726020183000186a",
+  "src/liftlog/evaluate.py": "0364e8bd59c697ab4aebdbe5b9719c910fb46b1b574301c7c56d9303ead9ef7e",
+  "src/liftlog/data.py": "35668fef092bd3ecec976e63e43a76135eaddd1d93e134359937f5041812e1be"
+ },
+ "practice": {
+  "videos": [
+   "E1",
+   "D1",
+   "C1"
+  ],
+  "final_practice_run": "results/r2_claude/r2_practice4"
+ },
+ "tests": [
+  "C2 (test 1)",
+  "A1, A2 (test 2)"
+ ],
+ "sealed": [
+  "B1",
+  "B2"
+ ],
+ "note": "frozen before any C2 or site-A frame was read in round 2; C2 labels and scores never read by this agent",
+ "supersedes": "FROZEN_r2.json (01:44:48)",
+ "changes": "crash fixes only, after the C2 run crashed at 02:11 (IndexError on an empty window): an empty window is returned as not_found; an error in one moment becomes not_found error:<type>. Settings and prompts unchanged. Files changed: src/gptlog/liftfirst.py"
+}

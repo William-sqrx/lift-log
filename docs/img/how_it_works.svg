@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 238" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><title>How it works: camera pictures, Claude finds each lift, Claude zooms in, code writes the lift log</title>
+<rect width="1200" height="238" rx="14" fill="#0d1117"/>
+<rect x="30.0" y="34.0" width="252.0" height="170.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="50.0" y="54.0" width="34.0" height="34.0" rx="17" fill="#3987e5"/>
+<text x="67.0" y="78.0" font-size="20" fill="#f0f3f6" text-anchor="middle" font-weight="700">1</text>
+<text x="96.0" y="79.0" font-size="22" fill="#f0f3f6" text-anchor="start" font-weight="700">Site camera</text>
+<text x="50.0" y="128.0" font-size="18" fill="#9aa4af" text-anchor="start">One fixed camera,</text>
+<text x="50.0" y="155.0" font-size="18" fill="#9aa4af" text-anchor="start">one picture a second</text>
+<path d="M288 119H311" stroke="#9aa4af" stroke-width="2.5"/><path d="M309 112L320 119L309 126Z" fill="#9aa4af"/>
+<rect x="326.0" y="34.0" width="252.0" height="170.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="346.0" y="54.0" width="34.0" height="34.0" rx="17" fill="#3987e5"/>
+<text x="363.0" y="78.0" font-size="20" fill="#f0f3f6" text-anchor="middle" font-weight="700">2</text>
+<text x="392.0" y="79.0" font-size="22" fill="#f0f3f6" text-anchor="start" font-weight="700">Find each lift</text>
+<text x="346.0" y="128.0" font-size="18" fill="#9aa4af" text-anchor="start">Claude skims the day and</text>
+<text x="346.0" y="155.0" font-size="18" fill="#9aa4af" text-anchor="start">marks start and end</text>
+<path d="M584 119H607" stroke="#9aa4af" stroke-width="2.5"/><path d="M605 112L616 119L605 126Z" fill="#9aa4af"/>
+<rect x="622.0" y="34.0" width="252.0" height="170.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="642.0" y="54.0" width="34.0" height="34.0" rx="17" fill="#3987e5"/>
+<text x="659.0" y="78.0" font-size="20" fill="#f0f3f6" text-anchor="middle" font-weight="700">3</text>
+<text x="688.0" y="79.0" font-size="22" fill="#f0f3f6" text-anchor="start" font-weight="700">Zoom in</text>
+<text x="642.0" y="128.0" font-size="18" fill="#9aa4af" text-anchor="start">Claude picks where to look</text>
+<text x="642.0" y="155.0" font-size="18" fill="#9aa4af" text-anchor="start">in full-quality crops</text>
+<path d="M880 119H903" stroke="#9aa4af" stroke-width="2.5"/><path d="M901 112L912 119L901 126Z" fill="#9aa4af"/>
+<rect x="918.0" y="34.0" width="252.0" height="170.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="938.0" y="54.0" width="34.0" height="34.0" rx="17" fill="#3987e5"/>
+<text x="955.0" y="78.0" font-size="20" fill="#f0f3f6" text-anchor="middle" font-weight="700">4</text>
+<text x="984.0" y="79.0" font-size="22" fill="#f0f3f6" text-anchor="start" font-weight="700">Write the log</text>
+<text x="938.0" y="128.0" font-size="18" fill="#9aa4af" text-anchor="start">Code checks for gaps and</text>
+<text x="938.0" y="155.0" font-size="18" fill="#9aa4af" text-anchor="start">saves one record per lift</text></svg>

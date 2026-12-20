@@ -1,0 +1,133 @@
+{
+ "sealed_at": "2026-12-20 12:07:47 CST",
+ "frozen_at": "2026-12-20 11:52:13 CST",
+ "label": "not a blind test: earlier methods were scored on these videos and their failures (B1 above all) shaped this design; this method's own settings were fixed on E1, D1, C1 before it ran on them",
+ "answer_sha256": {
+  "C2": "05eef4d266f62888534a6c7563ee1e6d979b68eabaebd378b5a75e19f2f8c7bf",
+  "A1": "5b7aca6a840ee4c8ede3ef17dbbd8ecb41324427e0e69bb377a99c5524d2824e",
+  "A2": "a902c1d6c653a19fd4b3b2d77f010e9c401e7ecd011a5f14bbb51da45c46fc95",
+  "B1": "748382e093afc26f0361f244b50108fc7182521b1a6a2b4eacdc1af879d1281a",
+  "B2": "193f92140616c4c0e3c9ce772823f7518ce37afe31f1bb6c579e7642f28967ee"
+ },
+ "usage": {
+  "C2": {
+   "wall_s": 398,
+   "seconds_of_video": 10341,
+   "reused_saved": 82,
+   "packs": 32,
+   "pictures": 433,
+   "sheets": 66,
+   "scaled_tiles": 0
+  },
+  "A1": {
+   "wall_s": 444,
+   "seconds_of_video": 14109,
+   "reused_saved": 53,
+   "packs": 26,
+   "pictures": 373,
+   "sheets": 75,
+   "scaled_tiles": 0
+  },
+  "A2": {
+   "wall_s": 892,
+   "seconds_of_video": 20397,
+   "reused_saved": 147,
+   "packs": 79,
+   "pictures": 995,
+   "sheets": 144,
+   "scaled_tiles": 0
+  },
+  "B1": {
+   "wall_s": 336,
+   "seconds_of_video": 10039,
+   "reused_saved": 43,
+   "packs": 21,
+   "pictures": 270,
+   "sheets": 55,
+   "scaled_tiles": 0
+  },
+  "B2": {
+   "wall_s": 276,
+   "seconds_of_video": 8110,
+   "reused_saved": 60,
+   "packs": 15,
+   "pictures": 170,
+   "sheets": 34,
+   "scaled_tiles": 0
+  }
+ },
+ "rewritten_after_use": {
+  "C2": [],
+  "A1": [
+   "q0008"
+  ],
+  "A2": [
+   "q0001",
+   "q0002",
+   "q0003",
+   "q0004",
+   "q0006",
+   "q0007",
+   "q0008",
+   "q0009",
+   "q0010",
+   "q0011",
+   "q0012",
+   "q0013",
+   "q0014",
+   "q0015",
+   "q0018",
+   "q0019",
+   "q0020",
+   "q0030",
+   "q0047",
+   "q0053"
+  ],
+  "B1": [
+   "q0003",
+   "q0004"
+  ],
+  "B2": [
+   "q0001",
+   "q0002",
+   "q0014"
+  ]
+ },
+ "frames_seen": {
+  "C2": {
+   "total_seconds": 10341,
+   "scan_pictures": 346,
+   "close_up_seconds_round5_and_reused": 377,
+   "any_picture": 656,
+   "change_signal_pairs": 4370
+  },
+  "A1": {
+   "total_seconds": 14109,
+   "scan_pictures": 473,
+   "close_up_seconds_round5_and_reused": 231,
+   "any_picture": 670,
+   "change_signal_pairs": 3602
+  },
+  "A2": {
+   "total_seconds": 20397,
+   "scan_pictures": 683,
+   "close_up_seconds_round5_and_reused": 672,
+   "any_picture": 1261,
+   "change_signal_pairs": 4560
+  },
+  "B1": {
+   "total_seconds": 10039,
+   "scan_pictures": 336,
+   "close_up_seconds_round5_and_reused": 182,
+   "any_picture": 484,
+   "change_signal_pairs": 5940
+  },
+  "B2": {
+   "total_seconds": 8110,
+   "scan_pictures": 272,
+   "close_up_seconds_round5_and_reused": 201,
+   "any_picture": 439,
+   "change_signal_pairs": 3401
+  }
+ }
+}

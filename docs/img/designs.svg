@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><title>Three designs: a trained pipeline, a sequence model and a Claude reader</title>
+<rect width="1200" height="560" rx="14" fill="#0d1117"/>
+<rect x="22.0" y="22.0" width="1156.0" height="160.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="22.0" y="22.0" width="6.0" height="160.0" rx="3" fill="#d28e05"/>
+<text x="46.0" y="56.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">A  Trained pipeline</text>
+<text x="260.0" y="56.0" font-size="17" fill="#9aa4af" text-anchor="start">Find objects, then reason with rules</text>
+<rect x="46.0" y="78.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="144.0" y="114.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">RF-DETR Nano</text>
+<text x="144.0" y="138.0" font-size="15" fill="#9aa4af" text-anchor="middle">crane, module boxes</text>
+<path d="M245 120.0H262" stroke="#9aa4af" stroke-width="2.5"/><path d="M260 113.0L271 120.0L260 127.0Z" fill="#9aa4af"/>
+<rect x="274.0" y="78.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="372.0" y="114.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Tracker</text>
+<text x="372.0" y="138.0" font-size="15" fill="#9aa4af" text-anchor="middle">which module moves</text>
+<path d="M473 120.0H490" stroke="#9aa4af" stroke-width="2.5"/><path d="M488 113.0L499 120.0L488 127.0Z" fill="#9aa4af"/>
+<rect x="502.0" y="78.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="600.0" y="114.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Decision tree</text>
+<text x="600.0" y="138.0" font-size="15" fill="#9aa4af" text-anchor="middle">boxes to a step</text>
+<path d="M701 120.0H718" stroke="#9aa4af" stroke-width="2.5"/><path d="M716 113.0L727 120.0L716 127.0Z" fill="#9aa4af"/>
+<rect x="730.0" y="78.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="828.0" y="114.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Viterbi</text>
+<text x="828.0" y="138.0" font-size="15" fill="#9aa4af" text-anchor="middle">steps in legal order</text>
+<path d="M929 120.0H946" stroke="#9aa4af" stroke-width="2.5"/><path d="M944 113.0L955 120.0L944 127.0Z" fill="#9aa4af"/>
+<rect x="958.0" y="78.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="1056.0" y="114.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Lift log</text>
+<text x="1056.0" y="138.0" font-size="15" fill="#9aa4af" text-anchor="middle">one record per lift</text>
+<rect x="22.0" y="200.0" width="1156.0" height="160.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="22.0" y="200.0" width="6.0" height="160.0" rx="3" fill="#00a888"/>
+<text x="46.0" y="234.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">B  Sequence model</text>
+<text x="260.0" y="234.0" font-size="17" fill="#9aa4af" text-anchor="start">Learn the steps from labelled time</text>
+<rect x="46.0" y="256.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="144.0" y="292.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">DINOv2 + motion</text>
+<text x="144.0" y="316.0" font-size="15" fill="#9aa4af" text-anchor="middle">features per second</text>
+<path d="M245 298.0H262" stroke="#9aa4af" stroke-width="2.5"/><path d="M260 291.0L271 298.0L260 305.0Z" fill="#9aa4af"/>
+<rect x="274.0" y="256.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="372.0" y="292.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">PCA</text>
+<text x="372.0" y="316.0" font-size="15" fill="#9aa4af" text-anchor="middle">fewer numbers</text>
+<path d="M473 298.0H490" stroke="#9aa4af" stroke-width="2.5"/><path d="M488 291.0L499 298.0L488 305.0Z" fill="#9aa4af"/>
+<rect x="502.0" y="256.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="600.0" y="292.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Temporal CNN</text>
+<text x="600.0" y="316.0" font-size="15" fill="#9aa4af" text-anchor="middle">minutes of context</text>
+<path d="M701 298.0H718" stroke="#9aa4af" stroke-width="2.5"/><path d="M716 291.0L727 298.0L716 305.0Z" fill="#9aa4af"/>
+<rect x="730.0" y="256.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="828.0" y="292.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Viterbi</text>
+<text x="828.0" y="316.0" font-size="15" fill="#9aa4af" text-anchor="middle">steps in legal order</text>
+<path d="M929 298.0H946" stroke="#9aa4af" stroke-width="2.5"/><path d="M944 291.0L955 298.0L944 305.0Z" fill="#9aa4af"/>
+<rect x="958.0" y="256.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="1056.0" y="292.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Lift log</text>
+<text x="1056.0" y="316.0" font-size="15" fill="#9aa4af" text-anchor="middle">one record per lift</text>
+<rect x="22.0" y="378.0" width="1156.0" height="160.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="22.0" y="378.0" width="6.0" height="160.0" rx="3" fill="#338ced"/>
+<text x="46.0" y="412.0" font-size="20" fill="#f0f3f6" text-anchor="start" font-weight="700">C  Claude reader</text>
+<text x="260.0" y="412.0" font-size="17" fill="#9aa4af" text-anchor="start">Look, decide where to look closer, check</text>
+<rect x="46.0" y="434.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="144.0" y="470.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Contact sheets</text>
+<text x="144.0" y="494.0" font-size="15" fill="#9aa4af" text-anchor="middle">skim the recording</text>
+<path d="M245 476.0H262" stroke="#9aa4af" stroke-width="2.5"/><path d="M260 469.0L271 476.0L260 483.0Z" fill="#9aa4af"/>
+<rect x="274.0" y="434.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="372.0" y="470.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Find lifts</text>
+<text x="372.0" y="494.0" font-size="15" fill="#9aa4af" text-anchor="middle">start and end</text>
+<path d="M473 476.0H490" stroke="#9aa4af" stroke-width="2.5"/><path d="M488 469.0L499 476.0L488 483.0Z" fill="#9aa4af"/>
+<rect x="502.0" y="434.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="600.0" y="470.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Sharp crops</text>
+<text x="600.0" y="494.0" font-size="15" fill="#9aa4af" text-anchor="middle">Claude picks the zoom</text>
+<path d="M701 476.0H718" stroke="#9aa4af" stroke-width="2.5"/><path d="M716 469.0L727 476.0L716 483.0Z" fill="#9aa4af"/>
+<rect x="730.0" y="434.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="828.0" y="470.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Code checks</text>
+<text x="828.0" y="494.0" font-size="15" fill="#9aa4af" text-anchor="middle">no gaps or overlaps</text>
+<path d="M929 476.0H946" stroke="#9aa4af" stroke-width="2.5"/><path d="M944 469.0L955 476.0L944 483.0Z" fill="#9aa4af"/>
+<rect x="958.0" y="434.0" width="196.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="1056.0" y="470.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Lift log</text>
+<text x="1056.0" y="494.0" font-size="15" fill="#9aa4af" text-anchor="middle">one record per lift</text></svg>

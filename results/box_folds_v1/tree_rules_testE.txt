@@ -1,0 +1,47 @@
+# decision tree trained on A1, A2, B1, B2, C1, C2, D1 (test site E)
+if module_now <= 0.5:
+    if since_module_s <= 102:
+        if since_module_s <= 71.5:
+            if since_module_s <= 55.5:
+                -> Returning  (1922 training seconds, 100% of weighted votes)
+            else:  # since_module_s > 55.5
+                -> Returning  (537 training seconds, 89% of weighted votes)
+        else:  # since_module_s > 71.5
+            if crane_change_10s <= 9.99e-16:
+                -> Idling  (335 training seconds, 77% of weighted votes)
+            else:  # crane_change_10s > 9.99e-16
+                -> Returning  (620 training seconds, 85% of weighted votes)
+    else:  # since_module_s > 102
+        if crane_change_10s <= 0.0375:
+            if crane_change_30s <= 0.0868:
+                -> Idling  (7031 training seconds, 98% of weighted votes)
+            else:  # crane_change_30s > 0.0868
+                -> Idling  (206 training seconds, 65% of weighted votes)
+        else:  # crane_change_10s > 0.0375
+            if crane_change_10s <= 0.0997:
+                -> Returning  (260 training seconds, 53% of weighted votes)
+            else:  # crane_change_10s > 0.0997
+                -> Returning  (231 training seconds, 93% of weighted votes)
+else:  # module_now > 0.5
+    if module_age_s <= 254:
+        if module_rise <= 0.0476:
+            if module_rise <= -0.137:
+                -> Lifting  (454 training seconds, 63% of weighted votes)
+            else:  # module_rise > -0.137
+                -> Hooking  (8028 training seconds, 97% of weighted votes)
+        else:  # module_rise > 0.0476
+            if module_rise <= 0.0807:
+                -> Lifting  (213 training seconds, 55% of weighted votes)
+            else:  # module_rise > 0.0807
+                -> Lifting  (1717 training seconds, 100% of weighted votes)
+    else:  # module_age_s > 254
+        if module_age_s <= 566:
+            if module_rise <= 0.0778:
+                -> Hooking  (3605 training seconds, 48% of weighted votes)
+            else:  # module_rise > 0.0778
+                -> Lifting  (7863 training seconds, 88% of weighted votes)
+        else:  # module_age_s > 566
+            if module_move_30s <= 0.0543:
+                -> Positioning  (36598 training seconds, 70% of weighted votes)
+            else:  # module_move_30s > 0.0543
+                -> Lifting  (1697 training seconds, 80% of weighted votes)

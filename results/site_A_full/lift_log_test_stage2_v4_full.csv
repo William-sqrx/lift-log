@@ -1,0 +1,9 @@
+video_id,cycle_index,start_frame,end_frame,duration_s,complete,start_observed,end_observed,hooking_s,lifting_s,positioning_s,returning_s,idling_s
+A2,7,17247,18551,1305,True,True,True,20,479,786,20,0
+A2,8,18552,21186,2635,True,True,True,20,2575,20,20,0
+A2,9,21187,21807,621,True,True,True,535,24,42,20,0
+A2,10,21808,22323,516,True,True,True,456,20,20,20,0
+A2,11,22441,22544,104,True,True,True,44,20,20,20,0
+A2,12,22592,22695,104,True,True,True,44,20,20,20,0
+A2,13,22822,22906,85,True,True,True,25,20,20,20,0
+A2,14,23019,23609,591,False,True,False,214,377,0,0,0

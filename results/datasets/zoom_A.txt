@@ -1,0 +1,4 @@
+site A zoom dataset, every 20 s, split zoom.SITE_A
+train: {'whole': 1243, 'window': 1243, 'window_with_module': 1026, 'random_window': 121}
+valid: {'whole': 390, 'window': 390, 'window_with_module': 313, 'random_window': 29}
+test: {'whole': 522, 'window': 522, 'window_with_module': 243, 'random_window': 243}

@@ -1,0 +1,25 @@
+# data and anything derived from images (downloaded separately, see README)
+# (leading slash: only the top-level folders, so dashboard/data/ stays in git)
+/data/
+/runs/
+*.pth
+*.pt
+*.ckpt
+*.mp4
+!/docs/img/demo.mp4
+*.mov
+*.tar
+# private handover notes, never public
+/HANDOVER.md
+# secrets and environments
+.env
+.env.*
+.venv/
+venv/
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# scratch re-runs (scripts/reproduce.py)
+results/_reproduce/

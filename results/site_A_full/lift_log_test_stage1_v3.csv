@@ -1,0 +1,3 @@
+video_id,cycle_index,start_frame,end_frame,duration_s,complete,start_observed,end_observed,hooking_s,lifting_s,positioning_s,returning_s,idling_s
+A2,4,13996,22987,8992,True,True,True,20,8837,115,20,0
+A2,5,22988,23609,622,False,True,False,20,602,0,0,0

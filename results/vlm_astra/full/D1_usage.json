@@ -1,0 +1,26 @@
+{
+  "requests": 31,
+  "input_tokens": 441436,
+  "cached_tokens": 392920,
+  "output_tokens": 2912,
+  "reasoning_tokens": 197,
+  "frames_returned": 466,
+  "reads": 29,
+  "metadata_calls": 1,
+  "reads_refused_too_large": 0,
+  "reads_refused_budget": 0,
+  "reads_refused_megapixels": 0,
+  "reads_refused_payload": 0,
+  "image_mb_sent": 4.84,
+  "source_size": [
+    3840,
+    2160
+  ],
+  "frames_root": "data/frames_full",
+  "wall_s": 355.8,
+  "stop_reason": "final answer",
+  "format_retry_used": false,
+  "video": "D1",
+  "model_requested": "gpt-6.3-astra",
+  "seconds_of_video": 3678
+}

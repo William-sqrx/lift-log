@@ -1,0 +1,13 @@
+# Fixed facts quoted in README.md / docs/RESULTS.md that are not results of a run.
+# Read by scripts/check_readme_numbers.py. One fact per line: the number, then where it is from.
+3840 2160    # original frame size, MoCIV record (Zenodo 24707712) and the frames on disk
+960 540      # the 1/4-size copies used by the first runs (scripts/shrink_tar.py)
+1280 720     # zoom window size and whole-frame resize, src/liftlog/zoom.py (WW, WH)
+384          # detector input resolution, scripts/train_detector.py
+24707712     # Zenodo record id of the dataset
+2026         # year of the dataset record
+256          # SHA-256, the checksum used by scripts/fetch_site_full.sh
+3.11         # Python version used (venv)
+160 90       # change-map grid, src/liftlog/motion.py
+50           # IoU threshold 0.5 written as a percentage
+15           # GB of original frames for all five sites (du -sh data/frames_full)

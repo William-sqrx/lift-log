@@ -1,0 +1,126 @@
+{
+ "sealed_at": "2026-12-20 14:20:41 CST",
+ "frozen_at": "2026-12-20 12:32:07 CST",
+ "label": "after the fact, not a blind test: the start question was changed after round 5 was scored on these videos and after the coordinator looked at one B1 start",
+ "launch_note": "a first launch at 12:32 failed before Python started (nohup without a terminal); no answer existed; relaunched about 13:57 with the same frozen files",
+ "answer_sha256": {
+  "C2": "c36c6e35f35379c6d30e7b95d335b22a56631556001c92a7629d5323a816ff44",
+  "A1": "6a5d7361cd2f4a3794ab15b62bfd466b45008d535da0fc9ac74eba9633a12ccb",
+  "A2": "bae59d42555dd1ae3d4023d0e15084cb111bc03db1418a9d89779a7405961b59",
+  "B1": "9e60bd682a7c9e2cafd1ea44b333bb5d86dddf19b0a25c3dfe7c359778022960",
+  "B2": "d047e014f05221e20ce17722337bacb3ad58d853478be8ac3bd840bc6f04b83b"
+ },
+ "usage": {
+  "C2": {
+   "wall_s": 790,
+   "seconds_of_video": 10341,
+   "reused_saved": 82,
+   "packs": 35,
+   "pictures": 167,
+   "sheets": 91,
+   "scaled_tiles": 0
+  },
+  "A1": {
+   "wall_s": 488,
+   "seconds_of_video": 14109,
+   "reused_saved": 53,
+   "packs": 18,
+   "pictures": 84,
+   "sheets": 47,
+   "scaled_tiles": 0
+  },
+  "A2": {
+   "wall_s": 716,
+   "seconds_of_video": 20397,
+   "reused_saved": 147,
+   "packs": 53,
+   "pictures": 224,
+   "sheets": 86,
+   "scaled_tiles": 0
+  },
+  "B1": {
+   "wall_s": 470,
+   "seconds_of_video": 10039,
+   "reused_saved": 43,
+   "packs": 21,
+   "pictures": 102,
+   "sheets": 50,
+   "scaled_tiles": 0
+  },
+  "B2": {
+   "wall_s": 575,
+   "seconds_of_video": 8110,
+   "reused_saved": 60,
+   "packs": 26,
+   "pictures": 127,
+   "sheets": 60,
+   "scaled_tiles": 0
+  }
+ },
+ "rewritten_after_use": {
+  "C2": [],
+  "A1": [],
+  "A2": [],
+  "B1": [],
+  "B2": []
+ },
+ "frames_seen": {
+  "C2": {
+   "total_seconds": 10341,
+   "scan_pictures": 346,
+   "close_up_seconds_round5_and_reused": 358,
+   "any_picture": 635,
+   "change_signal_pairs": 4250,
+   "close_ups_shrunk_to_760px": 2,
+   "guide_seconds_person_detector": 3918,
+   "change_signal_pairs_note": "pairs = consecutive seconds covered by the person guide (start) and the grey-difference signal (ends)"
+  },
+  "A1": {
+   "total_seconds": 14109,
+   "scan_pictures": 473,
+   "close_up_seconds_round5_and_reused": 189,
+   "any_picture": 632,
+   "change_signal_pairs": 1830,
+   "close_ups_shrunk_to_760px": 0,
+   "guide_seconds_person_detector": 1834,
+   "change_signal_pairs_note": "pairs = consecutive seconds covered by the person guide (start) and the grey-difference signal (ends)"
+  },
+  "A2": {
+   "total_seconds": 20397,
+   "scan_pictures": 683,
+   "close_up_seconds_round5_and_reused": 521,
+   "any_picture": 1109,
+   "change_signal_pairs": 4420,
+   "close_ups_shrunk_to_760px": 30,
+   "guide_seconds_person_detector": 3602,
+   "change_signal_pairs_note": "pairs = consecutive seconds covered by the person guide (start) and the grey-difference signal (ends)"
+  },
+  "B1": {
+   "total_seconds": 10039,
+   "scan_pictures": 336,
+   "close_up_seconds_round5_and_reused": 160,
+   "any_picture": 465,
+   "change_signal_pairs": 2540,
+   "close_ups_shrunk_to_760px": 2,
+   "guide_seconds_person_detector": 2164,
+   "change_signal_pairs_note": "pairs = consecutive seconds covered by the person guide (start) and the grey-difference signal (ends)"
+  },
+  "B2": {
+   "total_seconds": 8110,
+   "scan_pictures": 272,
+   "close_up_seconds_round5_and_reused": 225,
+   "any_picture": 460,
+   "change_signal_pairs": 3223,
+   "close_ups_shrunk_to_760px": 5,
+   "guide_seconds_person_detector": 1983,
+   "change_signal_pairs_note": "pairs = consecutive seconds covered by the person guide (start) and the grey-difference signal (ends)"
+  }
+ },
+ "errors": {
+  "C2": [],
+  "A1": [],
+  "A2": [],
+  "B1": [],
+  "B2": []
+ }
+}

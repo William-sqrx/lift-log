@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif"><title>Proposed design for a live site: a small model on an edge device, Claude for the key moments, a person to check</title>
+<rect width="1200" height="300" rx="14" fill="#0d1117"/>
+<text x="30.0" y="44.0" font-size="22" fill="#f0f3f6" text-anchor="start" font-weight="700">The design I would build next</text>
+<text x="350.0" y="44.0" font-size="17" fill="#f2cc60" text-anchor="start">Proposed. None of this has run on a site.</text>
+<rect x="22.0" y="66.0" width="566.0" height="150.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<rect x="612.0" y="66.0" width="566.0" height="150.0" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="44.0" y="94.0" font-size="16" fill="#9aa4af" text-anchor="start" font-weight="700">On the site</text>
+<text x="634.0" y="94.0" font-size="16" fill="#9aa4af" text-anchor="start" font-weight="700">In the cloud</text>
+<rect x="44.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="120.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Camera</text>
+<text x="120.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">1 picture a second</text>
+<path d="M199 152.0H217" stroke="#9aa4af" stroke-width="2.5"/><path d="M215 145.0L226 152.0L215 159.0Z" fill="#9aa4af"/>
+<rect x="229.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="305.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">RF-DETR on edge</text>
+<text x="305.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">is a lift happening?</text>
+<path d="M384 152.0H402" stroke="#9aa4af" stroke-width="2.5"/><path d="M400 145.0L411 152.0L400 159.0Z" fill="#9aa4af"/>
+<rect x="414.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="490.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Local store</text>
+<text x="490.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">survives lost network</text>
+<rect x="634.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="710.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Claude reader</text>
+<text x="710.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">key moments only</text>
+<path d="M789 152.0H807" stroke="#9aa4af" stroke-width="2.5"/><path d="M805 145.0L816 152.0L805 159.0Z" fill="#9aa4af"/>
+<rect x="819.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="895.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Checks</text>
+<text x="895.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">gaps, odd lengths</text>
+<path d="M974 152.0H992" stroke="#9aa4af" stroke-width="2.5"/><path d="M990 145.0L1001 152.0L990 159.0Z" fill="#9aa4af"/>
+<rect x="1004.0" y="110.0" width="152.0" height="84.0" rx="9" fill="#1f2630" stroke="#30363d"/>
+<text x="1080.0" y="146.0" font-size="17" fill="#f0f3f6" text-anchor="middle" font-weight="700">Dashboard</text>
+<text x="1080.0" y="170.0" font-size="15" fill="#9aa4af" text-anchor="middle">lifts and minutes</text>
+<path d="M570 152H623" stroke="#9aa4af" stroke-width="2.5"/><path d="M621 145L632 152L621 159Z" fill="#9aa4af"/>
+<text x="44.0" y="250.0" font-size="17" fill="#f0f3f6" text-anchor="start" font-weight="700">Back to the model:</text>
+<text x="204.0" y="250.0" font-size="17" fill="#9aa4af" text-anchor="start">a person checks one hour a week. Mistakes become new labels for the edge model.</text>
+<text x="44.0" y="278.0" font-size="17" fill="#f0f3f6" text-anchor="start" font-weight="700">If the network fails:</text>
+<text x="212.0" y="278.0" font-size="17" fill="#9aa4af" text-anchor="start">pictures wait on the device, and the log catches up later.</text></svg>

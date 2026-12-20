@@ -1,0 +1,48 @@
+{
+ "label": "after the fact, not a test; measures chosen after the strict score was known",
+ "lift_times": {
+  "lifts": 28,
+  "typical_error_s": 18.5,
+  "typical_share_right": 0.9860764073975361,
+  "mean_share_right": 0.9657724469819516,
+  "within_60_s": 26,
+  "largest_error_s": 408
+ },
+ "steps": [
+  {
+   "allowance_s": 0,
+   "five_steps": 0.8917667941015839,
+   "five_steps_always_positioning": 0.5002867285636264,
+   "lifting_and_positioning_as_one": 0.9638858547241944,
+   "lifting_and_positioning_as_one_always_positioning": 0.7028945931185144
+  },
+  {
+   "allowance_s": 10,
+   "five_steps": 0.9107181867831786,
+   "five_steps_always_positioning": 0.5106635718186783,
+   "lifting_and_positioning_as_one": 0.977594210813763,
+   "lifting_and_positioning_as_one_always_positioning": 0.7132714363735664
+  },
+  {
+   "allowance_s": 30,
+   "five_steps": 0.929997269251775,
+   "five_steps_always_positioning": 0.5314172583287821,
+   "lifting_and_positioning_as_one": 0.987998361551065,
+   "lifting_and_positioning_as_one_always_positioning": 0.7340251228836702
+  },
+  {
+   "allowance_s": 60,
+   "five_steps": 0.943391589295467,
+   "five_steps_always_positioning": 0.5625204806116876,
+   "lifting_and_positioning_as_one": 0.9921900600764609,
+   "lifting_and_positioning_as_one_always_positioning": 0.7651283451665757
+  },
+  {
+   "allowance_s": 180,
+   "five_steps": 0.9637356635718187,
+   "five_steps_always_positioning": 0.682195521572911,
+   "lifting_and_positioning_as_one": 0.9939240851993446,
+   "lifting_and_positioning_as_one_always_positioning": 0.8695385035499726
+  }
+ ]
+}

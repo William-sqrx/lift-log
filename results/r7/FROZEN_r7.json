@@ -1,0 +1,34 @@
+{
+ "frozen_at": "2026-12-20 14:24:13 CST",
+ "label": "after the fact, not a test: the rule was written after round 6 was scored on these videos and after the gap between lifts was looked at in the labels",
+ "rule": "Round 7: one offline rule on round 6's saved answers. No picture is read.\n\nAfter the fact, not a test: the rule was written after round 6 was scored on these videos and\nafter the gap between lifts was looked at in the labels.\n\nRule. One crane does one lift at a time, so a lift cannot start before the previous lift has\nended. When the reader's start was not placed because every definite answer was \"yes\" (workers\nalready on the module) all the way back to its search limit (the previous lift's release), the\nstart goes at the first second after the previous lift's end as the reader placed it (end\nindex + 1). Placed starts stay. If the previous end was not placed or not observed, the start\nstays not placed. With no previous lift in the video the rule does not apply.\n\nBaseline (what does the reader's start answer add?): same lifts and ends, every start at the\nprevious lift's end + 1, the reader's start answers ignored. First lift of a video: the\nreader's start is kept. Previous end not placed or not observed: the start is not placed.\n\nKnown before scoring (from the saved answers, no scores looked at): the rule changes 10 starts, 3 in\nC2 and 7 in A2. In each, the earliest picture answered \"yes\" is before the previous end or at most\n4 s after it. One A2 start stays not placed because the previous lift's end fell in a recording\ngap. In the baseline, a start that would fall before a recording gap is clipped to the first\nsecond after the gap by the label builder (D1's second lift).\n\nEverything else, including how an unplaced start appears in the labels (1 s before the\nlift-off) and how overlaps are cut, is round 5/6's own code (LiftFirst5.labels).",
+ "runs": {
+  "E1": "r6_practice2",
+  "D1": "r6_practice2",
+  "C1": "r6_practice2",
+  "C2": "r6_test",
+  "A1": "r6_test",
+  "A2": "r6_test",
+  "B1": "r6_test",
+  "B2": "r6_test"
+ },
+ "code_sha256": {
+  "src/gptlog/startrule_r7.py": "7d1d8608eac4b28968205eca5312e5a11a25b97e3eed334f6fa8ed359469fae2",
+  "scripts/r7_replay.py": "fbc1c077d39c90f983a32fa25d328522246a79941679dfeaf8467dcf3410c61a",
+  "src/gptlog/liftfirst_r5.py": "9589e40591f84734a2dfe0e97165c54673255bbf9ab5169a3669617c974965fa",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "src/liftlog/cycles.py": "2019f183cbdc57d98feb10277ae3fdb74a2c417a0d5be86a726020183000186a",
+  "src/liftlog/evaluate.py": "0364e8bd59c697ab4aebdbe5b9719c910fb46b1b574301c7c56d9303ead9ef7e"
+ },
+ "input_sha256": {
+  "E1": "be7cca1909f78831dbc1cc11e2408bb592e965e042a8aa74cffd73ed57d979cc",
+  "D1": "068129664232c1643c49f84c1a8789e1f747f7dcac31703fede3a901566b50e6",
+  "C1": "65ff1358069e2c534ad7dc2cb8f4eb372363150a4492b0ca2beb499c785c8225",
+  "C2": "c36c6e35f35379c6d30e7b95d335b22a56631556001c92a7629d5323a816ff44",
+  "A1": "6a5d7361cd2f4a3794ab15b62bfd466b45008d535da0fc9ac74eba9633a12ccb",
+  "A2": "bae59d42555dd1ae3d4023d0e15084cb111bc03db1418a9d89779a7405961b59",
+  "B1": "9e60bd682a7c9e2cafd1ea44b333bb5d86dddf19b0a25c3dfe7c359778022960",
+  "B2": "d047e014f05221e20ce17722337bacb3ad58d853478be8ac3bd840bc6f04b83b"
+ }
+}

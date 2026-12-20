@@ -1,0 +1,16 @@
+{
+ "split": "test",
+ "dataset_summary": "site A zoom dataset, every 20 s, split zoom.SITE_A\ntrain: {'whole': 1243, 'window': 1243, 'window_with_module': 1026, 'random_window': 121}\nvalid: {'whole': 390, 'window': 390, 'window_with_module': 313, 'random_window': 29}\ntest: {'whole': 522, 'window': 522, 'window_with_module': 243, 'random_window': 243}\n",
+ "metrics": {
+  "test/loss": 2.9801723957061768,
+  "test/mAP_50_95": 0.6944378614425659,
+  "test/mAP_50": 0.8365834951400757,
+  "test/mAP_75": 0.7561278939247131,
+  "test/mAR": 0.8645376563072205,
+  "test/F1": 0.8083567023277283,
+  "test/precision": 0.8269277811050415,
+  "test/recall": 0.7984287738800049,
+  "test/AP/crane": 0.9096126556396484,
+  "test/AP/module": 0.4792630970478058
+ }
+}

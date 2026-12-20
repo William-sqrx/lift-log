@@ -1,0 +1,7 @@
+start_s,start_status,liftoff_s,end_s,end_status,found_by
+,before the recording,220,4150,placed,scan
+4208,frame settled,4510,6757,placed,scan
+6801,worker arrived,7000,,after the recording,scan
+,before the recording,,17031,placed,close-up scan
+17075,frame settled,17229,19350,placed,scan
+19392,frame settled,19607,,after the recording,scan

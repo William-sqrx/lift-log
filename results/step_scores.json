@@ -1,0 +1,150 @@
+{
+ "what": "share of seconds where the reader (round 8 + sharp reading) gives the person's step",
+ "label": "after the fact, not a test: rereading designed after these videos were scored and their errors looked at",
+ "main_score_since": "20 Dec 2026, chosen after the results were seen; before that it was lift timing",
+ "all_eight": {
+  "seconds": 73240,
+  "share_right": 0.8917667941015839,
+  "macro_f1": 0.8631101567692315,
+  "not_sure_seconds": 0,
+  "per_step": {
+   "Idling": {
+    "true_seconds": 8327,
+    "said_seconds": 7683,
+    "same_seconds": 7001,
+    "same": 0.840758976822385,
+    "right_when_said": 0.9112325914356372,
+    "mostly_mixed_with": 4
+   },
+   "Hooking": {
+    "true_seconds": 9889,
+    "said_seconds": 9824,
+    "same_seconds": 9242,
+    "same": 0.9345737688340581,
+    "right_when_said": 0.940757328990228,
+    "mostly_mixed_with": 2
+   },
+   "Lifting": {
+    "true_seconds": 14839,
+    "said_seconds": 10211,
+    "same_seconds": 9681,
+    "same": 0.6524024529954848,
+    "right_when_said": 0.94809519146019,
+    "mostly_mixed_with": 3
+   },
+   "Positioning": {
+    "true_seconds": 36641,
+    "said_seconds": 41775,
+    "same_seconds": 36472,
+    "same": 0.9953876804672361,
+    "right_when_said": 0.8730580490724117,
+    "mostly_mixed_with": 2
+   },
+   "Returning": {
+    "true_seconds": 3544,
+    "said_seconds": 3747,
+    "same_seconds": 2917,
+    "same": 0.8230812641083521,
+    "right_when_said": 0.7784894582332532,
+    "mostly_mixed_with": 0
+   }
+  },
+  "confusion": [
+   [
+    7001,
+    517,
+    0,
+    0,
+    809,
+    0
+   ],
+   [
+    265,
+    9242,
+    373,
+    0,
+    9,
+    0
+   ],
+   [
+    0,
+    33,
+    9681,
+    5125,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    157,
+    36472,
+    12,
+    0
+   ],
+   [
+    417,
+    32,
+    0,
+    178,
+    2917,
+    0
+   ]
+  ]
+ },
+ "per_video": {
+  "A1": {
+   "seconds": 14109,
+   "share_right": 0.8856049330214757,
+   "macro_f1": 0.795535977185485
+  },
+  "A2": {
+   "seconds": 20397,
+   "share_right": 0.9096926018532137,
+   "macro_f1": 0.8763132593866025
+  },
+  "B1": {
+   "seconds": 10039,
+   "share_right": 0.830461201314872,
+   "macro_f1": 0.7945360931493652
+  },
+  "B2": {
+   "seconds": 8110,
+   "share_right": 0.8869297163995068,
+   "macro_f1": 0.739178724110328
+  },
+  "C1": {
+   "seconds": 4643,
+   "share_right": 0.9704932155933663,
+   "macro_f1": 0.867852084883339
+  },
+  "C2": {
+   "seconds": 10341,
+   "share_right": 0.9157721690358767,
+   "macro_f1": 0.8925873653580141
+  },
+  "D1": {
+   "seconds": 3678,
+   "share_right": 0.8624252311038608,
+   "macro_f1": 0.84877991930513
+  },
+  "E1": {
+   "seconds": 1923,
+   "share_right": 0.8242329693187728,
+   "macro_f1": 0.8012185022320365
+  }
+ },
+ "always_positioning": {
+  "all_eight": 0.5002867285636264,
+  "site_B": 0.25185960658989476
+ },
+ "two_people": {
+  "windows": 9,
+  "seconds": 12545,
+  "hours": 3.484722222222222,
+  "of_hours": 20.344444444444445,
+  "second_person_vs_person": 0.8717417297728178,
+  "reader_vs_person": 0.9056197688322041,
+  "reader_vs_second_person": 0.8828218413710641
+ }
+}

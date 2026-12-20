@@ -1,0 +1,52 @@
+{
+ "name": "gpt_only_v4_3_frozen",
+ "frozen_at": "2026-12-19T23:59:17+08:00",
+ "cfg": {
+  "site_frames": 8,
+  "site_width": 1280,
+  "coarse_step": 10,
+  "coarse_core": 24,
+  "coarse_ctx": 6,
+  "coarse_width": 768,
+  "min_run": 2,
+  "refine_step": 2,
+  "refine_margin": 20,
+  "refine_wide_every": 5,
+  "refine_wide_width": 640,
+  "zone_pad": 0.1,
+  "zone_min": [
+   640,
+   400
+  ],
+  "zone_max_w": 1600,
+  "focus_frames": 3,
+  "focus_width": 1280,
+  "focus_pad": 0.15,
+  "focus_min": [
+   768,
+   480
+  ],
+  "focus_max_w": 1024,
+  "repeats": 1,
+  "reasoning": null,
+  "few_shot": false,
+  "max_shifts": 2,
+  "reference": true,
+  "repeat_types": null,
+  "grammar": true,
+  "idle_probe": true
+ },
+ "code_sha256": {
+  "src/gptlog/__init__.py": "9466d867902c955269bdba517d7e46f9736de88b7d0349b05e6171e8da42576f",
+  "src/gptlog/api.py": "46f1c895e17d630ab0d0114e187124b8ca6595b787aa10ddf6eba239582ba0e5",
+  "src/gptlog/fewshot.py": "ff64e2e203e228f30832efa67f5d659760b1c654186e7c4f3507dda0b86442d5",
+  "src/gptlog/frames.py": "4ed7a9bc5dbcce3da85ba6fd566b0545d50e7b7106295cb4692ec2265214c54a",
+  "src/gptlog/pipeline.py": "fc7586f76d042a0631199cb0121b6d987515e0b417d2e1dff84ce99db9fbf466",
+  "src/gptlog/prompts.py": "5c361b816ca8f9b575326003cd9e62a5b6576d57692a8b7a54b5bf6999ada0b8",
+  "src/gptlog/score.py": "c7bdc360c966b2e7b60a9c32d548421632cfb6df74bb2e8e370731dae25e2051",
+  "scripts/gpt_liftlog.py": "9074a84c91819f906c8143682c46c8099c79165661f21dc3f6bd567c83a93cb0"
+ },
+ "chosen_from": "dev runs on E1 and D1 only (dev_v1..dev_v4); no site C frame, label or count used",
+ "test_plan": "C1 then C2, --phase test, one run each, every run kept; scored only after both runs (and the detector+GPT variant) are done",
+ "change_from_v4": "Crash and safety changes only; settings and prompts unchanged (prompts.py hash identical to 23:12). v4.1 window cannot move past the recording edge -> answer taken as the edge. v4.2 answer text in the trace; a boundary question that raises falls back to the coarse midpoint. v4.3 every answer saved to disk as it arrives and reused on restart (exact same request only); token caps removed, replaced by a per-run guard at 3x the expected tokens; the edge answer is also listed in the record."
+}

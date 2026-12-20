@@ -1,0 +1,61 @@
+{
+ "detector": "det_final (trained on first 80% of A, C, D, E)",
+ "crane_threshold": [
+  0.05,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "module_threshold": [
+  0.55,
+  0.9122048364153629,
+  0.8982519049753473,
+  0.9265980811466883
+ ],
+ "lift_travel": 0.5,
+ "track_score": 0.3,
+ "variant": "v5tL",
+ "features": [
+  "module_now",
+  "module_share_30s",
+  "since_module_s",
+  "module_travel",
+  "module_max_travel",
+  "module_dy_10s",
+  "module_move_10s",
+  "module_move_30s",
+  "crane_change_10s",
+  "crane_change_30s",
+  "load_active",
+  "load_seen_now",
+  "load_since_seen_s",
+  "load_since_moved_s",
+  "load_travel",
+  "static_modules_now"
+ ],
+ "settings": {
+  "tree_max_depth": 4,
+  "tree_min_leaf": 200,
+  "tree_balanced": true,
+  "feature_set": "v3",
+  "track_fill_gap_s": 5,
+  "track_min_run_s": 3,
+  "switch_cost": 20.0,
+  "min_step_s": 20,
+  "live_lag_s": 30
+ },
+ "trained_on_seconds": 11021,
+ "code_sha256": {
+  "src/liftlog/track.py": "496c10c62a27c71178f7038f6b2a1fd89d496278983f18f365ac0294027a3988",
+  "src/liftlog/evaluate.py": "0364e8bd59c697ab4aebdbe5b9719c910fb46b1b574301c7c56d9303ead9ef7e",
+  "src/liftlog/features.py": "c4f0c03bbd9b35266386621227f300e2ecbc830348cee597c3630475ecc016ca",
+  "src/liftlog/recognise.py": "f163ceeb8df7885cf1b253179b7b388992a6ec9cf2670c21eabc837031ce155b",
+  "src/liftlog/smooth.py": "566e93942a1675df1bb8a36d2103a7f484e677d6d6ce65c8f2287d5367d6ed12",
+  "src/liftlog/cycles.py": "2019f183cbdc57d98feb10277ae3fdb74a2c417a0d5be86a726020183000186a",
+  "src/liftlog/detect.py": "56f91faa36c06dbaaa597b5a62c629961f62eb2623d0d0ce7b046e5affad618c",
+  "src/liftlog/pipeline.py": "8a4d469418dd625065d537fcc1b83349319621a466f93f7f9157e57b545c8c13",
+  "scripts/dev_round.py": "dce5923514a33578d5b5a26b3a791ac09726f4e2a32b3b5c8d3097fbdd4b5f4f",
+  "scripts/final_exam.py": "a09e4fcb9144b7a2f203f8f922c05070bd41f130ee5805816de9e202d5ab4963"
+ },
+ "model_sha256": "12c28d324e3a52a1487319df7013863876dab2cedf8ce2aa869ce2db14716a85"
+}

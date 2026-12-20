@@ -1,0 +1,34 @@
+if module_now <= 0.5:
+    if px_crane_10s <= 2.11:
+        if since_module_s <= 95.5:
+            -> Idling  (202 training seconds, 79% of weighted votes)
+        else:  # since_module_s > 95.5
+            -> Idling  (254 training seconds, 93% of weighted votes)
+    else:  # px_crane_10s > 2.11
+        if since_module_s <= 51.5:
+            -> Returning  (362 training seconds, 100% of weighted votes)
+        else:  # since_module_s > 51.5
+            -> Returning  (308 training seconds, 69% of weighted votes)
+else:  # module_now > 0.5
+    if module_travel <= 0.097:
+        if px_module_10s <= 2.26:
+            if module_max_travel <= 0.0133:
+                -> Hooking  (210 training seconds, 97% of weighted votes)
+            else:  # module_max_travel > 0.0133
+                -> Positioning  (2272 training seconds, 71% of weighted votes)
+        else:  # px_module_10s > 2.26
+            if module_max_travel <= 0.0211:
+                -> Hooking  (867 training seconds, 55% of weighted votes)
+            else:  # module_max_travel > 0.0211
+                -> Hooking  (1747 training seconds, 90% of weighted votes)
+    else:  # module_travel > 0.097
+        if px_above_10s <= 2.35:
+            if module_travel <= 1.78:
+                -> Positioning  (9586 training seconds, 79% of weighted votes)
+            else:  # module_travel > 1.78
+                -> Lifting  (202 training seconds, 95% of weighted votes)
+        else:  # px_above_10s > 2.35
+            if module_move_30s <= 0.0597:
+                -> Lifting  (3440 training seconds, 63% of weighted votes)
+            else:  # module_move_30s > 0.0597
+                -> Lifting  (2136 training seconds, 95% of weighted votes)

@@ -1,0 +1,18 @@
+{
+  "requests": 24,
+  "input_tokens": 340510,
+  "cached_tokens": 289941,
+  "output_tokens": 3158,
+  "reasoning_tokens": 228,
+  "frames_returned": 547,
+  "reads": 34,
+  "metadata_calls": 1,
+  "reads_refused_too_large": 0,
+  "reads_refused_budget": 0,
+  "wall_s": 239.9,
+  "stop_reason": "final answer",
+  "format_retry_used": false,
+  "video": "D1",
+  "model_requested": "gpt-6.3-astra",
+  "seconds_of_video": 3678
+}

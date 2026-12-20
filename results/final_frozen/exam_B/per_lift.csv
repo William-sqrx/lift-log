@@ -1,0 +1,25 @@
+kind,video_id,record,true_start,true_end,seen_start_to_end,our_start,our_end,start_error_s,end_error_s,length_error_s
+offline,B1,true lift,1,1823,0,1,1458,0,-365,-365
+offline,B1,true lift,1840,3232,1,2109,3361,269,129,-140
+offline,B1,true lift,3272,4952,1,,,,,
+offline,B1,true lift,8910,10039,0,9192,10039,282,0,-282
+offline,B1,invented,,,,3431,3810,,,
+offline,B1,invented,,,,4473,6634,,,
+offline,B1,invented,,,,6851,7728,,,
+offline,B1,invented,,,,8043,8183,,,
+offline,B1,invented,,,,8432,8973,,,
+offline,B2,true lift,1,3138,0,1,3308,0,170,170
+offline,B2,true lift,3270,4867,1,3835,4870,565,3,-562
+offline,B2,true lift,4949,6767,1,4901,6059,-48,-708,-660
+offline,B2,true lift,6918,8061,1,7109,8082,191,21,-170
+offline,B2,invented,,,,6288,7088,,,
+live_30s,B1,true lift,1,1823,0,1,3430,0,1607,1607
+live_30s,B1,true lift,1840,3232,1,,,,,
+live_30s,B1,true lift,3272,4952,1,3431,4567,159,-385,-544
+live_30s,B1,true lift,8910,10039,0,,,,,
+live_30s,B1,invented,,,,4568,10039,,,
+live_30s,B2,true lift,1,3138,0,1,1575,0,-1563,-1563
+live_30s,B2,true lift,3270,4867,1,,,,,
+live_30s,B2,true lift,4949,6767,1,4901,6362,-48,-405,-357
+live_30s,B2,true lift,6918,8061,1,6363,8082,-555,21,576
+live_30s,B2,invented,,,,1576,4884,,,

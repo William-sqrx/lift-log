@@ -1,0 +1,40 @@
+if module_travel <= 0.1:
+    if module_now <= 0.5:
+        if px_crane_10s <= 2.07:
+            if since_module_s <= 104:
+                -> Idling  (202 training seconds, 83% of weighted votes)
+            else:  # since_module_s > 104
+                -> Idling  (209 training seconds, 94% of weighted votes)
+        else:  # px_crane_10s > 2.07
+            if since_module_s <= 51.5:
+                -> Returning  (361 training seconds, 100% of weighted votes)
+            else:  # since_module_s > 51.5
+                -> Returning  (300 training seconds, 68% of weighted votes)
+    else:  # module_now > 0.5
+        if module_move_30s <= 0.0424:
+            if px_module_10s <= 6.47:
+                -> Hooking  (1405 training seconds, 99% of weighted votes)
+            else:  # px_module_10s > 6.47
+                -> Hooking  (200 training seconds, 90% of weighted votes)
+        else:  # module_move_30s > 0.0424
+            -> Hooking  (224 training seconds, 76% of weighted votes)
+else:  # module_travel > 0.1
+    if px_above_10s <= 2.33:
+        if module_travel <= 1.82:
+            if module_move_30s <= 0.0858:
+                -> Positioning  (11641 training seconds, 85% of weighted votes)
+            else:  # module_move_30s > 0.0858
+                -> Lifting  (255 training seconds, 72% of weighted votes)
+        else:  # module_travel > 1.82
+            -> Lifting  (226 training seconds, 92% of weighted votes)
+    else:  # px_above_10s > 2.33
+        if module_move_30s <= 0.0475:
+            if module_travel <= 1:
+                -> Lifting  (1497 training seconds, 77% of weighted votes)
+            else:  # module_travel > 1
+                -> Positioning  (2693 training seconds, 61% of weighted votes)
+        else:  # module_move_30s > 0.0475
+            if module_move_30s <= 0.137:
+                -> Lifting  (847 training seconds, 83% of weighted votes)
+            else:  # module_move_30s > 0.137
+                -> Lifting  (1526 training seconds, 99% of weighted votes)

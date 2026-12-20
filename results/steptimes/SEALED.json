@@ -1,0 +1,14 @@
+{
+ "sealed_at": "2026-12-20 18:22:18 CST",
+ "label": "after the fact, not a test: designed after these videos were scored and their errors looked at",
+ "answer_sha256": {
+  "E1": "99fe7bd5677135dbc2b6a8b112551776927ccd7b73f5cc432fe5e7e3da730fb7",
+  "D1": "4d8a9c12135b403ba8b7e87c1dc2227144b6af64a0e125058a573c37ba75d19f",
+  "C1": "ed02d85f6cef049f59f43394bb324ea6e2d8e37ee55268f270d282f4864ef99a",
+  "C2": "5cd4dbc7183c7212d276f280020edcfd439747d36d096cb4fa1dcf57f954dd06",
+  "A1": "1d2732fa42570ad5186ee003ad78364abe8854cff8346dd8ed2badf828b2c600",
+  "A2": "95b4603106e8fc50bd3897c577ac5f52cfdb721afeeeb3b0f0bbbadefad29753",
+  "B1": "b6ac7a60ae1a8d3119930fd030e493b8113953abe64a3e24e167be71464e5e32",
+  "B2": "c1ef5d9e716a68135e56ac4589d2e5ca0d1ebe58849be0253ab566d4df32dfc2"
+ }
+}
